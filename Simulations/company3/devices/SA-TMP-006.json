@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-006",
+  "name": "Reagent refrigerator 2 - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE862-883572",
+  "firmware": "5.0.10",
+  "mac": "02:1e:e0:bc:b9:b2",
+  "ip": "10.30.50.66",
+  "vlan": 50,
+  "uplink": "SA-GW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2025-02-17",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRG-006",
+    "max_c": 7,
+    "humidity": 60
+  }
+}

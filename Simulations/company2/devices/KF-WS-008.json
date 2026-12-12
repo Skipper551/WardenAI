@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-008",
+  "name": "PC - Katarzyna Pietrzyk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO727-392672",
+  "firmware": "5.7.27",
+  "mac": "02:14:ab:39:65:0a",
+  "ip": "10.20.30.18",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2026-02-01",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD008",
+    "user": "Katarzyna Pietrzyk",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 8.11,
+    "leave": 16.9,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

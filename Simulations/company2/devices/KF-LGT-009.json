@@ -1,0 +1,26 @@
+{
+  "id": "KF-LGT-009",
+  "name": "High-bay lights row 3",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU858-895690",
+  "firmware": "5.5.4",
+  "mac": "02:14:4c:c2:61:96",
+  "ip": "10.20.50.48",
+  "vlan": 50,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 2"
+  },
+  "installed": "2022-09-27",
+  "simulated": true,
+  "config": {
+    "fixtures": 10,
+    "watts_per_fixture": 150
+  }
+}

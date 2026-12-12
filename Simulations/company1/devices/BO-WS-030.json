@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-030",
+  "name": "PC - Szymon Nowicki",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO116-359369",
+  "firmware": "6.4.6",
+  "mac": "02:0a:76:e0:68:e0",
+  "ip": "10.10.30.52",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Corner office"
+  },
+  "installed": "2022-11-29",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS030",
+    "user": "Szymon Nowicki",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.72,
+    "leave": 18.34
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "SA-LEAK-001",
+  "name": "Data centre leak sensor",
+  "type": "water_leak",
+  "category": "Safety",
+  "manufacturer": "Aquaguard",
+  "model": "AG-Leak 1",
+  "serial": "AQ139-801559",
+  "firmware": "6.10.0",
+  "mac": "02:1e:87:86:df:44",
+  "ip": "10.30.50.13",
+  "vlan": 50,
+  "uplink": "SA-GW-001",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Under raised floor"
+  },
+  "installed": "2021-03-09",
+  "simulated": true,
+  "config": {}
+}

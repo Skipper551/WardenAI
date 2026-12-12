@@ -1,0 +1,26 @@
+{
+  "id": "KF-CRAC-002",
+  "name": "Server room cooling unit 2",
+  "type": "crac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "PrecisionCool PC-60",
+  "serial": "AI918-681202",
+  "firmware": "1.0.24",
+  "mac": "02:14:d1:21:d8:fe",
+  "ip": "10.20.50.12",
+  "vlan": 50,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2025-01-19",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 20,
+    "capacity_kw": 25
+  }
+}

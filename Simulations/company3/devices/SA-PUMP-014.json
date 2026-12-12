@@ -1,0 +1,25 @@
+{
+  "id": "SA-PUMP-014",
+  "name": "Intensive care unit infusion pump 6",
+  "type": "infusion_pump",
+  "category": "Medical",
+  "manufacturer": "Medifuse",
+  "model": "MF-Volumetric 3",
+  "serial": "ME986-800422",
+  "firmware": "6.10.7",
+  "mac": "02:1e:3c:9c:7e:ef",
+  "ip": "10.30.80.64",
+  "vlan": 80,
+  "uplink": "SA-AP-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Room 3"
+  },
+  "installed": "2020-04-27",
+  "simulated": true,
+  "config": {
+    "bed": "ICU-06"
+  }
+}

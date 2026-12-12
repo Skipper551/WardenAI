@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-010",
+  "name": "Pharmacy fridge 1 - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE851-294414",
+  "firmware": "6.1.26",
+  "mac": "02:1e:e8:fc:94:62",
+  "ip": "10.30.50.74",
+  "vlan": 50,
+  "uplink": "SA-GW-008",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Pharmacy store"
+  },
+  "installed": "2020-02-22",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRG-008",
+    "max_c": 8,
+    "humidity": 60
+  }
+}

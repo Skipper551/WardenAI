@@ -1,0 +1,25 @@
+{
+  "id": "KF-GW-001",
+  "name": "Server room IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY106-117677",
+  "firmware": "5.12.26",
+  "mac": "02:14:6a:21:d6:9b",
+  "ip": "10.20.10.15",
+  "vlan": 10,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Comms cabinet"
+  },
+  "installed": "2021-09-09",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

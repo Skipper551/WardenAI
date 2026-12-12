@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-010",
+  "name": "PC - Adam Ashby",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO113-586422",
+  "firmware": "3.10.24",
+  "mac": "02:1e:27:5a:80:df",
+  "ip": "10.30.30.20",
+  "vlan": 30,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Nurses' station"
+  },
+  "installed": "2024-04-27",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN010",
+    "user": "Adam Ashby",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.28,
+    "leave": 16.48,
+    "always_on": true
+  }
+}

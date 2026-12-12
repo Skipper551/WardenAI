@@ -1,0 +1,23 @@
+{
+  "id": "SA-PRN-006",
+  "name": "Admin printer 1",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Inkwell Dynamics",
+  "model": "IW-Laser 710",
+  "serial": "IN246-213733",
+  "firmware": "4.6.0",
+  "mac": "02:1e:3a:b4:b0:f2",
+  "ip": "10.30.40.20",
+  "vlan": 40,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Print room"
+  },
+  "installed": "2020-03-08",
+  "simulated": true,
+  "config": {}
+}

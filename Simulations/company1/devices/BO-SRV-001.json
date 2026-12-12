@@ -1,0 +1,46 @@
+{
+  "id": "BO-SRV-001",
+  "name": "Domain controller",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR955-209314",
+  "firmware": "6.2.26",
+  "mac": "02:0a:c2:40:fa:c8",
+  "ip": "10.10.20.11",
+  "vlan": 20,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack A1"
+  },
+  "installed": "2023-12-01",
+  "simulated": true,
+  "config": {
+    "hostname": "bo-dc01",
+    "role": "Windows AD / DNS / DHCP",
+    "os": "Windows Server (simulated)",
+    "services": [
+      "adds",
+      "dns",
+      "dhcp",
+      "ntp"
+    ],
+    "base_load": 0.12,
+    "pattern": "steady",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "A1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

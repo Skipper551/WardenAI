@@ -1,0 +1,25 @@
+{
+  "id": "SA-BED-008",
+  "name": "Emergency department bed ED-08",
+  "type": "smart_bed",
+  "category": "Medical",
+  "manufacturer": "Restwell Medical",
+  "model": "RW-Care Bed",
+  "serial": "RE144-824592",
+  "firmware": "3.11.18",
+  "mac": "02:1e:14:4e:0d:f2",
+  "ip": "10.30.80.26",
+  "vlan": 80,
+  "uplink": "SA-GW-002",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Room 4"
+  },
+  "installed": "2020-06-17",
+  "simulated": true,
+  "config": {
+    "bed": "ED-08"
+  }
+}

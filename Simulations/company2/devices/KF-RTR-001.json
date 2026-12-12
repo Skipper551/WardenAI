@@ -1,0 +1,28 @@
+{
+  "id": "KF-RTR-001",
+  "name": "Internet edge router",
+  "type": "router",
+  "category": "Network",
+  "manufacturer": "Routelight",
+  "model": "RL-9000 Edge Router",
+  "serial": "RO957-162543",
+  "firmware": "4.0.33",
+  "mac": "02:14:bb:6b:b5:fa",
+  "ip": "10.20.10.11",
+  "vlan": 10,
+  "uplink": null,
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2025-08-16",
+  "simulated": true,
+  "config": {
+    "wan_ip": "203.0.113.20",
+    "isp": "Oder Networks (fictional ISP)",
+    "wan_mbps": 1000,
+    "hostname": "kf-rtr01"
+  }
+}

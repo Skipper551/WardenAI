@@ -1,0 +1,23 @@
+{
+  "id": "SA-PRN-005",
+  "name": "Radiology printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Printora",
+  "model": "P-MFC 4520 Color MFP",
+  "serial": "PR250-137758",
+  "firmware": "5.1.13",
+  "mac": "02:1e:e1:88:9e:0b",
+  "ip": "10.30.40.16",
+  "vlan": 40,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "Reception"
+  },
+  "installed": "2022-01-22",
+  "simulated": true,
+  "config": {}
+}

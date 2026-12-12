@@ -1,0 +1,25 @@
+{
+  "id": "KF-COF-001",
+  "name": "Office coffee machine",
+  "type": "coffee_machine",
+  "category": "Amenities",
+  "manufacturer": "Brewmatic",
+  "model": "BaristaPro 900",
+  "serial": "BR647-930236",
+  "firmware": "6.3.8",
+  "mac": "02:14:0a:15:72:aa",
+  "ip": "10.20.50.32",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Kitchen"
+  },
+  "installed": "2024-03-08",
+  "simulated": true,
+  "config": {
+    "cups_per_hour": 25
+  }
+}

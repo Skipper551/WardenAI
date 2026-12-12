@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-004",
+  "name": "Laptop - Igor Pietrzyk",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO529-461884",
+  "firmware": "5.12.18",
+  "mac": "02:14:5a:5f:fb:31",
+  "ip": "10.20.30.28",
+  "vlan": 30,
+  "uplink": "KF-AP-001",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2023-11-15",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS004",
+    "user": "Igor Pietrzyk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.42,
+    "leave": 16.97
+  }
+}

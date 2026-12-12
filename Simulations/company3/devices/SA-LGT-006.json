@@ -1,0 +1,26 @@
+{
+  "id": "SA-LGT-006",
+  "name": "Intensive care unit corridor lights 3",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU433-159342",
+  "firmware": "5.10.35",
+  "mac": "02:1e:45:ab:ea:a6",
+  "ip": "10.30.50.34",
+  "vlan": 50,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Corridor"
+  },
+  "installed": "2022-10-03",
+  "simulated": true,
+  "config": {
+    "night_light": true,
+    "always_on": true
+  }
+}

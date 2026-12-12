@@ -1,0 +1,26 @@
+{
+  "id": "SA-LGT-011",
+  "name": "Ward B - Surgery corridor lights 2",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU468-500716",
+  "firmware": "1.9.35",
+  "mac": "02:1e:5b:61:8e:c4",
+  "ip": "10.30.50.57",
+  "vlan": 50,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Corridor"
+  },
+  "installed": "2025-05-15",
+  "simulated": true,
+  "config": {
+    "night_light": true,
+    "always_on": true
+  }
+}

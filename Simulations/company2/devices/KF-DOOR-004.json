@@ -1,0 +1,26 @@
+{
+  "id": "KF-DOOR-004",
+  "name": "Prototype lab door",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE264-998065",
+  "firmware": "4.5.24",
+  "mac": "02:14:cc:eb:2e:6b",
+  "ip": "10.20.60.21",
+  "vlan": 60,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Lab"
+  },
+  "installed": "2020-06-12",
+  "simulated": true,
+  "config": {
+    "door": "Prototype lab",
+    "swipes_per_hour": 10
+  }
+}

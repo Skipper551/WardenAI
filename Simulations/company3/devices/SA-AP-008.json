@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-008",
+  "name": "Ward B - Surgery Wi-Fi AP 2",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE433-385900",
+  "firmware": "4.10.40",
+  "mac": "02:1e:83:b4:17:b5",
+  "ip": "10.30.10.30",
+  "vlan": 10,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Ceiling"
+  },
+  "installed": "2025-08-30",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "KF-ROB-004",
+  "name": "Robot cell 4",
+  "type": "robot_arm",
+  "category": "Automation",
+  "manufacturer": "Kinetra",
+  "model": "KR-10 Cobot",
+  "serial": "KI997-668563",
+  "firmware": "4.9.39",
+  "mac": "02:14:07:cb:33:48",
+  "ip": "10.20.70.21",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 2"
+  },
+  "installed": "2021-10-31",
+  "simulated": true,
+  "config": {
+    "task": "Palletising",
+    "cycle_s": 30
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "BO-SMK-007",
+  "name": "Floor 2 smoke detector 3",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU506-889709",
+  "firmware": "3.6.15",
+  "mac": "02:0a:c3:a2:a7:3b",
+  "ip": "10.10.50.55",
+  "vlan": 50,
+  "uplink": "BO-GW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Open space"
+  },
+  "installed": "2020-05-09",
+  "simulated": true,
+  "config": {}
+}

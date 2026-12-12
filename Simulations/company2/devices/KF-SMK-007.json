@@ -1,0 +1,23 @@
+{
+  "id": "KF-SMK-007",
+  "name": "Lab smoke detector",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU983-124051",
+  "firmware": "4.8.25",
+  "mac": "02:14:9e:97:8d:e5",
+  "ip": "10.20.50.56",
+  "vlan": 50,
+  "uplink": "KF-GW-004",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Print farm"
+  },
+  "installed": "2024-05-22",
+  "simulated": true,
+  "config": {}
+}

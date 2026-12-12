@@ -1,0 +1,23 @@
+{
+  "id": "KF-LEAK-001",
+  "name": "Server room leak sensor",
+  "type": "water_leak",
+  "category": "Safety",
+  "manufacturer": "Aquaguard",
+  "model": "AG-Leak 1",
+  "serial": "AQ964-158318",
+  "firmware": "5.11.19",
+  "mac": "02:14:50:e9:8a:af",
+  "ip": "10.20.50.13",
+  "vlan": 50,
+  "uplink": "KF-GW-001",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Under raised floor"
+  },
+  "installed": "2025-03-31",
+  "simulated": true,
+  "config": {}
+}

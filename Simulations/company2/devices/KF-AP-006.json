@@ -1,0 +1,25 @@
+{
+  "id": "KF-AP-006",
+  "name": "Prototype lab Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE867-972552",
+  "firmware": "5.11.12",
+  "mac": "02:14:52:e4:f6:92",
+  "ip": "10.20.10.26",
+  "vlan": 10,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Ceiling"
+  },
+  "installed": "2026-04-22",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

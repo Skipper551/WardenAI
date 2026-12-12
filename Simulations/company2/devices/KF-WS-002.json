@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-002",
+  "name": "PC - Joanna Borowiec",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO364-397389",
+  "firmware": "4.7.17",
+  "mac": "02:14:0f:77:33:da",
+  "ip": "10.20.30.12",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2026-05-11",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD002",
+    "user": "Joanna Borowiec",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 9.41,
+    "leave": 17.82,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

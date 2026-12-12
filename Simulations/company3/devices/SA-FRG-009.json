@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-009",
+  "name": "Pharmacy fridge 2",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR150-234510",
+  "firmware": "3.2.1",
+  "mac": "02:1e:5b:a1:45:93",
+  "ip": "10.30.50.75",
+  "vlan": 50,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Pharmacy store"
+  },
+  "installed": "2024-04-30",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 5,
+    "contents": "vaccines, insulin, biologics",
+    "alarm_delta_c": 2
+  }
+}

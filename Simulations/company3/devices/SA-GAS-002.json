@@ -1,0 +1,25 @@
+{
+  "id": "SA-GAS-002",
+  "name": "Intensive care unit medical gas alarm panel",
+  "type": "medical_gas",
+  "category": "Utilities",
+  "manufacturer": "Gasguard",
+  "model": "GG-Alarm Panel",
+  "serial": "GA391-233480",
+  "firmware": "2.5.28",
+  "mac": "02:1e:56:9c:e6:e6",
+  "ip": "10.30.70.12",
+  "vlan": 70,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Corridor"
+  },
+  "installed": "2026-04-12",
+  "simulated": true,
+  "config": {
+    "zone": "Intensive care unit"
+  }
+}

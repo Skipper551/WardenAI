@@ -1,0 +1,26 @@
+{
+  "id": "BO-MTG-001",
+  "name": "Meeting room 'Vistula' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI391-484804",
+  "firmware": "2.9.32",
+  "mac": "02:0a:bb:c0:4e:d8",
+  "ip": "10.10.50.30",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Meeting room Vistula"
+  },
+  "installed": "2026-03-23",
+  "simulated": true,
+  "config": {
+    "room": "Vistula",
+    "seats": 6
+  }
+}

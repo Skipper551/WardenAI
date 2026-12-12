@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-004",
+  "name": "Intensive care unit switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE664-498436",
+  "firmware": "3.11.3",
+  "mac": "02:1e:34:17:86:02",
+  "ip": "10.30.10.20",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Comms cabinet"
+  },
+  "installed": "2023-04-06",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-icu"
+  }
+}

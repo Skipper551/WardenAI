@@ -1,0 +1,25 @@
+{
+  "id": "SA-GAS-004",
+  "name": "Ward B - Surgery medical gas alarm panel",
+  "type": "medical_gas",
+  "category": "Utilities",
+  "manufacturer": "Gasguard",
+  "model": "GG-Alarm Panel",
+  "serial": "GA288-998970",
+  "firmware": "5.9.38",
+  "mac": "02:1e:c0:fa:d0:ed",
+  "ip": "10.30.70.14",
+  "vlan": 70,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Corridor"
+  },
+  "installed": "2023-10-05",
+  "simulated": true,
+  "config": {
+    "zone": "Ward B - Surgery"
+  }
+}

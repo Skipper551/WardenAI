@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-012",
+  "name": "PC - Bartosz Quinn",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO985-140267",
+  "firmware": "5.4.24",
+  "mac": "02:1e:d6:a6:eb:a5",
+  "ip": "10.30.30.22",
+  "vlan": 30,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Nurses' station"
+  },
+  "installed": "2025-11-04",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN012",
+    "user": "Bartosz Quinn",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.91,
+    "leave": 17.93,
+    "always_on": true
+  }
+}

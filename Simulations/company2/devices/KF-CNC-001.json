@@ -1,0 +1,28 @@
+{
+  "id": "KF-CNC-001",
+  "name": "CNC machining centre 1",
+  "type": "cnc_machine",
+  "category": "Production",
+  "manufacturer": "Machtor",
+  "model": "VMC-850 5-Axis",
+  "serial": "MA743-974598",
+  "firmware": "5.6.33",
+  "mac": "02:14:86:d5:c1:77",
+  "ip": "10.20.70.11",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 1"
+  },
+  "installed": "2020-03-13",
+  "simulated": true,
+  "config": {
+    "cycle_s": 120,
+    "max_rpm": 12000,
+    "spindle_kw": 18,
+    "hostname": "kf-cnc01"
+  }
+}

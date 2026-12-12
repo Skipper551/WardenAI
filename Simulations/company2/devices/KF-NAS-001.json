@@ -1,0 +1,25 @@
+{
+  "id": "KF-NAS-001",
+  "name": "Engineering file NAS",
+  "type": "nas",
+  "category": "Servers",
+  "manufacturer": "Datavault",
+  "model": "DV-1240 RackStation",
+  "serial": "DA678-417720",
+  "firmware": "2.8.38",
+  "mac": "02:14:cf:36:56:52",
+  "ip": "10.20.20.19",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R1"
+  },
+  "installed": "2020-11-21",
+  "simulated": true,
+  "config": {
+    "capacity_tb": 120
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "SA-MON-024",
+  "name": "Ward B - Surgery monitor WB-04",
+  "type": "patient_monitor",
+  "category": "Medical",
+  "manufacturer": "Vitanexa Medical",
+  "model": "VX-12 Bedside Monitor",
+  "serial": "VI245-664129",
+  "firmware": "2.8.0",
+  "mac": "02:1e:97:51:4b:ee",
+  "ip": "10.30.80.106",
+  "vlan": 80,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Room 2"
+  },
+  "installed": "2025-12-02",
+  "simulated": true,
+  "config": {
+    "bed": "WB-04"
+  }
+}

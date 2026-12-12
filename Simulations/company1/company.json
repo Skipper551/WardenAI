@@ -1,0 +1,436 @@
+{
+  "name": "Brightwell & Orme Consulting",
+  "legal_name": "Brightwell & Orme Consulting Sp. z o.o. (fictional)",
+  "industry": "Business consulting (normal office company)",
+  "tagline": "A regular 3-floor office: PCs, printers, radiators, meeting rooms, kitchen gadgets",
+  "description": "Fictional mid-sized consulting firm. Typical office IT plus smart-building IoT.",
+  "address": {
+    "street": "ul. Zmyślona 14",
+    "city": "Kraków",
+    "country": "Poland",
+    "note": "fictional address"
+  },
+  "founded": 2011,
+  "employees": 70,
+  "schedule": "office",
+  "indoor_c": 21.0,
+  "server_room_c": 22.0,
+  "network": {
+    "cidr": "10.10.0.0/16",
+    "domain": "brightwell-orme.lan",
+    "wan_ip": "203.0.113.10"
+  },
+  "dashboard_port": 8001,
+  "console_port": 2301,
+  "chaos": 3,
+  "telemetry_interval_s": 300,
+  "outage_rate_h": 0.02,
+  "id": "company1",
+  "people": [
+    {
+      "name": "Joanna Fairley",
+      "badge": "80677",
+      "role": "Office manager"
+    },
+    {
+      "name": "Oskar Wrona",
+      "badge": "96962",
+      "role": "HR"
+    },
+    {
+      "name": "Natalia Fairley",
+      "badge": "47817",
+      "role": "Partner"
+    },
+    {
+      "name": "Krzysztof Wilk",
+      "badge": "67407",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Olga Borowiec",
+      "badge": "31111",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Emilia Thorne",
+      "badge": "80428",
+      "role": "Office manager"
+    },
+    {
+      "name": "Joanna Głowacka",
+      "badge": "52733",
+      "role": "HR"
+    },
+    {
+      "name": "Igor Kruk",
+      "badge": "37298",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Dawid Brzoza",
+      "badge": "49883",
+      "role": "HR"
+    },
+    {
+      "name": "Jakub Grabowska",
+      "badge": "91908",
+      "role": "Office manager"
+    },
+    {
+      "name": "Bartosz Sosna",
+      "badge": "59712",
+      "role": "HR"
+    },
+    {
+      "name": "Dawid Zielińska",
+      "badge": "63025",
+      "role": "IT admin"
+    },
+    {
+      "name": "Anna Marlow",
+      "badge": "70831",
+      "role": "HR"
+    },
+    {
+      "name": "Lucas Kowal",
+      "badge": "55287",
+      "role": "Consultant"
+    },
+    {
+      "name": "Szymon Halden",
+      "badge": "57135",
+      "role": "Consultant"
+    },
+    {
+      "name": "Olga Orzeł",
+      "badge": "30102",
+      "role": "Consultant"
+    },
+    {
+      "name": "Dawid Lis",
+      "badge": "46404",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Michał Sosna",
+      "badge": "99766",
+      "role": "Office manager"
+    },
+    {
+      "name": "Liam Lis",
+      "badge": "75333",
+      "role": "Finance"
+    },
+    {
+      "name": "Paweł Halden",
+      "badge": "79543",
+      "role": "Consultant"
+    },
+    {
+      "name": "Marek Zielińska",
+      "badge": "14193",
+      "role": "Office manager"
+    },
+    {
+      "name": "Lucas Halden",
+      "badge": "67968",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Oskar Vance",
+      "badge": "93570",
+      "role": "Analyst"
+    },
+    {
+      "name": "Paweł Fairley",
+      "badge": "36327",
+      "role": "Partner"
+    },
+    {
+      "name": "Ewa Zielińska",
+      "badge": "29658",
+      "role": "Finance"
+    },
+    {
+      "name": "Filip Sosna",
+      "badge": "18854",
+      "role": "Consultant"
+    },
+    {
+      "name": "Elena Wierzba",
+      "badge": "55924",
+      "role": "Partner"
+    },
+    {
+      "name": "Tomasz Borowiec",
+      "badge": "46525",
+      "role": "Office manager"
+    },
+    {
+      "name": "Marek Krzak",
+      "badge": "30190",
+      "role": "Finance"
+    },
+    {
+      "name": "Oskar Borowiec",
+      "badge": "65703",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Mia Vance",
+      "badge": "51832",
+      "role": "HR"
+    },
+    {
+      "name": "Agnieszka Krzak",
+      "badge": "95630",
+      "role": "Analyst"
+    },
+    {
+      "name": "Anna Nowicki",
+      "badge": "92974",
+      "role": "IT admin"
+    },
+    {
+      "name": "Oskar Grabowska",
+      "badge": "84629",
+      "role": "Consultant"
+    },
+    {
+      "name": "Filip Malina",
+      "badge": "45814",
+      "role": "Partner"
+    },
+    {
+      "name": "Joanna Wierzba",
+      "badge": "87741",
+      "role": "Office manager"
+    },
+    {
+      "name": "Filip Nowicki",
+      "badge": "27531",
+      "role": "Finance"
+    },
+    {
+      "name": "Ida Mróz",
+      "badge": "57754",
+      "role": "IT admin"
+    },
+    {
+      "name": "Igor Grabowska",
+      "badge": "17121",
+      "role": "HR"
+    },
+    {
+      "name": "Mia Zielińska",
+      "badge": "38330",
+      "role": "Analyst"
+    },
+    {
+      "name": "Jakub Sadowska",
+      "badge": "54891",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Szymon Nowicki",
+      "badge": "68639",
+      "role": "HR"
+    },
+    {
+      "name": "Szymon Pietrzyk",
+      "badge": "96882",
+      "role": "HR"
+    },
+    {
+      "name": "Ewa Brzoza",
+      "badge": "81544",
+      "role": "Office manager"
+    },
+    {
+      "name": "Kamil Mróz",
+      "badge": "49468",
+      "role": "Finance"
+    },
+    {
+      "name": "Adam Quinn",
+      "badge": "67032",
+      "role": "HR"
+    },
+    {
+      "name": "Oskar Jaworska",
+      "badge": "15309",
+      "role": "HR"
+    },
+    {
+      "name": "Tomasz Orzeł",
+      "badge": "54907",
+      "role": "Partner"
+    },
+    {
+      "name": "Emilia Mróz",
+      "badge": "16766",
+      "role": "Finance"
+    },
+    {
+      "name": "Elena Halden",
+      "badge": "36799",
+      "role": "Consultant"
+    },
+    {
+      "name": "Oskar Sikora",
+      "badge": "17634",
+      "role": "Consultant"
+    },
+    {
+      "name": "Helena Fairley",
+      "badge": "69254",
+      "role": "Finance"
+    },
+    {
+      "name": "Michał Głowacka",
+      "badge": "93334",
+      "role": "Consultant"
+    },
+    {
+      "name": "Katarzyna Halden",
+      "badge": "44862",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Marek Sikora",
+      "badge": "68944",
+      "role": "Office manager"
+    },
+    {
+      "name": "Mia Brook",
+      "badge": "19510",
+      "role": "Analyst"
+    },
+    {
+      "name": "Liam Halden",
+      "badge": "64676",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Olga Nowicki",
+      "badge": "41261",
+      "role": "Office manager"
+    },
+    {
+      "name": "Krzysztof Grabowska",
+      "badge": "79684",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Natalia Brook",
+      "badge": "35203",
+      "role": "Analyst"
+    },
+    {
+      "name": "Paweł Brook",
+      "badge": "86983",
+      "role": "HR"
+    },
+    {
+      "name": "Emilia Sadowska",
+      "badge": "14956",
+      "role": "HR"
+    },
+    {
+      "name": "Mia Halden",
+      "badge": "99575",
+      "role": "HR"
+    },
+    {
+      "name": "Agnieszka Orzeł",
+      "badge": "79140",
+      "role": "Consultant"
+    },
+    {
+      "name": "Filip Quinn",
+      "badge": "76654",
+      "role": "Analyst"
+    },
+    {
+      "name": "Liam Fairley",
+      "badge": "26895",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Jakub Wrona",
+      "badge": "68766",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Ewa Halden",
+      "badge": "17809",
+      "role": "Senior Consultant"
+    },
+    {
+      "name": "Julia Mróz",
+      "badge": "79567",
+      "role": "Consultant"
+    },
+    {
+      "name": "Agnieszka Jaworska",
+      "badge": "47778",
+      "role": "HR"
+    }
+  ],
+  "device_count": 164,
+  "zones": [
+    {
+      "key": "CORE",
+      "name": "Server room",
+      "building": "HQ",
+      "floor": 0,
+      "switch": "BO-SW-001"
+    },
+    {
+      "key": "SR",
+      "name": "Server room",
+      "building": "HQ",
+      "floor": 0,
+      "switch": "BO-SW-002",
+      "ap": [],
+      "gw": "BO-GW-001"
+    },
+    {
+      "key": "F1",
+      "name": "Floor 1",
+      "building": "HQ",
+      "floor": 1,
+      "switch": "BO-SW-003",
+      "ap": [
+        "BO-AP-001",
+        "BO-AP-002"
+      ],
+      "gw": "BO-GW-002"
+    },
+    {
+      "key": "F2",
+      "name": "Floor 2",
+      "building": "HQ",
+      "floor": 2,
+      "switch": "BO-SW-004",
+      "ap": [
+        "BO-AP-003",
+        "BO-AP-004"
+      ],
+      "gw": "BO-GW-003"
+    },
+    {
+      "key": "F3",
+      "name": "Floor 3",
+      "building": "HQ",
+      "floor": 3,
+      "switch": "BO-SW-005",
+      "ap": [
+        "BO-AP-005",
+        "BO-AP-006"
+      ],
+      "gw": "BO-GW-004"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "BO-AHU-001",
+  "name": "Rooftop air handling unit",
+  "type": "hvac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "AHU-Compact 6000",
+  "serial": "AI401-399649",
+  "firmware": "5.6.10",
+  "mac": "02:0a:c4:a3:73:9a",
+  "ip": "10.10.50.14",
+  "vlan": 50,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Roof"
+  },
+  "installed": "2020-08-19",
+  "simulated": true,
+  "config": {
+    "fan_kw": 11,
+    "air_changes_h": 4
+  }
+}

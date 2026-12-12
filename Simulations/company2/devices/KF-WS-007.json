@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-007",
+  "name": "PC - Liam Sadowska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO463-441598",
+  "firmware": "5.0.20",
+  "mac": "02:14:5f:8e:9b:1f",
+  "ip": "10.20.30.17",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2020-12-24",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD007",
+    "user": "Liam Sadowska",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 8.83,
+    "leave": 18.28,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

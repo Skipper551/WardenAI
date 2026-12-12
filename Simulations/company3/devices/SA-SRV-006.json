@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-006",
+  "name": "Integration engine",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO724-996619",
+  "firmware": "4.10.35",
+  "mac": "02:1e:5d:85:a9:73",
+  "ip": "10.30.20.16",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R2"
+  },
+  "installed": "2025-03-02",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-int01",
+    "role": "HL7 / FHIR integration",
+    "os": "Linux (simulated)",
+    "services": [
+      "hl7-engine",
+      "fhir-api",
+      "mq"
+    ],
+    "base_load": 0.3,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R2",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-006",
+  "name": "Ward B - Surgery switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE832-346254",
+  "firmware": "1.2.10",
+  "mac": "02:1e:85:6d:a9:7b",
+  "ip": "10.30.10.28",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Comms cabinet"
+  },
+  "installed": "2020-03-29",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-wb"
+  }
+}

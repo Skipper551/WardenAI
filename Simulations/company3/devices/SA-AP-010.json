@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-010",
+  "name": "Laboratory Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE760-158979",
+  "firmware": "2.11.11",
+  "mac": "02:1e:4d:e0:1f:9f",
+  "ip": "10.30.10.36",
+  "vlan": 10,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Ceiling"
+  },
+  "installed": "2019-09-20",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

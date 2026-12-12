@@ -1,0 +1,26 @@
+{
+  "id": "SA-AHU-003",
+  "name": "Main building AHU 2",
+  "type": "hvac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "AHU-Compact 6000",
+  "serial": "AI475-997569",
+  "firmware": "3.1.13",
+  "mac": "02:1e:ec:7f:23:dc",
+  "ip": "10.30.50.93",
+  "vlan": 50,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Plant room"
+  },
+  "installed": "2022-11-06",
+  "simulated": true,
+  "config": {
+    "fan_kw": 30,
+    "min_fan": 35
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-005",
+  "name": "Laboratory information system",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO563-617568",
+  "firmware": "5.7.22",
+  "mac": "02:1e:2e:cc:8d:d5",
+  "ip": "10.30.20.15",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R2"
+  },
+  "installed": "2023-11-10",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-lis01",
+    "role": "Laboratory",
+    "os": "Linux (simulated)",
+    "services": [
+      "lis-core",
+      "analyzer-interface",
+      "hl7-out"
+    ],
+    "base_load": 0.3,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R2",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "BO-MTG-004",
+  "name": "Meeting room 'Baltic' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI351-993071",
+  "firmware": "3.7.27",
+  "mac": "02:0a:ee:a9:72:90",
+  "ip": "10.10.50.52",
+  "vlan": 50,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Meeting room Baltic"
+  },
+  "installed": "2024-04-28",
+  "simulated": true,
+  "config": {
+    "room": "Baltic",
+    "seats": 8
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "BO-DOOR-001",
+  "name": "Server room door",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE753-308035",
+  "firmware": "3.2.37",
+  "mac": "02:0a:75:51:d1:7d",
+  "ip": "10.10.60.12",
+  "vlan": 60,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2022-10-01",
+  "simulated": true,
+  "config": {
+    "door": "Server room",
+    "swipes_per_hour": 2
+  }
+}

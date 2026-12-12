@@ -1,0 +1,28 @@
+{
+  "id": "BO-PLG-003",
+  "name": "Kitchen smart plug - Dishwasher",
+  "type": "smart_plug",
+  "category": "Power",
+  "manufacturer": "Lumora",
+  "model": "PlugIQ 16A",
+  "serial": "LU518-485869",
+  "firmware": "6.5.40",
+  "mac": "02:0a:fb:d0:11:f1",
+  "ip": "10.10.20.19",
+  "vlan": 20,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2025-02-03",
+  "simulated": true,
+  "config": {
+    "load": "Dishwasher",
+    "load_w": 1800,
+    "duty": 0.3,
+    "schedule": "office"
+  }
+}

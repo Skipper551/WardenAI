@@ -1,0 +1,26 @@
+{
+  "id": "SA-PRN-003",
+  "name": "Ward A - Internal medicine printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Inkwell Dynamics",
+  "model": "IW-Laser 710",
+  "serial": "IN591-905537",
+  "firmware": "4.12.33",
+  "mac": "02:1e:6b:a0:ec:99",
+  "ip": "10.30.40.14",
+  "vlan": 40,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Nurses' station"
+  },
+  "installed": "2023-09-01",
+  "simulated": true,
+  "config": {
+    "color": false,
+    "jobs_per_hour": 12
+  }
+}

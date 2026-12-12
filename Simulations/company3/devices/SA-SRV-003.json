@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-003",
+  "name": "EHR database server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO230-124882",
+  "firmware": "2.6.23",
+  "mac": "02:1e:5e:d0:12:f3",
+  "ip": "10.30.20.13",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R1"
+  },
+  "installed": "2019-07-22",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-ehr-db01",
+    "role": "Database",
+    "os": "Linux (simulated)",
+    "services": [
+      "postgresql",
+      "replication",
+      "pgbouncer"
+    ],
+    "base_load": 0.45,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

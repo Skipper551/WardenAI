@@ -1,0 +1,26 @@
+{
+  "id": "SA-DOOR-007",
+  "name": "MRI zone IV door",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE194-682391",
+  "firmware": "5.0.10",
+  "mac": "02:1e:5e:04:56:f4",
+  "ip": "10.30.60.23",
+  "vlan": 60,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "MRI suite"
+  },
+  "installed": "2022-05-20",
+  "simulated": true,
+  "config": {
+    "door": "MRI controlled zone",
+    "swipes_per_hour": 6
+  }
+}

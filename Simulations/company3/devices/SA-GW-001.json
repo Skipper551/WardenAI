@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-001",
+  "name": "Data centre IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY358-338525",
+  "firmware": "4.0.9",
+  "mac": "02:1e:57:c3:36:7a",
+  "ip": "10.30.10.15",
+  "vlan": 10,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Comms cabinet"
+  },
+  "installed": "2021-02-04",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

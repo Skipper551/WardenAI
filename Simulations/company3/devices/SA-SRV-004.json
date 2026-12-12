@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-004",
+  "name": "PACS image server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR693-650773",
+  "firmware": "5.5.8",
+  "mac": "02:1e:a9:10:58:87",
+  "ip": "10.30.20.14",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R1"
+  },
+  "installed": "2025-04-29",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-pacs01",
+    "role": "Radiology image archive",
+    "os": "Linux (simulated)",
+    "services": [
+      "dicom-store",
+      "dicom-router",
+      "viewer-web"
+    ],
+    "base_load": 0.35,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 12000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

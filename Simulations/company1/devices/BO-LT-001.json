@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-001",
+  "name": "Laptop - Bartosz Sosna",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO648-783188",
+  "firmware": "4.10.10",
+  "mac": "02:0a:32:0e:d1:4c",
+  "ip": "10.10.30.21",
+  "vlan": 30,
+  "uplink": "BO-AP-001",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Hot desk"
+  },
+  "installed": "2021-11-07",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS001",
+    "user": "Bartosz Sosna",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.11,
+    "leave": 17.08
+  }
+}

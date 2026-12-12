@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-013",
+  "name": "Pharmacy freezer - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE752-805782",
+  "firmware": "1.3.36",
+  "mac": "02:1e:ea:fa:44:7e",
+  "ip": "10.30.50.80",
+  "vlan": 50,
+  "uplink": "SA-GW-008",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Pharmacy store"
+  },
+  "installed": "2021-02-19",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRZ-003",
+    "max_c": -19,
+    "humidity": 60
+  }
+}

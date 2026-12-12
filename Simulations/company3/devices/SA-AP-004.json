@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-004",
+  "name": "Intensive care unit Wi-Fi AP 2",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE329-729734",
+  "firmware": "5.10.9",
+  "mac": "02:1e:ea:28:b7:da",
+  "ip": "10.30.10.22",
+  "vlan": 10,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Ceiling"
+  },
+  "installed": "2019-11-10",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

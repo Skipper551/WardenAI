@@ -1,0 +1,23 @@
+{
+  "id": "KF-CAM-001",
+  "name": "Server room camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP704-592307",
+  "firmware": "3.12.12",
+  "mac": "02:14:3c:27:34:04",
+  "ip": "10.20.60.12",
+  "vlan": 60,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2022-02-12",
+  "simulated": true,
+  "config": {}
+}

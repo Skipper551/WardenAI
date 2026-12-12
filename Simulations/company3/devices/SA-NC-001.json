@@ -1,0 +1,27 @@
+{
+  "id": "SA-NC-001",
+  "name": "Emergency department nurse call station",
+  "type": "nurse_call",
+  "category": "Medical",
+  "manufacturer": "Carelink",
+  "model": "CL-Ward Station",
+  "serial": "CA337-177263",
+  "firmware": "4.0.6",
+  "mac": "02:1e:1b:73:b3:e0",
+  "ip": "10.30.80.11",
+  "vlan": 80,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Nurses' station"
+  },
+  "installed": "2020-02-01",
+  "simulated": true,
+  "config": {
+    "ward": "Emergency department",
+    "rooms": 8,
+    "calls_per_hour": 14
+  }
+}

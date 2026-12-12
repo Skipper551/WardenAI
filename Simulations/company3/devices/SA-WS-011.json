@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-011",
+  "name": "PC - Olga Pietrzyk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO860-976738",
+  "firmware": "2.6.29",
+  "mac": "02:1e:35:d5:82:fe",
+  "ip": "10.30.30.21",
+  "vlan": 30,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Nurses' station"
+  },
+  "installed": "2022-05-14",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN011",
+    "user": "Olga Pietrzyk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.23,
+    "leave": 17.05,
+    "always_on": true
+  }
+}

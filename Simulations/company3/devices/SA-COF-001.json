@@ -1,0 +1,25 @@
+{
+  "id": "SA-COF-001",
+  "name": "Staff room coffee machine",
+  "type": "coffee_machine",
+  "category": "Amenities",
+  "manufacturer": "Brewmatic",
+  "model": "BaristaPro 900",
+  "serial": "BR796-158075",
+  "firmware": "6.1.28",
+  "mac": "02:1e:81:18:7f:99",
+  "ip": "10.30.50.87",
+  "vlan": 50,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Staff room"
+  },
+  "installed": "2022-10-18",
+  "simulated": true,
+  "config": {
+    "cups_per_hour": 30
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "KF-SRV-002",
+  "name": "CAD license server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO261-489532",
+  "firmware": "6.0.8",
+  "mac": "02:14:c8:7f:b4:9e",
+  "ip": "10.20.20.12",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R1"
+  },
+  "installed": "2021-11-26",
+  "simulated": true,
+  "config": {
+    "hostname": "kf-lic01",
+    "role": "License manager",
+    "os": "Linux (simulated)",
+    "services": [
+      "flexlm-sim",
+      "license-portal"
+    ],
+    "base_load": 0.05,
+    "pattern": "steady",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

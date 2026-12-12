@@ -1,0 +1,45 @@
+{
+  "id": "KF-SRV-007",
+  "name": "Simulation cluster node 3",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO116-460192",
+  "firmware": "6.10.11",
+  "mac": "02:14:a3:b3:5b:d5",
+  "ip": "10.20.20.17",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R2"
+  },
+  "installed": "2023-11-10",
+  "simulated": true,
+  "config": {
+    "hostname": "kf-hpc03",
+    "role": "HPC / FEA / CFD compute",
+    "os": "Linux (simulated)",
+    "services": [
+      "slurm-node",
+      "mpi",
+      "fea-solver"
+    ],
+    "base_load": 0.75,
+    "pattern": "compute",
+    "cores": 96,
+    "ram_gb": 512,
+    "disks": {
+      "/": 480,
+      "/scratch": 7600
+    },
+    "rack": "R2",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.15
+  }
+}

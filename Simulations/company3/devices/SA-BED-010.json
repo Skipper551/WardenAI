@@ -1,0 +1,25 @@
+{
+  "id": "SA-BED-010",
+  "name": "Intensive care unit bed ICU-02",
+  "type": "smart_bed",
+  "category": "Medical",
+  "manufacturer": "Restwell Medical",
+  "model": "RW-Care Bed",
+  "serial": "RE245-197913",
+  "firmware": "4.10.13",
+  "mac": "02:1e:15:be:bf:01",
+  "ip": "10.30.80.40",
+  "vlan": 80,
+  "uplink": "SA-GW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Room 1"
+  },
+  "installed": "2025-02-27",
+  "simulated": true,
+  "config": {
+    "bed": "ICU-02"
+  }
+}

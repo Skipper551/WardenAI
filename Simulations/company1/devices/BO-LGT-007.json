@@ -1,0 +1,25 @@
+{
+  "id": "BO-LGT-007",
+  "name": "Floor 2 lights - Open space 2",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU989-858730",
+  "firmware": "1.11.22",
+  "mac": "02:0a:ac:f3:b3:01",
+  "ip": "10.10.50.44",
+  "vlan": 50,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Open space"
+  },
+  "installed": "2019-08-01",
+  "simulated": true,
+  "config": {
+    "fixtures": 8
+  }
+}

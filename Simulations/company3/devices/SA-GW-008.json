@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-008",
+  "name": "Pharmacy & CSSD IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY515-813066",
+  "firmware": "6.9.31",
+  "mac": "02:1e:db:6b:f6:aa",
+  "ip": "10.30.10.40",
+  "vlan": 10,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Comms cabinet"
+  },
+  "installed": "2020-10-11",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

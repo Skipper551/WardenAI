@@ -1,0 +1,26 @@
+{
+  "id": "KF-LGT-011",
+  "name": "High-bay lights row 5",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU599-552380",
+  "firmware": "3.6.21",
+  "mac": "02:14:aa:5c:b9:18",
+  "ip": "10.20.50.50",
+  "vlan": 50,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 3"
+  },
+  "installed": "2020-08-25",
+  "simulated": true,
+  "config": {
+    "fixtures": 10,
+    "watts_per_fixture": 150
+  }
+}

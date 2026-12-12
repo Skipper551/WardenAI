@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-009",
+  "name": "Administration IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY974-124244",
+  "firmware": "5.11.0",
+  "mac": "02:1e:83:82:62:ca",
+  "ip": "10.30.10.44",
+  "vlan": 10,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Comms cabinet"
+  },
+  "installed": "2023-06-07",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

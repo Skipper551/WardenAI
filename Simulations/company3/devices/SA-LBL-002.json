@@ -1,0 +1,26 @@
+{
+  "id": "SA-LBL-002",
+  "name": "Sample label printer 1",
+  "type": "label_printer",
+  "category": "Printers",
+  "manufacturer": "Tagwave",
+  "model": "TL-410 Thermal Label",
+  "serial": "TA865-230952",
+  "firmware": "3.10.34",
+  "mac": "02:1e:fd:2f:e0:c2",
+  "ip": "10.30.40.17",
+  "vlan": 40,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Sample reception"
+  },
+  "installed": "2023-04-01",
+  "simulated": true,
+  "config": {
+    "media": "Sample tube label",
+    "labels_per_hour": 200
+  }
+}

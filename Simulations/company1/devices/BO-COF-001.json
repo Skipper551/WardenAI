@@ -1,0 +1,25 @@
+{
+  "id": "BO-COF-001",
+  "name": "Kitchen coffee machine (F1)",
+  "type": "coffee_machine",
+  "category": "Amenities",
+  "manufacturer": "Brewmatic",
+  "model": "BaristaPro 900",
+  "serial": "BR122-344597",
+  "firmware": "3.0.4",
+  "mac": "02:0a:61:7c:ba:aa",
+  "ip": "10.10.50.76",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2025-10-30",
+  "simulated": true,
+  "config": {
+    "cups_per_hour": 20
+  }
+}

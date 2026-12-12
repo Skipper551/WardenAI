@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-008",
+  "name": "Plasma freezer - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE743-169501",
+  "firmware": "3.4.39",
+  "mac": "02:1e:2c:3b:07:43",
+  "ip": "10.30.50.70",
+  "vlan": 50,
+  "uplink": "SA-GW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Blood bank"
+  },
+  "installed": "2024-12-22",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRZ-001",
+    "max_c": -24,
+    "humidity": 60
+  }
+}

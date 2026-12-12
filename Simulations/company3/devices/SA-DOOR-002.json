@@ -1,0 +1,26 @@
+{
+  "id": "SA-DOOR-002",
+  "name": "Emergency department entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE442-758310",
+  "firmware": "2.9.11",
+  "mac": "02:1e:1e:03:a6:3b",
+  "ip": "10.30.60.14",
+  "vlan": 60,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Ward entrance"
+  },
+  "installed": "2025-07-23",
+  "simulated": true,
+  "config": {
+    "door": "Emergency department entrance",
+    "swipes_per_hour": 30
+  }
+}

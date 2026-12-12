@@ -1,0 +1,23 @@
+{
+  "id": "SA-SMK-006",
+  "name": "Intensive care unit smoke detector 3",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU470-695477",
+  "firmware": "5.11.25",
+  "mac": "02:1e:f9:65:c3:3f",
+  "ip": "10.30.50.37",
+  "vlan": 50,
+  "uplink": "SA-GW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Room 3"
+  },
+  "installed": "2025-04-09",
+  "simulated": true,
+  "config": {}
+}

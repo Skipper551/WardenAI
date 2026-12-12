@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-001",
+  "name": "EHR application server 1",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR312-202922",
+  "firmware": "2.12.36",
+  "mac": "02:1e:6c:57:d7:6f",
+  "ip": "10.30.20.11",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R1"
+  },
+  "installed": "2023-04-24",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-ehr-app01",
+    "role": "Electronic health record",
+    "os": "Linux (simulated)",
+    "services": [
+      "ehr-web",
+      "ehr-api",
+      "hl7-listener"
+    ],
+    "base_load": 0.4,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

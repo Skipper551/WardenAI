@@ -1,0 +1,23 @@
+{
+  "id": "BO-MOT-003",
+  "name": "Floor 2 motion sensor 1",
+  "type": "motion_sensor",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "PIR-M2",
+  "serial": "SE195-678721",
+  "firmware": "5.11.2",
+  "mac": "02:0a:85:61:65:d3",
+  "ip": "10.10.50.49",
+  "vlan": 50,
+  "uplink": "BO-GW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Open space"
+  },
+  "installed": "2024-10-22",
+  "simulated": true,
+  "config": {}
+}

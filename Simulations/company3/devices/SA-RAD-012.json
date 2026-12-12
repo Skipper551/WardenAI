@@ -1,0 +1,26 @@
+{
+  "id": "SA-RAD-012",
+  "name": "Ward A - Internal medicine radiator 4",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA449-795535",
+  "firmware": "3.0.1",
+  "mac": "02:1e:c8:3a:ec:86",
+  "ip": "10.30.50.43",
+  "vlan": 50,
+  "uplink": "SA-GW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Room 4"
+  },
+  "installed": "2019-06-05",
+  "simulated": true,
+  "config": {
+    "always_occupied": true,
+    "comfort_c": 22.5
+  }
+}

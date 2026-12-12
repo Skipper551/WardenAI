@@ -1,0 +1,25 @@
+{
+  "id": "KF-GW-004",
+  "name": "Prototype lab IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY424-405739",
+  "firmware": "3.3.18",
+  "mac": "02:14:2c:66:fe:e3",
+  "ip": "10.20.10.27",
+  "vlan": 10,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Comms cabinet"
+  },
+  "installed": "2021-06-14",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

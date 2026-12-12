@@ -1,0 +1,25 @@
+{
+  "id": "SA-VND-002",
+  "name": "ED waiting room vending machine",
+  "type": "vending_machine",
+  "category": "Amenities",
+  "manufacturer": "Vendico",
+  "model": "SnackTower V8",
+  "serial": "VE648-599574",
+  "firmware": "4.6.28",
+  "mac": "02:1e:72:c7:77:a9",
+  "ip": "10.30.50.89",
+  "vlan": 50,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Waiting room"
+  },
+  "installed": "2025-07-11",
+  "simulated": true,
+  "config": {
+    "sales_per_hour": 15
+  }
+}

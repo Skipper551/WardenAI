@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-007",
+  "name": "PC - Joanna Głowacka",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO263-215502",
+  "firmware": "1.8.10",
+  "mac": "02:0a:4e:0a:73:fa",
+  "ip": "10.10.30.17",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Open space"
+  },
+  "installed": "2024-11-23",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS007",
+    "user": "Joanna Głowacka",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.93,
+    "leave": 15.72
+  }
+}

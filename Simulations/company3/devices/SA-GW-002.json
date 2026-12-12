@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-002",
+  "name": "Emergency department IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY700-967187",
+  "firmware": "4.10.16",
+  "mac": "02:1e:b8:2d:18:ec",
+  "ip": "10.30.10.19",
+  "vlan": 10,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Comms cabinet"
+  },
+  "installed": "2023-12-21",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

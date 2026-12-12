@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-018",
+  "name": "PC - Paweł Fairley",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO582-450965",
+  "firmware": "3.7.16",
+  "mac": "02:0a:83:72:c7:2c",
+  "ip": "10.10.30.34",
+  "vlan": 30,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Open space"
+  },
+  "installed": "2025-09-03",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS018",
+    "user": "Paweł Fairley",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.26,
+    "leave": 17.48
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "BO-GW-003",
+  "name": "Floor 2 IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY840-932051",
+  "firmware": "2.10.39",
+  "mac": "02:0a:23:94:b5:f4",
+  "ip": "10.10.10.23",
+  "vlan": 10,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Comms cabinet"
+  },
+  "installed": "2020-10-18",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

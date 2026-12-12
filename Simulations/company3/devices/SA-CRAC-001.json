@@ -1,0 +1,26 @@
+{
+  "id": "SA-CRAC-001",
+  "name": "Data centre cooling 1",
+  "type": "crac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "PrecisionCool PC-60",
+  "serial": "AI965-836556",
+  "firmware": "6.8.15",
+  "mac": "02:1e:74:8a:a5:aa",
+  "ip": "10.30.50.11",
+  "vlan": 50,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Data centre"
+  },
+  "installed": "2024-12-14",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 20,
+    "capacity_kw": 30
+  }
+}

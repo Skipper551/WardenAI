@@ -1,0 +1,23 @@
+{
+  "id": "SA-LEAK-003",
+  "name": "Plant room leak sensor 2",
+  "type": "water_leak",
+  "category": "Safety",
+  "manufacturer": "Aquaguard",
+  "model": "AG-Leak 1",
+  "serial": "AQ910-166219",
+  "firmware": "6.4.26",
+  "mac": "02:1e:f9:87:0f:40",
+  "ip": "10.30.50.98",
+  "vlan": 50,
+  "uplink": "SA-GW-009",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Plant room"
+  },
+  "installed": "2023-08-11",
+  "simulated": true,
+  "config": {}
+}

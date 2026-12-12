@@ -1,0 +1,27 @@
+{
+  "id": "BO-TMP-001",
+  "name": "Kitchen fridge (F1) - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE336-346793",
+  "firmware": "4.12.26",
+  "mac": "02:0a:8b:1f:6c:1d",
+  "ip": "10.10.50.79",
+  "vlan": 50,
+  "uplink": "BO-GW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2026-02-13",
+  "simulated": true,
+  "config": {
+    "follows": "BO-FRG-001",
+    "max_c": 9,
+    "humidity": 60
+  }
+}

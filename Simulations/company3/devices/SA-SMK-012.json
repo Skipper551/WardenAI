@@ -1,0 +1,23 @@
+{
+  "id": "SA-SMK-012",
+  "name": "Ward B - Surgery smoke detector 3",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU501-974184",
+  "firmware": "6.6.40",
+  "mac": "02:1e:c7:1c:bb:68",
+  "ip": "10.30.50.61",
+  "vlan": 50,
+  "uplink": "SA-GW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Room 3"
+  },
+  "installed": "2023-05-26",
+  "simulated": true,
+  "config": {}
+}

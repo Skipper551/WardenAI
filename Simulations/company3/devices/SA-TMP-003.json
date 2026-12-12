@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-003",
+  "name": "Ward A - Internal medicine medication fridge - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE747-594276",
+  "firmware": "1.3.20",
+  "mac": "02:1e:9a:8a:fd:75",
+  "ip": "10.30.50.39",
+  "vlan": 50,
+  "uplink": "SA-GW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Medication room"
+  },
+  "installed": "2025-04-25",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRG-003",
+    "max_c": 8,
+    "humidity": 60
+  }
+}

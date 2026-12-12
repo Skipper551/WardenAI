@@ -1,0 +1,25 @@
+{
+  "id": "BO-CAM-001",
+  "name": "Server room camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP784-104822",
+  "firmware": "1.5.2",
+  "mac": "02:0a:b7:26:80:5b",
+  "ip": "10.10.60.11",
+  "vlan": 60,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2020-09-24",
+  "simulated": true,
+  "config": {
+    "retention_days": 90
+  }
+}

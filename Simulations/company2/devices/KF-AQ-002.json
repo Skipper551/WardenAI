@@ -1,0 +1,25 @@
+{
+  "id": "KF-AQ-002",
+  "name": "Print farm air quality",
+  "type": "air_quality",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "AirSense Q3",
+  "serial": "SE566-738122",
+  "firmware": "1.10.0",
+  "mac": "02:14:d7:46:4e:06",
+  "ip": "10.20.50.55",
+  "vlan": 50,
+  "uplink": "KF-GW-004",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Print farm"
+  },
+  "installed": "2020-12-06",
+  "simulated": true,
+  "config": {
+    "crowding": 1.3
+  }
+}

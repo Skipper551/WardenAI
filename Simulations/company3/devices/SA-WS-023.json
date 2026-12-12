@@ -1,0 +1,29 @@
+{
+  "id": "SA-WS-023",
+  "name": "PC - Anna Krzak",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO251-983364",
+  "firmware": "5.8.38",
+  "mac": "02:1e:2a:49:21:9e",
+  "ip": "10.30.30.33",
+  "vlan": 30,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2020-08-23",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS023",
+    "user": "Anna Krzak",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.01,
+    "leave": 15.9
+  }
+}

@@ -1,0 +1,165 @@
+id,name,type,category,manufacturer,model,serial,firmware,ip,mac,vlan,building,floor,zone,room,uplink,installed
+BO-RTR-001,Internet edge router,router,Network,Routelight,RL-9000 Edge Router,RO813-133995,2.4.24,10.10.10.11,02:0a:c6:c2:4d:aa,10,HQ,0,Server room,Server room,,2021-09-16
+BO-FW-001,Perimeter firewall,firewall,Network,Bastionwall,BW-600 NGFW,BA712-272221,4.7.31,10.10.10.12,02:0a:7c:66:d0:4d,10,HQ,0,Server room,Server room,BO-RTR-001,2021-03-04
+BO-SW-001,Core switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE329-426855,5.4.2,10.10.10.13,02:0a:0d:61:a8:13,10,HQ,0,Server room,Server room,BO-FW-001,2023-03-17
+BO-SW-002,Server room switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE970-158231,4.10.19,10.10.10.14,02:0a:82:bd:ea:87,10,HQ,0,Server room,Comms cabinet,BO-SW-001,2020-01-10
+BO-GW-001,Server room IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY972-502960,1.5.3,10.10.10.15,02:0a:0a:be:f6:16,10,HQ,0,Server room,Comms cabinet,BO-SW-002,2021-08-07
+BO-SRV-001,Domain controller,server,Servers,Ironvale Systems,IV-R740 2U,IR955-209314,6.2.26,10.10.20.11,02:0a:c2:40:fa:c8,20,HQ,0,Server room,Rack A1,BO-SW-002,2023-12-01
+BO-SRV-002,File server,server,Servers,Corelith,Stratus S2 1U,CO241-894679,2.8.31,10.10.20.12,02:0a:bc:6d:91:cb,20,HQ,0,Server room,Rack A1,BO-SW-002,2022-05-02
+BO-SRV-003,CRM & ERP app server,server,Servers,Ironvale Systems,IV-R740 2U,IR830-842391,1.12.31,10.10.20.13,02:0a:d7:17:1b:36,20,HQ,0,Server room,Rack A1,BO-SW-002,2022-03-17
+BO-SRV-004,Backup server,server,Servers,Corelith,Stratus S2 1U,CO591-354379,2.12.28,10.10.20.14,02:0a:be:93:45:ba,20,HQ,0,Server room,Rack A1,BO-SW-002,2019-09-20
+BO-NAS-001,Archive NAS,nas,Servers,Datavault,DV-1240 RackStation,DA793-575828,3.5.24,10.10.20.15,02:0a:33:f6:31:1f,20,HQ,0,Server room,Rack A1,BO-SW-002,2020-11-05
+BO-UPS-001,Server room UPS,ups,Power,Voltreon,VX-10K Online UPS,VO811-157147,3.11.37,10.10.20.16,02:0a:77:d5:d6:58,20,HQ,0,Server room,Rack A1,BO-SW-002,2020-02-27
+BO-CRAC-001,Server room air conditioner,crac_unit,Climate,Airvana,PrecisionCool PC-60,AI675-857093,3.8.36,10.10.50.11,02:0a:57:82:51:40,50,HQ,0,Server room,Server room,BO-SW-002,2025-07-11
+BO-LEAK-001,Server room floor leak sensor,water_leak,Safety,Aquaguard,AG-Leak 1,AQ672-296829,4.1.38,10.10.50.12,02:0a:2c:62:47:1a,50,HQ,0,Server room,Under raised floor,BO-GW-001,2020-08-26
+BO-SMK-001,Server room smoke detector,smoke_detector,Safety,Fumora,FD-200 Optical,FU290-266260,4.6.30,10.10.50.13,02:0a:ff:9c:5e:47,50,HQ,0,Server room,Ceiling,BO-GW-001,2019-09-01
+BO-CAM-001,Server room camera,ip_camera,Security,Opticore,OC-4K Dome,OP784-104822,1.5.2,10.10.60.11,02:0a:b7:26:80:5b,60,HQ,0,Server room,Server room,BO-SW-002,2020-09-24
+BO-DOOR-001,Server room door,door_access,Security,Sentrix,AccessPoint R20 Reader,SE753-308035,3.2.37,10.10.60.12,02:0a:75:51:d1:7d,60,HQ,0,Server room,Server room,BO-SW-002,2022-10-01
+BO-AHU-001,Rooftop air handling unit,hvac_unit,Climate,Airvana,AHU-Compact 6000,AI401-399649,5.6.10,10.10.50.14,02:0a:c4:a3:73:9a,50,HQ,0,Server room,Roof,BO-SW-002,2020-08-19
+BO-ELV-001,Main elevator,elevator,Building,Liftronic,LX-1600 MRL,LI356-322037,4.7.36,10.10.50.15,02:0a:c1:37:df:5c,50,HQ,0,Server room,Core,BO-SW-002,2021-05-08
+BO-SW-003,Floor 1 switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE997-917972,1.4.11,10.10.10.16,02:0a:35:29:d4:ca,10,HQ,1,Floor 1,Comms cabinet,BO-SW-001,2025-12-06
+BO-AP-001,Floor 1 Wi-Fi AP 1,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE803-285643,2.12.35,10.10.10.17,02:0a:cf:1f:b5:29,10,HQ,1,Floor 1,Ceiling,BO-SW-003,2022-06-14
+BO-AP-002,Floor 1 Wi-Fi AP 2,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE834-628602,2.12.33,10.10.10.18,02:0a:58:1b:c5:ba,10,HQ,1,Floor 1,Ceiling,BO-SW-003,2024-06-05
+BO-GW-002,Floor 1 IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY607-587433,6.10.15,10.10.10.19,02:0a:76:b9:58:06,10,HQ,1,Floor 1,Comms cabinet,BO-SW-003,2022-06-21
+BO-THS-001,Floor 1 zone thermostat,thermostat,Climate,Calderra,Zone Pro T5,CA463-835426,1.11.40,10.10.50.16,02:0a:a4:23:d7:e0,50,HQ,1,Floor 1,Corridor,BO-SW-003,2022-11-25
+BO-WS-001,PC - Joanna Fairley,workstation,Computers,Novabyte,OfficeLine 5500,NO183-930571,4.6.19,10.10.30.11,02:0a:b1:a7:23:1d,30,HQ,1,Floor 1,Open space,BO-SW-003,2021-07-02
+BO-WS-002,PC - Oskar Wrona,workstation,Computers,Corelith,Vertex D7 Desktop,CO827-251143,3.11.39,10.10.30.12,02:0a:45:92:89:34,30,HQ,1,Floor 1,Open space,BO-SW-003,2019-04-25
+BO-WS-003,PC - Natalia Fairley,workstation,Computers,Novabyte,OfficeLine 5500,NO525-804242,5.8.14,10.10.30.13,02:0a:90:bf:ac:4a,30,HQ,1,Floor 1,Open space,BO-SW-003,2023-11-15
+BO-WS-004,PC - Krzysztof Wilk,workstation,Computers,Novabyte,OfficeLine 5500,NO176-814870,3.1.19,10.10.30.14,02:0a:64:78:a9:57,30,HQ,1,Floor 1,Focus room,BO-SW-003,2025-01-15
+BO-WS-005,PC - Olga Borowiec,workstation,Computers,Corelith,Vertex D7 Desktop,CO747-708146,4.1.29,10.10.30.15,02:0a:7b:11:03:93,30,HQ,1,Floor 1,Corner office,BO-SW-003,2022-11-03
+BO-WS-006,PC - Emilia Thorne,workstation,Computers,Novabyte,OfficeLine 5500,NO689-213401,3.4.35,10.10.30.16,02:0a:c6:ab:d4:23,30,HQ,1,Floor 1,Open space,BO-SW-003,2024-04-07
+BO-WS-007,PC - Joanna Głowacka,workstation,Computers,Corelith,Vertex D7 Desktop,CO263-215502,1.8.10,10.10.30.17,02:0a:4e:0a:73:fa,30,HQ,1,Floor 1,Open space,BO-SW-003,2024-11-23
+BO-WS-008,PC - Igor Kruk,workstation,Computers,Novabyte,OfficeLine 5500,NO443-814177,2.1.12,10.10.30.18,02:0a:ed:26:52:91,30,HQ,1,Floor 1,Open space,BO-SW-003,2026-03-12
+BO-WS-009,PC - Dawid Brzoza,workstation,Computers,Novabyte,OfficeLine 5500,NO515-133890,6.2.26,10.10.30.19,02:0a:14:5d:b2:1c,30,HQ,1,Floor 1,Focus room,BO-SW-003,2024-12-12
+BO-WS-010,PC - Jakub Grabowska,workstation,Computers,Corelith,Vertex D7 Desktop,CO847-508963,2.6.11,10.10.30.20,02:0a:42:63:f7:2b,30,HQ,1,Floor 1,Corner office,BO-SW-003,2023-04-07
+BO-LT-001,Laptop - Bartosz Sosna,laptop,Computers,Novabyte,TravelPro X13,NO648-783188,4.10.10,10.10.30.21,02:0a:32:0e:d1:4c,30,HQ,1,Floor 1,Hot desk,BO-AP-001,2021-11-07
+BO-LT-002,Laptop - Dawid Zielińska,laptop,Computers,Corelith,AirBook 14 G3,CO819-335052,1.8.40,10.10.30.22,02:0a:36:e6:5d:66,30,HQ,1,Floor 1,Hot desk,BO-AP-001,2025-10-08
+BO-LT-003,Laptop - Anna Marlow,laptop,Computers,Corelith,AirBook 14 G3,CO149-760342,2.9.40,10.10.30.23,02:0a:79:f7:2a:3e,30,HQ,1,Floor 1,Hot desk,BO-AP-002,2021-10-15
+BO-LT-004,Laptop - Lucas Kowal,laptop,Computers,Corelith,AirBook 14 G3,CO282-153461,5.12.28,10.10.30.24,02:0a:21:7c:a2:96,30,HQ,1,Floor 1,Hot desk,BO-AP-002,2021-01-09
+BO-LT-005,Laptop - Szymon Halden,laptop,Computers,Corelith,AirBook 14 G3,CO742-850958,6.9.25,10.10.30.25,02:0a:3d:22:25:47,30,HQ,1,Floor 1,Hot desk,BO-AP-001,2022-03-13
+BO-LT-006,Laptop - Olga Orzeł,laptop,Computers,Corelith,AirBook 14 G3,CO884-946402,1.12.31,10.10.30.26,02:0a:38:fe:df:8b,30,HQ,1,Floor 1,Hot desk,BO-AP-001,2022-09-10
+BO-PRN-001,Floor 1 printer,printer,Printers,Printora,P-MFC 4520 Color MFP,PR681-255211,2.10.28,10.10.40.11,02:0a:af:e1:79:a4,40,HQ,1,Floor 1,Print corner,BO-SW-003,2023-10-09
+BO-RAD-001,Floor 1 radiator 1,radiator,Climate,Calderra,SmartValve TRV-2,CA286-567521,4.5.35,10.10.50.17,02:0a:12:74:64:13,50,HQ,1,Floor 1,Open space,BO-GW-002,2025-02-04
+BO-RAD-002,Floor 1 radiator 2,radiator,Climate,Calderra,SmartValve TRV-2,CA383-365491,4.3.26,10.10.50.18,02:0a:39:eb:8f:b5,50,HQ,1,Floor 1,Open space,BO-GW-002,2022-10-31
+BO-RAD-003,Floor 1 radiator 3,radiator,Climate,Calderra,SmartValve TRV-2,CA337-208258,4.12.38,10.10.50.19,02:0a:ad:09:5c:a3,50,HQ,1,Floor 1,Open space,BO-GW-002,2024-11-23
+BO-RAD-004,Floor 1 radiator 4,radiator,Climate,Calderra,SmartValve TRV-2,CA885-650659,1.0.23,10.10.50.20,02:0a:5b:ab:80:79,50,HQ,1,Floor 1,Focus room,BO-GW-002,2021-06-11
+BO-RAD-005,Floor 1 radiator 5,radiator,Climate,Calderra,SmartValve TRV-2,CA109-867201,3.2.34,10.10.50.21,02:0a:37:80:5b:ec,50,HQ,1,Floor 1,Corner office,BO-GW-002,2023-06-06
+BO-RAD-006,Floor 1 radiator 6,radiator,Climate,Calderra,SmartValve TRV-2,CA686-678610,6.0.11,10.10.50.22,02:0a:21:36:93:44,50,HQ,1,Floor 1,Open space,BO-GW-002,2024-07-25
+BO-LGT-001,Floor 1 lights - Open space 1,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU888-378241,6.7.4,10.10.50.23,02:0a:7e:08:b9:87,50,HQ,1,Floor 1,Open space,BO-SW-003,2021-07-13
+BO-LGT-002,Floor 1 lights - Open space 2,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU382-671825,5.6.40,10.10.50.24,02:0a:ed:d2:4c:64,50,HQ,1,Floor 1,Open space,BO-SW-003,2025-04-21
+BO-LGT-003,Floor 1 lights - Open space 3,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU350-484259,4.8.29,10.10.50.25,02:0a:5a:d2:f9:3a,50,HQ,1,Floor 1,Open space,BO-SW-003,2020-01-20
+BO-LGT-004,Floor 1 lights - Focus room 4,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU989-487413,6.9.37,10.10.50.26,02:0a:8c:dd:f5:a2,50,HQ,1,Floor 1,Focus room,BO-SW-003,2024-06-25
+BO-LGT-005,Floor 1 lights - Corner office 5,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU254-743516,5.8.35,10.10.50.27,02:0a:a4:43:3e:9d,50,HQ,1,Floor 1,Corner office,BO-SW-003,2025-02-13
+BO-AQ-001,Floor 1 air quality,air_quality,Sensors,Sentrix,AirSense Q3,SE656-146295,4.0.14,10.10.50.28,02:0a:f3:81:9c:3c,50,HQ,1,Floor 1,Open space,BO-GW-002,2023-03-15
+BO-MOT-001,Floor 1 motion sensor 1,motion_sensor,Sensors,Sentrix,PIR-M2,SE428-574307,3.11.34,10.10.50.29,02:0a:73:e9:82:89,50,HQ,1,Floor 1,Open space,BO-GW-002,2024-03-17
+BO-MTG-001,Meeting room 'Vistula' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI391-484804,2.9.32,10.10.50.30,02:0a:bb:c0:4e:d8,50,HQ,1,Floor 1,Meeting room Vistula,BO-SW-003,2026-03-23
+BO-MOT-002,Floor 1 motion sensor 2,motion_sensor,Sensors,Sentrix,PIR-M2,SE180-837280,1.0.4,10.10.50.31,02:0a:fd:a3:f7:ce,50,HQ,1,Floor 1,Open space,BO-GW-002,2020-01-31
+BO-MTG-002,Meeting room 'Wawel' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI160-107715,6.12.14,10.10.50.32,02:0a:f6:71:a6:65,50,HQ,1,Floor 1,Meeting room Wawel,BO-SW-003,2019-08-26
+BO-SMK-002,Floor 1 smoke detector 1,smoke_detector,Safety,Fumora,FD-200 Optical,FU987-559665,1.5.2,10.10.50.33,02:0a:8c:fd:81:82,50,HQ,1,Floor 1,Open space,BO-GW-002,2020-07-12
+BO-SMK-003,Floor 1 smoke detector 2,smoke_detector,Safety,Fumora,FD-200 Optical,FU590-523808,6.12.8,10.10.50.34,02:0a:fc:4a:22:d3,50,HQ,1,Floor 1,Open space,BO-GW-002,2025-12-27
+BO-SMK-004,Floor 1 smoke detector 3,smoke_detector,Safety,Fumora,FD-200 Optical,FU652-421696,5.8.12,10.10.50.35,02:0a:69:57:3b:51,50,HQ,1,Floor 1,Open space,BO-GW-002,2022-04-29
+BO-CAM-002,Floor 1 corridor camera,ip_camera,Security,Opticore,OC-4K Dome,OP326-743294,4.9.40,10.10.60.13,02:0a:77:59:22:d2,60,HQ,1,Floor 1,Corridor,BO-SW-003,2020-09-07
+BO-DOOR-002,Floor 1 entrance,door_access,Security,Sentrix,AccessPoint R20 Reader,SE662-978304,2.10.17,10.10.60.14,02:0a:e9:bc:a3:98,60,HQ,1,Floor 1,Lift lobby,BO-SW-003,2022-11-15
+BO-SW-004,Floor 2 switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE297-537376,1.6.40,10.10.10.20,02:0a:f9:85:65:f7,10,HQ,2,Floor 2,Comms cabinet,BO-SW-001,2019-10-16
+BO-AP-003,Floor 2 Wi-Fi AP 1,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE442-522378,2.4.1,10.10.10.21,02:0a:29:04:bc:e4,10,HQ,2,Floor 2,Ceiling,BO-SW-004,2022-03-18
+BO-AP-004,Floor 2 Wi-Fi AP 2,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE922-935856,4.9.36,10.10.10.22,02:0a:08:ae:67:6c,10,HQ,2,Floor 2,Ceiling,BO-SW-004,2026-01-22
+BO-GW-003,Floor 2 IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY840-932051,2.10.39,10.10.10.23,02:0a:23:94:b5:f4,10,HQ,2,Floor 2,Comms cabinet,BO-SW-004,2020-10-18
+BO-THS-002,Floor 2 zone thermostat,thermostat,Climate,Calderra,Zone Pro T5,CA613-470089,3.5.7,10.10.50.36,02:0a:42:18:ba:17,50,HQ,2,Floor 2,Corridor,BO-SW-004,2020-01-30
+BO-WS-011,PC - Dawid Lis,workstation,Computers,Corelith,Vertex D7 Desktop,CO110-820300,6.1.30,10.10.30.27,02:0a:70:5f:d3:dd,30,HQ,2,Floor 2,Open space,BO-SW-004,2019-03-12
+BO-WS-012,PC - Michał Sosna,workstation,Computers,Novabyte,OfficeLine 5500,NO816-568016,6.11.6,10.10.30.28,02:0a:d9:e6:68:e9,30,HQ,2,Floor 2,Open space,BO-SW-004,2020-01-23
+BO-WS-013,PC - Liam Lis,workstation,Computers,Novabyte,OfficeLine 5500,NO556-505850,3.12.38,10.10.30.29,02:0a:15:5f:a6:35,30,HQ,2,Floor 2,Open space,BO-SW-004,2025-08-28
+BO-WS-014,PC - Paweł Halden,workstation,Computers,Corelith,Vertex D7 Desktop,CO845-168371,2.1.7,10.10.30.30,02:0a:2f:45:d0:ca,30,HQ,2,Floor 2,Focus room,BO-SW-004,2022-12-01
+BO-WS-015,PC - Marek Zielińska,workstation,Computers,Corelith,Vertex D7 Desktop,CO284-182849,2.12.2,10.10.30.31,02:0a:36:ab:af:d4,30,HQ,2,Floor 2,Corner office,BO-SW-004,2024-09-15
+BO-WS-016,PC - Lucas Halden,workstation,Computers,Corelith,Vertex D7 Desktop,CO395-471224,6.1.39,10.10.30.32,02:0a:dc:05:7e:93,30,HQ,2,Floor 2,Open space,BO-SW-004,2021-08-01
+BO-WS-017,PC - Oskar Vance,workstation,Computers,Novabyte,OfficeLine 5500,NO243-305720,1.8.28,10.10.30.33,02:0a:06:b4:85:7e,30,HQ,2,Floor 2,Open space,BO-SW-004,2019-02-28
+BO-WS-018,PC - Paweł Fairley,workstation,Computers,Corelith,Vertex D7 Desktop,CO582-450965,3.7.16,10.10.30.34,02:0a:83:72:c7:2c,30,HQ,2,Floor 2,Open space,BO-SW-004,2025-09-03
+BO-WS-019,PC - Ewa Zielińska,workstation,Computers,Novabyte,OfficeLine 5500,NO892-187636,4.12.9,10.10.30.35,02:0a:b0:f7:1f:e0,30,HQ,2,Floor 2,Focus room,BO-SW-004,2021-09-09
+BO-WS-020,PC - Filip Sosna,workstation,Computers,Corelith,Vertex D7 Desktop,CO423-442509,5.9.0,10.10.30.36,02:0a:b2:62:c2:39,30,HQ,2,Floor 2,Corner office,BO-SW-004,2022-12-09
+BO-LT-007,Laptop - Elena Wierzba,laptop,Computers,Novabyte,TravelPro X13,NO809-424683,4.10.40,10.10.30.37,02:0a:a7:a4:09:9b,30,HQ,2,Floor 2,Hot desk,BO-AP-003,2020-07-17
+BO-LT-008,Laptop - Tomasz Borowiec,laptop,Computers,Novabyte,TravelPro X13,NO592-216531,1.8.4,10.10.30.38,02:0a:98:4c:ed:01,30,HQ,2,Floor 2,Hot desk,BO-AP-004,2019-03-09
+BO-LT-009,Laptop - Marek Krzak,laptop,Computers,Novabyte,TravelPro X13,NO700-298121,4.3.6,10.10.30.39,02:0a:5e:4f:3a:c8,30,HQ,2,Floor 2,Hot desk,BO-AP-003,2019-06-30
+BO-LT-010,Laptop - Oskar Borowiec,laptop,Computers,Corelith,AirBook 14 G3,CO927-155785,2.4.35,10.10.30.40,02:0a:9b:80:d0:21,30,HQ,2,Floor 2,Hot desk,BO-AP-003,2022-10-11
+BO-LT-011,Laptop - Mia Vance,laptop,Computers,Corelith,AirBook 14 G3,CO813-450802,2.0.6,10.10.30.41,02:0a:ad:8e:e4:3c,30,HQ,2,Floor 2,Hot desk,BO-AP-004,2021-06-16
+BO-LT-012,Laptop - Agnieszka Krzak,laptop,Computers,Novabyte,TravelPro X13,NO914-982123,6.12.15,10.10.30.42,02:0a:b1:b6:89:ff,30,HQ,2,Floor 2,Hot desk,BO-AP-004,2025-06-12
+BO-PRN-002,Floor 2 printer,printer,Printers,Inkwell Dynamics,IW-Laser 710,IN603-362004,2.5.33,10.10.40.12,02:0a:78:cd:f5:13,40,HQ,2,Floor 2,Print corner,BO-SW-004,2023-11-03
+BO-RAD-007,Floor 2 radiator 1,radiator,Climate,Calderra,SmartValve TRV-2,CA270-126913,5.4.36,10.10.50.37,02:0a:bc:25:27:dd,50,HQ,2,Floor 2,Open space,BO-GW-003,2023-07-14
+BO-RAD-008,Floor 2 radiator 2,radiator,Climate,Calderra,SmartValve TRV-2,CA294-595075,2.1.12,10.10.50.38,02:0a:2d:8a:4e:3a,50,HQ,2,Floor 2,Open space,BO-GW-003,2026-02-25
+BO-RAD-009,Floor 2 radiator 3,radiator,Climate,Calderra,SmartValve TRV-2,CA555-628497,5.7.21,10.10.50.39,02:0a:21:ab:14:b8,50,HQ,2,Floor 2,Open space,BO-GW-003,2019-12-13
+BO-RAD-010,Floor 2 radiator 4,radiator,Climate,Calderra,SmartValve TRV-2,CA856-275836,2.11.6,10.10.50.40,02:0a:24:fa:8e:b2,50,HQ,2,Floor 2,Focus room,BO-GW-003,2023-06-15
+BO-RAD-011,Floor 2 radiator 5,radiator,Climate,Calderra,SmartValve TRV-2,CA667-732401,1.3.29,10.10.50.41,02:0a:19:e5:5f:63,50,HQ,2,Floor 2,Corner office,BO-GW-003,2025-08-21
+BO-RAD-012,Floor 2 radiator 6,radiator,Climate,Calderra,SmartValve TRV-2,CA448-115804,4.12.32,10.10.50.42,02:0a:8d:1f:7c:d4,50,HQ,2,Floor 2,Open space,BO-GW-003,2020-01-12
+BO-LGT-006,Floor 2 lights - Open space 1,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU666-259328,2.8.33,10.10.50.43,02:0a:22:d0:bd:a4,50,HQ,2,Floor 2,Open space,BO-SW-004,2023-06-20
+BO-LGT-007,Floor 2 lights - Open space 2,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU989-858730,1.11.22,10.10.50.44,02:0a:ac:f3:b3:01,50,HQ,2,Floor 2,Open space,BO-SW-004,2019-08-01
+BO-LGT-008,Floor 2 lights - Open space 3,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU586-871113,6.9.6,10.10.50.45,02:0a:9f:49:72:86,50,HQ,2,Floor 2,Open space,BO-SW-004,2022-09-19
+BO-LGT-009,Floor 2 lights - Focus room 4,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU396-220035,1.6.3,10.10.50.46,02:0a:e8:c0:f0:54,50,HQ,2,Floor 2,Focus room,BO-SW-004,2023-02-26
+BO-LGT-010,Floor 2 lights - Corner office 5,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU883-934083,4.0.34,10.10.50.47,02:0a:12:4f:d6:37,50,HQ,2,Floor 2,Corner office,BO-SW-004,2026-05-09
+BO-AQ-002,Floor 2 air quality,air_quality,Sensors,Sentrix,AirSense Q3,SE595-996127,2.7.17,10.10.50.48,02:0a:f0:42:7b:8d,50,HQ,2,Floor 2,Open space,BO-GW-003,2025-07-10
+BO-MOT-003,Floor 2 motion sensor 1,motion_sensor,Sensors,Sentrix,PIR-M2,SE195-678721,5.11.2,10.10.50.49,02:0a:85:61:65:d3,50,HQ,2,Floor 2,Open space,BO-GW-003,2024-10-22
+BO-MTG-003,Meeting room 'Tatra' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI470-403756,5.8.3,10.10.50.50,02:0a:6e:8a:30:76,50,HQ,2,Floor 2,Meeting room Tatra,BO-SW-004,2020-12-12
+BO-MOT-004,Floor 2 motion sensor 2,motion_sensor,Sensors,Sentrix,PIR-M2,SE128-494436,6.3.15,10.10.50.51,02:0a:c4:ef:c6:89,50,HQ,2,Floor 2,Open space,BO-GW-003,2020-02-15
+BO-MTG-004,Meeting room 'Baltic' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI351-993071,3.7.27,10.10.50.52,02:0a:ee:a9:72:90,50,HQ,2,Floor 2,Meeting room Baltic,BO-SW-004,2024-04-28
+BO-SMK-005,Floor 2 smoke detector 1,smoke_detector,Safety,Fumora,FD-200 Optical,FU995-880726,4.12.7,10.10.50.53,02:0a:b0:16:f8:5c,50,HQ,2,Floor 2,Open space,BO-GW-003,2024-04-04
+BO-SMK-006,Floor 2 smoke detector 2,smoke_detector,Safety,Fumora,FD-200 Optical,FU361-527973,3.3.10,10.10.50.54,02:0a:30:e8:a6:77,50,HQ,2,Floor 2,Open space,BO-GW-003,2020-01-06
+BO-SMK-007,Floor 2 smoke detector 3,smoke_detector,Safety,Fumora,FD-200 Optical,FU506-889709,3.6.15,10.10.50.55,02:0a:c3:a2:a7:3b,50,HQ,2,Floor 2,Open space,BO-GW-003,2020-05-09
+BO-CAM-003,Floor 2 corridor camera,ip_camera,Security,Opticore,OC-4K Dome,OP378-438919,2.6.33,10.10.60.15,02:0a:a0:4a:2f:ff,60,HQ,2,Floor 2,Corridor,BO-SW-004,2022-08-31
+BO-DOOR-003,Floor 2 entrance,door_access,Security,Sentrix,AccessPoint R20 Reader,SE348-643030,3.1.40,10.10.60.16,02:0a:74:97:0a:9a,60,HQ,2,Floor 2,Lift lobby,BO-SW-004,2024-09-16
+BO-SW-005,Floor 3 switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE982-795803,6.0.25,10.10.10.24,02:0a:b8:8c:86:a6,10,HQ,3,Floor 3,Comms cabinet,BO-SW-001,2020-02-26
+BO-AP-005,Floor 3 Wi-Fi AP 1,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE634-700611,5.8.18,10.10.10.25,02:0a:74:5e:12:f9,10,HQ,3,Floor 3,Ceiling,BO-SW-005,2021-08-31
+BO-AP-006,Floor 3 Wi-Fi AP 2,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE802-225991,2.9.24,10.10.10.26,02:0a:28:d9:5c:da,10,HQ,3,Floor 3,Ceiling,BO-SW-005,2021-02-09
+BO-GW-004,Floor 3 IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY148-452541,5.10.33,10.10.10.27,02:0a:9d:b0:3a:fe,10,HQ,3,Floor 3,Comms cabinet,BO-SW-005,2025-12-06
+BO-THS-003,Floor 3 zone thermostat,thermostat,Climate,Calderra,Zone Pro T5,CA581-297775,5.11.23,10.10.50.56,02:0a:1d:d4:6f:ed,50,HQ,3,Floor 3,Corridor,BO-SW-005,2023-11-17
+BO-WS-021,PC - Anna Nowicki,workstation,Computers,Corelith,Vertex D7 Desktop,CO599-253552,5.9.6,10.10.30.43,02:0a:c1:b2:5a:cc,30,HQ,3,Floor 3,Open space,BO-SW-005,2024-01-10
+BO-WS-022,PC - Oskar Grabowska,workstation,Computers,Novabyte,OfficeLine 5500,NO697-825345,5.3.6,10.10.30.44,02:0a:2f:a4:17:c8,30,HQ,3,Floor 3,Open space,BO-SW-005,2020-12-11
+BO-WS-023,PC - Filip Malina,workstation,Computers,Corelith,Vertex D7 Desktop,CO525-317546,4.7.15,10.10.30.45,02:0a:9c:c4:1b:4d,30,HQ,3,Floor 3,Open space,BO-SW-005,2023-11-25
+BO-WS-024,PC - Joanna Wierzba,workstation,Computers,Novabyte,OfficeLine 5500,NO702-716256,4.7.1,10.10.30.46,02:0a:8e:34:cf:d2,30,HQ,3,Floor 3,Focus room,BO-SW-005,2026-03-09
+BO-WS-025,PC - Filip Nowicki,workstation,Computers,Novabyte,OfficeLine 5500,NO738-284195,6.1.4,10.10.30.47,02:0a:e5:6d:42:5a,30,HQ,3,Floor 3,Corner office,BO-SW-005,2026-01-03
+BO-WS-026,PC - Ida Mróz,workstation,Computers,Novabyte,OfficeLine 5500,NO369-238918,4.5.37,10.10.30.48,02:0a:d9:cf:44:01,30,HQ,3,Floor 3,Open space,BO-SW-005,2021-09-09
+BO-WS-027,PC - Igor Grabowska,workstation,Computers,Novabyte,OfficeLine 5500,NO579-249490,4.6.18,10.10.30.49,02:0a:7b:c6:97:5b,30,HQ,3,Floor 3,Open space,BO-SW-005,2019-10-25
+BO-WS-028,PC - Mia Zielińska,workstation,Computers,Novabyte,OfficeLine 5500,NO759-814780,6.2.22,10.10.30.50,02:0a:79:ab:12:bd,30,HQ,3,Floor 3,Open space,BO-SW-005,2022-03-09
+BO-WS-029,PC - Jakub Sadowska,workstation,Computers,Corelith,Vertex D7 Desktop,CO694-492368,3.12.31,10.10.30.51,02:0a:f7:0f:73:11,30,HQ,3,Floor 3,Focus room,BO-SW-005,2021-02-15
+BO-WS-030,PC - Szymon Nowicki,workstation,Computers,Corelith,Vertex D7 Desktop,CO116-359369,6.4.6,10.10.30.52,02:0a:76:e0:68:e0,30,HQ,3,Floor 3,Corner office,BO-SW-005,2022-11-29
+BO-LT-013,Laptop - Szymon Pietrzyk,laptop,Computers,Novabyte,TravelPro X13,NO508-961469,3.3.12,10.10.30.53,02:0a:50:48:c1:28,30,HQ,3,Floor 3,Hot desk,BO-AP-006,2022-01-23
+BO-LT-014,Laptop - Ewa Brzoza,laptop,Computers,Novabyte,TravelPro X13,NO155-548139,1.6.22,10.10.30.54,02:0a:4e:e3:ee:8f,30,HQ,3,Floor 3,Hot desk,BO-AP-005,2019-03-28
+BO-LT-015,Laptop - Kamil Mróz,laptop,Computers,Novabyte,TravelPro X13,NO306-144020,1.12.10,10.10.30.55,02:0a:59:dc:4e:23,30,HQ,3,Floor 3,Hot desk,BO-AP-006,2025-02-13
+BO-LT-016,Laptop - Adam Quinn,laptop,Computers,Novabyte,TravelPro X13,NO342-202943,2.11.14,10.10.30.56,02:0a:3b:45:99:ec,30,HQ,3,Floor 3,Hot desk,BO-AP-006,2024-04-29
+BO-LT-017,Laptop - Oskar Jaworska,laptop,Computers,Corelith,AirBook 14 G3,CO491-474166,6.6.4,10.10.30.57,02:0a:a5:60:d7:f7,30,HQ,3,Floor 3,Hot desk,BO-AP-006,2019-02-16
+BO-LT-018,Laptop - Tomasz Orzeł,laptop,Computers,Corelith,AirBook 14 G3,CO901-230289,1.0.28,10.10.30.58,02:0a:49:d2:b6:28,30,HQ,3,Floor 3,Hot desk,BO-AP-006,2025-03-25
+BO-PRN-003,Floor 3 printer,printer,Printers,Inkwell Dynamics,IW-Laser 710,IN998-219915,4.10.35,10.10.40.13,02:0a:b5:4d:3b:44,40,HQ,3,Floor 3,Print corner,BO-SW-005,2023-10-20
+BO-RAD-013,Floor 3 radiator 1,radiator,Climate,Calderra,SmartValve TRV-2,CA236-946147,2.6.17,10.10.50.57,02:0a:00:ec:80:1c,50,HQ,3,Floor 3,Open space,BO-GW-004,2025-06-12
+BO-RAD-014,Floor 3 radiator 2,radiator,Climate,Calderra,SmartValve TRV-2,CA261-559071,4.6.22,10.10.50.58,02:0a:af:98:c0:12,50,HQ,3,Floor 3,Open space,BO-GW-004,2026-02-08
+BO-RAD-015,Floor 3 radiator 3,radiator,Climate,Calderra,SmartValve TRV-2,CA612-247618,1.4.38,10.10.50.59,02:0a:da:ce:65:b9,50,HQ,3,Floor 3,Open space,BO-GW-004,2019-12-28
+BO-RAD-016,Floor 3 radiator 4,radiator,Climate,Calderra,SmartValve TRV-2,CA397-484335,5.3.16,10.10.50.60,02:0a:57:30:61:b1,50,HQ,3,Floor 3,Focus room,BO-GW-004,2019-03-09
+BO-RAD-017,Floor 3 radiator 5,radiator,Climate,Calderra,SmartValve TRV-2,CA341-942943,1.5.1,10.10.50.61,02:0a:a7:3f:c3:c0,50,HQ,3,Floor 3,Corner office,BO-GW-004,2019-11-16
+BO-RAD-018,Floor 3 radiator 6,radiator,Climate,Calderra,SmartValve TRV-2,CA365-990846,5.10.6,10.10.50.62,02:0a:48:23:66:74,50,HQ,3,Floor 3,Open space,BO-GW-004,2019-04-13
+BO-LGT-011,Floor 3 lights - Open space 1,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU223-239654,2.6.27,10.10.50.63,02:0a:2a:7d:22:f0,50,HQ,3,Floor 3,Open space,BO-SW-005,2025-03-06
+BO-LGT-012,Floor 3 lights - Open space 2,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU460-235788,1.10.29,10.10.50.64,02:0a:f2:6b:09:e2,50,HQ,3,Floor 3,Open space,BO-SW-005,2019-05-14
+BO-LGT-013,Floor 3 lights - Open space 3,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU972-230705,1.6.21,10.10.50.65,02:0a:6f:b0:ba:5c,50,HQ,3,Floor 3,Open space,BO-SW-005,2020-09-17
+BO-LGT-014,Floor 3 lights - Focus room 4,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU340-322819,5.12.13,10.10.50.66,02:0a:7e:81:94:05,50,HQ,3,Floor 3,Focus room,BO-SW-005,2020-01-14
+BO-LGT-015,Floor 3 lights - Corner office 5,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU680-884760,2.2.15,10.10.50.67,02:0a:fd:1b:c5:c5,50,HQ,3,Floor 3,Corner office,BO-SW-005,2019-08-07
+BO-AQ-003,Floor 3 air quality,air_quality,Sensors,Sentrix,AirSense Q3,SE777-880490,4.12.33,10.10.50.68,02:0a:24:54:36:a7,50,HQ,3,Floor 3,Open space,BO-GW-004,2022-07-05
+BO-MOT-005,Floor 3 motion sensor 1,motion_sensor,Sensors,Sentrix,PIR-M2,SE515-545100,2.6.2,10.10.50.69,02:0a:1e:b9:0d:ca,50,HQ,3,Floor 3,Open space,BO-GW-004,2025-08-28
+BO-MTG-005,Meeting room 'Mazury' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI524-774336,3.0.1,10.10.50.70,02:0a:cf:d5:a9:91,50,HQ,3,Floor 3,Meeting room Mazury,BO-SW-005,2023-11-24
+BO-MOT-006,Floor 3 motion sensor 2,motion_sensor,Sensors,Sentrix,PIR-M2,SE247-317776,3.3.9,10.10.50.71,02:0a:a9:03:16:92,50,HQ,3,Floor 3,Open space,BO-GW-004,2023-03-19
+BO-MTG-006,Meeting room 'Karkonosze' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI242-799165,2.4.29,10.10.50.72,02:0a:be:1b:ba:f9,50,HQ,3,Floor 3,Meeting room Karkonosze,BO-SW-005,2022-07-02
+BO-SMK-008,Floor 3 smoke detector 1,smoke_detector,Safety,Fumora,FD-200 Optical,FU669-915212,1.2.29,10.10.50.73,02:0a:e1:94:0a:4c,50,HQ,3,Floor 3,Open space,BO-GW-004,2024-11-08
+BO-SMK-009,Floor 3 smoke detector 2,smoke_detector,Safety,Fumora,FD-200 Optical,FU330-505515,4.6.27,10.10.50.74,02:0a:ad:8b:17:91,50,HQ,3,Floor 3,Open space,BO-GW-004,2024-10-11
+BO-SMK-010,Floor 3 smoke detector 3,smoke_detector,Safety,Fumora,FD-200 Optical,FU780-979239,3.9.19,10.10.50.75,02:0a:4d:59:a3:0a,50,HQ,3,Floor 3,Open space,BO-GW-004,2022-01-01
+BO-CAM-004,Floor 3 corridor camera,ip_camera,Security,Opticore,OC-4K Dome,OP991-911857,4.11.19,10.10.60.17,02:0a:c7:4a:8c:88,60,HQ,3,Floor 3,Corridor,BO-SW-005,2023-06-24
+BO-DOOR-004,Floor 3 entrance,door_access,Security,Sentrix,AccessPoint R20 Reader,SE817-670157,1.7.29,10.10.60.18,02:0a:73:f3:e0:85,60,HQ,3,Floor 3,Lift lobby,BO-SW-005,2025-04-17
+BO-COF-001,Kitchen coffee machine (F1),coffee_machine,Amenities,Brewmatic,BaristaPro 900,BR122-344597,3.0.4,10.10.50.76,02:0a:61:7c:ba:aa,50,HQ,1,Floor 1,Kitchen,BO-SW-003,2025-10-30
+BO-COF-002,Kitchen coffee machine (F3),coffee_machine,Amenities,Brewmatic,BaristaPro 900,BR509-413717,5.6.35,10.10.50.77,02:0a:14:79:59:c4,50,HQ,3,Floor 3,Kitchen,BO-SW-005,2022-05-08
+BO-FRG-001,Kitchen fridge (F1),smart_cooler,Refrigeration,Kryovale,ChillCab KC-300,KR914-991721,2.11.30,10.10.50.78,02:0a:c6:21:ca:0f,50,HQ,1,Floor 1,Kitchen,BO-SW-003,2019-05-28
+BO-TMP-001,Kitchen fridge (F1) - independent probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE336-346793,4.12.26,10.10.50.79,02:0a:8b:1f:6c:1d,50,HQ,1,Floor 1,Kitchen,BO-GW-002,2026-02-13
+BO-FRG-002,Kitchen fridge (F3),smart_cooler,Refrigeration,Kryovale,ChillCab KC-300,KR333-889673,3.0.22,10.10.50.80,02:0a:e4:85:5a:35,50,HQ,3,Floor 3,Kitchen,BO-SW-005,2022-10-03
+BO-TMP-002,Kitchen fridge (F3) - independent probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE600-685201,4.9.18,10.10.50.81,02:0a:55:f3:9c:71,50,HQ,3,Floor 3,Kitchen,BO-GW-004,2023-10-29
+BO-VND-001,Snack vending machine,vending_machine,Amenities,Vendico,SnackTower V8,VE937-227225,4.1.26,10.10.50.82,02:0a:29:19:27:38,50,HQ,1,Floor 1,Lobby,BO-SW-003,2025-05-11
+BO-PLG-001,Kitchen smart plug - Kettle,smart_plug,Power,Lumora,PlugIQ 16A,LU824-271674,2.5.2,10.10.20.17,02:0a:69:a8:cd:d5,20,HQ,1,Floor 1,Kitchen,BO-SW-003,2021-08-01
+BO-PLG-002,Kitchen smart plug - Microwave,smart_plug,Power,Lumora,PlugIQ 16A,LU151-764220,3.3.33,10.10.20.18,02:0a:36:c8:d5:dc,20,HQ,1,Floor 1,Kitchen,BO-SW-003,2019-02-12
+BO-PLG-003,Kitchen smart plug - Dishwasher,smart_plug,Power,Lumora,PlugIQ 16A,LU518-485869,6.5.40,10.10.20.19,02:0a:fb:d0:11:f1,20,HQ,1,Floor 1,Kitchen,BO-SW-003,2025-02-03
+BO-PLG-004,Kitchen smart plug - Water dispenser,smart_plug,Power,Lumora,PlugIQ 16A,LU586-915725,5.6.31,10.10.20.20,02:0a:d5:4b:c1:3a,20,HQ,1,Floor 1,Kitchen,BO-SW-003,2023-05-16
+BO-LEAK-002,Kitchen leak sensor (F1),water_leak,Safety,Aquaguard,AG-Leak 1,AQ642-254480,2.2.2,10.10.50.83,02:0a:9b:53:83:90,50,HQ,1,Floor 1,Kitchen - under sink,BO-GW-002,2019-05-03
+BO-CAM-005,Reception camera,ip_camera,Security,Opticore,OC-4K Dome,OP231-439216,4.0.34,10.10.60.19,02:0a:7e:7b:89:1f,60,HQ,1,Floor 1,Reception,BO-SW-003,2021-10-12
+BO-CAM-006,Garage camera,ip_camera,Security,Opticore,OC-4K Dome,OP261-561404,1.6.40,10.10.60.20,02:0a:84:64:0c:64,60,HQ,1,Floor 1,Garage,BO-SW-003,2019-05-16
+BO-DOOR-005,Main entrance,door_access,Security,Sentrix,AccessPoint R20 Reader,SE114-665283,5.4.17,10.10.60.21,02:0a:b0:c1:2b:b0,60,HQ,1,Floor 1,Reception,BO-SW-003,2026-05-20
+BO-EVC-001,Garage EV charger 1,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH293-911253,5.11.11,10.10.20.21,02:0a:88:ac:ea:90,20,HQ,1,Floor 1,Garage,BO-SW-003,2025-08-03
+BO-EVC-002,Garage EV charger 2,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH977-417716,4.10.37,10.10.20.22,02:0a:6c:fa:ce:b2,20,HQ,1,Floor 1,Garage,BO-SW-003,2025-07-30

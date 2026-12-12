@@ -1,0 +1,25 @@
+{
+  "id": "SA-IMG-003",
+  "name": "X-Ray scanner - X-ray room 1",
+  "type": "imaging_scanner",
+  "category": "Imaging",
+  "manufacturer": "Radionyx",
+  "model": "RX-DR Digital X-Ray",
+  "serial": "RA688-598239",
+  "firmware": "2.1.16",
+  "mac": "02:1e:24:21:4c:cc",
+  "ip": "10.30.80.123",
+  "vlan": 80,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "X-ray room 1"
+  },
+  "installed": "2021-06-10",
+  "simulated": true,
+  "config": {
+    "modality": "X-Ray"
+  }
+}

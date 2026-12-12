@@ -1,0 +1,26 @@
+{
+  "id": "BO-DOOR-005",
+  "name": "Main entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE114-665283",
+  "firmware": "5.4.17",
+  "mac": "02:0a:b0:c1:2b:b0",
+  "ip": "10.10.60.21",
+  "vlan": 60,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Reception"
+  },
+  "installed": "2026-05-20",
+  "simulated": true,
+  "config": {
+    "door": "Main entrance",
+    "swipes_per_hour": 60
+  }
+}

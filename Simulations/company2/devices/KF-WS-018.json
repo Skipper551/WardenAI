@@ -1,0 +1,29 @@
+{
+  "id": "KF-WS-018",
+  "name": "PC - Elena Lis",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO433-443721",
+  "firmware": "4.10.22",
+  "mac": "02:14:4a:ca:38:e5",
+  "ip": "10.20.30.36",
+  "vlan": 30,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Lab bench"
+  },
+  "installed": "2020-10-18",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-LAB018",
+    "user": "Elena Lis",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.66,
+    "leave": 18.08
+  }
+}

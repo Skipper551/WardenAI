@@ -1,0 +1,25 @@
+{
+  "id": "BO-ELV-001",
+  "name": "Main elevator",
+  "type": "elevator",
+  "category": "Building",
+  "manufacturer": "Liftronic",
+  "model": "LX-1600 MRL",
+  "serial": "LI356-322037",
+  "firmware": "4.7.36",
+  "mac": "02:0a:c1:37:df:5c",
+  "ip": "10.10.50.15",
+  "vlan": 50,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Core"
+  },
+  "installed": "2021-05-08",
+  "simulated": true,
+  "config": {
+    "floors": 4
+  }
+}

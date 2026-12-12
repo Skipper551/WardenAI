@@ -1,0 +1,26 @@
+{
+  "id": "KF-MTG-003",
+  "name": "Meeting room 'Turbine' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI962-475272",
+  "firmware": "6.10.37",
+  "mac": "02:14:a7:6a:bf:a9",
+  "ip": "10.20.50.30",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Meeting room Turbine"
+  },
+  "installed": "2019-10-10",
+  "simulated": true,
+  "config": {
+    "room": "Turbine",
+    "seats": 8
+  }
+}

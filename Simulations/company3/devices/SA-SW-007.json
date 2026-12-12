@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-007",
+  "name": "Radiology switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE555-130628",
+  "firmware": "1.9.2",
+  "mac": "02:1e:6f:59:b2:60",
+  "ip": "10.30.10.32",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "Comms cabinet"
+  },
+  "installed": "2023-02-11",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-rad"
+  }
+}

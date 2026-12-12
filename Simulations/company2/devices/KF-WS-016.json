@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-016",
+  "name": "PC - Julia Fairley",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO205-265724",
+  "firmware": "1.8.36",
+  "mac": "02:14:18:5b:f2:50",
+  "ip": "10.20.30.34",
+  "vlan": 30,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Shift office"
+  },
+  "installed": "2023-04-10",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-SHF016",
+    "user": "Julia Fairley",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.76,
+    "leave": 18.15,
+    "always_on": true
+  }
+}

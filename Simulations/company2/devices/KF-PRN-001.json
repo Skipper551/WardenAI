@@ -1,0 +1,25 @@
+{
+  "id": "KF-PRN-001",
+  "name": "Office printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Printora",
+  "model": "P-MFC 4520 Color MFP",
+  "serial": "PR426-295077",
+  "firmware": "6.12.21",
+  "mac": "02:14:22:88:e3:98",
+  "ip": "10.20.40.11",
+  "vlan": 40,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Print corner"
+  },
+  "installed": "2020-12-11",
+  "simulated": true,
+  "config": {
+    "color": true
+  }
+}

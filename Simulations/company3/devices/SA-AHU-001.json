@@ -1,0 +1,25 @@
+{
+  "id": "SA-AHU-001",
+  "name": "Radiology air handling",
+  "type": "hvac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "AHU-Compact 6000",
+  "serial": "AI119-394250",
+  "firmware": "2.10.18",
+  "mac": "02:1e:9f:06:81:17",
+  "ip": "10.30.50.62",
+  "vlan": 50,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "Plant room"
+  },
+  "installed": "2025-09-22",
+  "simulated": true,
+  "config": {
+    "fan_kw": 7.5
+  }
+}

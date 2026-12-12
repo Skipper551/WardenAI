@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-017",
+  "name": "PC - Laura Wrona",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO174-934469",
+  "firmware": "6.1.21",
+  "mac": "02:1e:03:41:79:ff",
+  "ip": "10.30.30.27",
+  "vlan": 30,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2026-01-09",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-LAB017",
+    "user": "Laura Wrona",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.53,
+    "leave": 15.9,
+    "always_on": true
+  }
+}

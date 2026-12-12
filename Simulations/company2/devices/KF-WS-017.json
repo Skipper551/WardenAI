@@ -1,0 +1,29 @@
+{
+  "id": "KF-WS-017",
+  "name": "PC - Sofia Halden",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO384-575879",
+  "firmware": "1.7.12",
+  "mac": "02:14:d3:11:50:6a",
+  "ip": "10.20.30.35",
+  "vlan": 30,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Lab bench"
+  },
+  "installed": "2024-03-11",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-LAB017",
+    "user": "Sofia Halden",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.83,
+    "leave": 17.85
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "KF-DOOR-002",
+  "name": "Office entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE740-550591",
+  "firmware": "5.8.13",
+  "mac": "02:14:3c:76:73:c2",
+  "ip": "10.20.60.13",
+  "vlan": 60,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Reception"
+  },
+  "installed": "2021-11-02",
+  "simulated": true,
+  "config": {
+    "door": "Office entrance",
+    "swipes_per_hour": 50
+  }
+}

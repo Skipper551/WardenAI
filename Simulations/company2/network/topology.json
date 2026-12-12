@@ -1,0 +1,966 @@
+{
+  "cidr": "10.20.0.0/16",
+  "domain": "kestrelforge.lan",
+  "vlans": {
+    "10": {
+      "subnet": "10.20.10.0/24",
+      "used_by": [
+        "Network"
+      ]
+    },
+    "20": {
+      "subnet": "10.20.20.0/24",
+      "used_by": [
+        "Power",
+        "Servers"
+      ]
+    },
+    "30": {
+      "subnet": "10.20.30.0/24",
+      "used_by": [
+        "Computers"
+      ]
+    },
+    "40": {
+      "subnet": "10.20.40.0/24",
+      "used_by": [
+        "Printers"
+      ]
+    },
+    "50": {
+      "subnet": "10.20.50.0/24",
+      "used_by": [
+        "Amenities",
+        "Climate",
+        "Lighting",
+        "Refrigeration",
+        "Safety",
+        "Sensors"
+      ]
+    },
+    "60": {
+      "subnet": "10.20.60.0/24",
+      "used_by": [
+        "Security"
+      ]
+    },
+    "70": {
+      "subnet": "10.20.70.0/24",
+      "used_by": [
+        "Automation",
+        "Production",
+        "Utilities"
+      ]
+    }
+  },
+  "tree": [
+    {
+      "id": "KF-RTR-001",
+      "name": "Internet edge router",
+      "type": "router",
+      "ip": "10.20.10.11",
+      "children": [
+        {
+          "id": "KF-FW-001",
+          "name": "Perimeter firewall",
+          "type": "firewall",
+          "ip": "10.20.10.12",
+          "children": [
+            {
+              "id": "KF-SW-001",
+              "name": "Core switch",
+              "type": "switch",
+              "ip": "10.20.10.13",
+              "children": [
+                {
+                  "id": "KF-SW-002",
+                  "name": "Server room switch",
+                  "type": "switch",
+                  "ip": "10.20.10.14",
+                  "children": [
+                    {
+                      "id": "KF-GW-001",
+                      "name": "Server room IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.20.10.15",
+                      "children": [
+                        {
+                          "id": "KF-LEAK-001",
+                          "name": "Server room leak sensor",
+                          "type": "water_leak",
+                          "ip": "10.20.50.13"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "KF-SRV-001",
+                      "name": "PDM / PLM server",
+                      "type": "server",
+                      "ip": "10.20.20.11"
+                    },
+                    {
+                      "id": "KF-SRV-002",
+                      "name": "CAD license server",
+                      "type": "server",
+                      "ip": "10.20.20.12"
+                    },
+                    {
+                      "id": "KF-SRV-003",
+                      "name": "Git & CI server",
+                      "type": "server",
+                      "ip": "10.20.20.13"
+                    },
+                    {
+                      "id": "KF-SRV-004",
+                      "name": "MES / ERP server",
+                      "type": "server",
+                      "ip": "10.20.20.14"
+                    },
+                    {
+                      "id": "KF-SRV-005",
+                      "name": "Simulation cluster node 1",
+                      "type": "server",
+                      "ip": "10.20.20.15"
+                    },
+                    {
+                      "id": "KF-SRV-006",
+                      "name": "Simulation cluster node 2",
+                      "type": "server",
+                      "ip": "10.20.20.16"
+                    },
+                    {
+                      "id": "KF-SRV-007",
+                      "name": "Simulation cluster node 3",
+                      "type": "server",
+                      "ip": "10.20.20.17"
+                    },
+                    {
+                      "id": "KF-SRV-008",
+                      "name": "Simulation cluster node 4",
+                      "type": "server",
+                      "ip": "10.20.20.18"
+                    },
+                    {
+                      "id": "KF-NAS-001",
+                      "name": "Engineering file NAS",
+                      "type": "nas",
+                      "ip": "10.20.20.19"
+                    },
+                    {
+                      "id": "KF-PDU-001",
+                      "name": "Rack R1 PDU feed A",
+                      "type": "pdu",
+                      "ip": "10.20.20.20"
+                    },
+                    {
+                      "id": "KF-PDU-002",
+                      "name": "Rack R1 PDU feed B",
+                      "type": "pdu",
+                      "ip": "10.20.20.21"
+                    },
+                    {
+                      "id": "KF-PDU-003",
+                      "name": "Rack R2 PDU feed A",
+                      "type": "pdu",
+                      "ip": "10.20.20.22"
+                    },
+                    {
+                      "id": "KF-PDU-004",
+                      "name": "Rack R2 PDU feed B",
+                      "type": "pdu",
+                      "ip": "10.20.20.23"
+                    },
+                    {
+                      "id": "KF-UPS-001",
+                      "name": "Server room UPS",
+                      "type": "ups",
+                      "ip": "10.20.20.24"
+                    },
+                    {
+                      "id": "KF-UPS-002",
+                      "name": "Production line UPS",
+                      "type": "ups",
+                      "ip": "10.20.20.25"
+                    },
+                    {
+                      "id": "KF-GEN-001",
+                      "name": "Standby diesel generator",
+                      "type": "generator",
+                      "ip": "10.20.20.26"
+                    },
+                    {
+                      "id": "KF-CRAC-001",
+                      "name": "Server room cooling unit 1",
+                      "type": "crac_unit",
+                      "ip": "10.20.50.11"
+                    },
+                    {
+                      "id": "KF-CRAC-002",
+                      "name": "Server room cooling unit 2",
+                      "type": "crac_unit",
+                      "ip": "10.20.50.12"
+                    },
+                    {
+                      "id": "KF-DOOR-001",
+                      "name": "Server room door",
+                      "type": "door_access",
+                      "ip": "10.20.60.11"
+                    },
+                    {
+                      "id": "KF-CAM-001",
+                      "name": "Server room camera",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.12"
+                    }
+                  ]
+                },
+                {
+                  "id": "KF-SW-003",
+                  "name": "Engineering office switch",
+                  "type": "switch",
+                  "ip": "10.20.10.16",
+                  "children": [
+                    {
+                      "id": "KF-AP-001",
+                      "name": "Engineering office Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.20.10.17",
+                      "children": [
+                        {
+                          "id": "KF-LT-001",
+                          "name": "Laptop - Joanna Jaworska",
+                          "type": "laptop",
+                          "ip": "10.20.30.25"
+                        },
+                        {
+                          "id": "KF-LT-004",
+                          "name": "Laptop - Igor Pietrzyk",
+                          "type": "laptop",
+                          "ip": "10.20.30.28"
+                        },
+                        {
+                          "id": "KF-LT-005",
+                          "name": "Laptop - Ida Kruk",
+                          "type": "laptop",
+                          "ip": "10.20.30.29"
+                        },
+                        {
+                          "id": "KF-LT-007",
+                          "name": "Laptop - Jakub Borowiec",
+                          "type": "laptop",
+                          "ip": "10.20.30.31"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "KF-AP-002",
+                      "name": "Engineering office Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.20.10.18",
+                      "children": [
+                        {
+                          "id": "KF-LT-002",
+                          "name": "Laptop - Oskar Thorne",
+                          "type": "laptop",
+                          "ip": "10.20.30.26"
+                        },
+                        {
+                          "id": "KF-LT-003",
+                          "name": "Laptop - Tomasz Sikora",
+                          "type": "laptop",
+                          "ip": "10.20.30.27"
+                        },
+                        {
+                          "id": "KF-LT-006",
+                          "name": "Laptop - Elena Quinn",
+                          "type": "laptop",
+                          "ip": "10.20.30.30"
+                        },
+                        {
+                          "id": "KF-LT-008",
+                          "name": "Laptop - Anna Zielińska",
+                          "type": "laptop",
+                          "ip": "10.20.30.32"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "KF-GW-002",
+                      "name": "Engineering office IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.20.10.19",
+                      "children": [
+                        {
+                          "id": "KF-RAD-001",
+                          "name": "Office radiator 1",
+                          "type": "radiator",
+                          "ip": "10.20.50.14"
+                        },
+                        {
+                          "id": "KF-RAD-002",
+                          "name": "Office radiator 2",
+                          "type": "radiator",
+                          "ip": "10.20.50.15"
+                        },
+                        {
+                          "id": "KF-RAD-003",
+                          "name": "Office radiator 3",
+                          "type": "radiator",
+                          "ip": "10.20.50.16"
+                        },
+                        {
+                          "id": "KF-RAD-004",
+                          "name": "Office radiator 4",
+                          "type": "radiator",
+                          "ip": "10.20.50.17"
+                        },
+                        {
+                          "id": "KF-RAD-005",
+                          "name": "Office radiator 5",
+                          "type": "radiator",
+                          "ip": "10.20.50.18"
+                        },
+                        {
+                          "id": "KF-RAD-006",
+                          "name": "Office radiator 6",
+                          "type": "radiator",
+                          "ip": "10.20.50.19"
+                        },
+                        {
+                          "id": "KF-RAD-007",
+                          "name": "Office radiator 7",
+                          "type": "radiator",
+                          "ip": "10.20.50.20"
+                        },
+                        {
+                          "id": "KF-RAD-008",
+                          "name": "Office radiator 8",
+                          "type": "radiator",
+                          "ip": "10.20.50.21"
+                        },
+                        {
+                          "id": "KF-AQ-001",
+                          "name": "Design studio air quality",
+                          "type": "air_quality",
+                          "ip": "10.20.50.31"
+                        },
+                        {
+                          "id": "KF-TMP-001",
+                          "name": "Office kitchen fridge - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.34"
+                        },
+                        {
+                          "id": "KF-SMK-001",
+                          "name": "Office smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.36"
+                        },
+                        {
+                          "id": "KF-SMK-002",
+                          "name": "Office smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.37"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "KF-WS-001",
+                      "name": "PC - Laura Grabowska",
+                      "type": "workstation",
+                      "ip": "10.20.30.11"
+                    },
+                    {
+                      "id": "KF-WS-002",
+                      "name": "PC - Joanna Borowiec",
+                      "type": "workstation",
+                      "ip": "10.20.30.12"
+                    },
+                    {
+                      "id": "KF-WS-003",
+                      "name": "PC - Tomasz Kruk",
+                      "type": "workstation",
+                      "ip": "10.20.30.13"
+                    },
+                    {
+                      "id": "KF-WS-004",
+                      "name": "PC - Katarzyna Quinn",
+                      "type": "workstation",
+                      "ip": "10.20.30.14"
+                    },
+                    {
+                      "id": "KF-WS-005",
+                      "name": "PC - Joanna Malina",
+                      "type": "workstation",
+                      "ip": "10.20.30.15"
+                    },
+                    {
+                      "id": "KF-WS-006",
+                      "name": "PC - Mia Borowiec",
+                      "type": "workstation",
+                      "ip": "10.20.30.16"
+                    },
+                    {
+                      "id": "KF-WS-007",
+                      "name": "PC - Liam Sadowska",
+                      "type": "workstation",
+                      "ip": "10.20.30.17"
+                    },
+                    {
+                      "id": "KF-WS-008",
+                      "name": "PC - Katarzyna Pietrzyk",
+                      "type": "workstation",
+                      "ip": "10.20.30.18"
+                    },
+                    {
+                      "id": "KF-WS-009",
+                      "name": "PC - Emilia Głowacka",
+                      "type": "workstation",
+                      "ip": "10.20.30.19"
+                    },
+                    {
+                      "id": "KF-WS-010",
+                      "name": "PC - Katarzyna Fairley",
+                      "type": "workstation",
+                      "ip": "10.20.30.20"
+                    },
+                    {
+                      "id": "KF-WS-011",
+                      "name": "PC - Katarzyna Sosna",
+                      "type": "workstation",
+                      "ip": "10.20.30.21"
+                    },
+                    {
+                      "id": "KF-WS-012",
+                      "name": "PC - Paweł Borowiec",
+                      "type": "workstation",
+                      "ip": "10.20.30.22"
+                    },
+                    {
+                      "id": "KF-WS-013",
+                      "name": "PC - Ida Sadowska",
+                      "type": "workstation",
+                      "ip": "10.20.30.23"
+                    },
+                    {
+                      "id": "KF-WS-014",
+                      "name": "PC - Dawid Malina",
+                      "type": "workstation",
+                      "ip": "10.20.30.24"
+                    },
+                    {
+                      "id": "KF-PRN-001",
+                      "name": "Office printer",
+                      "type": "printer",
+                      "ip": "10.20.40.11"
+                    },
+                    {
+                      "id": "KF-PRN-002",
+                      "name": "A0 plotter",
+                      "type": "printer",
+                      "ip": "10.20.40.12"
+                    },
+                    {
+                      "id": "KF-LGT-001",
+                      "name": "Office lights row 1",
+                      "type": "smart_light",
+                      "ip": "10.20.50.22"
+                    },
+                    {
+                      "id": "KF-LGT-002",
+                      "name": "Office lights row 2",
+                      "type": "smart_light",
+                      "ip": "10.20.50.23"
+                    },
+                    {
+                      "id": "KF-LGT-003",
+                      "name": "Office lights row 3",
+                      "type": "smart_light",
+                      "ip": "10.20.50.24"
+                    },
+                    {
+                      "id": "KF-LGT-004",
+                      "name": "Office lights row 4",
+                      "type": "smart_light",
+                      "ip": "10.20.50.25"
+                    },
+                    {
+                      "id": "KF-LGT-005",
+                      "name": "Office lights row 5",
+                      "type": "smart_light",
+                      "ip": "10.20.50.26"
+                    },
+                    {
+                      "id": "KF-LGT-006",
+                      "name": "Office lights row 6",
+                      "type": "smart_light",
+                      "ip": "10.20.50.27"
+                    },
+                    {
+                      "id": "KF-MTG-001",
+                      "name": "Meeting room 'Gear' display",
+                      "type": "meeting_display",
+                      "ip": "10.20.50.28"
+                    },
+                    {
+                      "id": "KF-MTG-002",
+                      "name": "Meeting room 'Piston' display",
+                      "type": "meeting_display",
+                      "ip": "10.20.50.29"
+                    },
+                    {
+                      "id": "KF-MTG-003",
+                      "name": "Meeting room 'Turbine' display",
+                      "type": "meeting_display",
+                      "ip": "10.20.50.30"
+                    },
+                    {
+                      "id": "KF-COF-001",
+                      "name": "Office coffee machine",
+                      "type": "coffee_machine",
+                      "ip": "10.20.50.32"
+                    },
+                    {
+                      "id": "KF-FRG-001",
+                      "name": "Office kitchen fridge",
+                      "type": "smart_cooler",
+                      "ip": "10.20.50.33"
+                    },
+                    {
+                      "id": "KF-THS-001",
+                      "name": "Office zone thermostat",
+                      "type": "thermostat",
+                      "ip": "10.20.50.35"
+                    },
+                    {
+                      "id": "KF-DOOR-002",
+                      "name": "Office entrance",
+                      "type": "door_access",
+                      "ip": "10.20.60.13"
+                    }
+                  ]
+                },
+                {
+                  "id": "KF-SW-004",
+                  "name": "Production hall switch",
+                  "type": "switch",
+                  "ip": "10.20.10.20",
+                  "children": [
+                    {
+                      "id": "KF-AP-003",
+                      "name": "Production hall Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.20.10.21"
+                    },
+                    {
+                      "id": "KF-AP-004",
+                      "name": "Production hall Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.20.10.22"
+                    },
+                    {
+                      "id": "KF-AP-005",
+                      "name": "Production hall Wi-Fi AP 3",
+                      "type": "access_point",
+                      "ip": "10.20.10.23"
+                    },
+                    {
+                      "id": "KF-GW-003",
+                      "name": "Production hall IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.20.10.24",
+                      "children": [
+                        {
+                          "id": "KF-TMP-002",
+                          "name": "Hall temperature sensor 1",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.38"
+                        },
+                        {
+                          "id": "KF-TMP-003",
+                          "name": "Hall temperature sensor 2",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.39"
+                        },
+                        {
+                          "id": "KF-TMP-004",
+                          "name": "Hall temperature sensor 3",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.40"
+                        },
+                        {
+                          "id": "KF-TMP-005",
+                          "name": "Hall temperature sensor 4",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.41"
+                        },
+                        {
+                          "id": "KF-SMK-003",
+                          "name": "Hall smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.42"
+                        },
+                        {
+                          "id": "KF-SMK-004",
+                          "name": "Hall smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.43"
+                        },
+                        {
+                          "id": "KF-SMK-005",
+                          "name": "Hall smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.44"
+                        },
+                        {
+                          "id": "KF-SMK-006",
+                          "name": "Hall smoke detector 4",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.45"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "KF-CNC-001",
+                      "name": "CNC machining centre 1",
+                      "type": "cnc_machine",
+                      "ip": "10.20.70.11"
+                    },
+                    {
+                      "id": "KF-CNC-002",
+                      "name": "CNC machining centre 2",
+                      "type": "cnc_machine",
+                      "ip": "10.20.70.12"
+                    },
+                    {
+                      "id": "KF-CNC-003",
+                      "name": "CNC machining centre 3",
+                      "type": "cnc_machine",
+                      "ip": "10.20.70.13"
+                    },
+                    {
+                      "id": "KF-CNC-004",
+                      "name": "CNC machining centre 4",
+                      "type": "cnc_machine",
+                      "ip": "10.20.70.14"
+                    },
+                    {
+                      "id": "KF-CNC-005",
+                      "name": "CNC machining centre 5",
+                      "type": "cnc_machine",
+                      "ip": "10.20.70.15"
+                    },
+                    {
+                      "id": "KF-CNC-006",
+                      "name": "CNC machining centre 6",
+                      "type": "cnc_machine",
+                      "ip": "10.20.70.16"
+                    },
+                    {
+                      "id": "KF-LSR-001",
+                      "name": "Fiber laser cutter",
+                      "type": "laser_cutter",
+                      "ip": "10.20.70.17"
+                    },
+                    {
+                      "id": "KF-ROB-001",
+                      "name": "Robot cell 1",
+                      "type": "robot_arm",
+                      "ip": "10.20.70.18"
+                    },
+                    {
+                      "id": "KF-ROB-002",
+                      "name": "Robot cell 2",
+                      "type": "robot_arm",
+                      "ip": "10.20.70.19"
+                    },
+                    {
+                      "id": "KF-ROB-003",
+                      "name": "Robot cell 3",
+                      "type": "robot_arm",
+                      "ip": "10.20.70.20"
+                    },
+                    {
+                      "id": "KF-ROB-004",
+                      "name": "Robot cell 4",
+                      "type": "robot_arm",
+                      "ip": "10.20.70.21"
+                    },
+                    {
+                      "id": "KF-PLC-001",
+                      "name": "Line 1 PLC",
+                      "type": "plc",
+                      "ip": "10.20.70.22"
+                    },
+                    {
+                      "id": "KF-PLC-002",
+                      "name": "Line 2 PLC",
+                      "type": "plc",
+                      "ip": "10.20.70.23"
+                    },
+                    {
+                      "id": "KF-PLC-003",
+                      "name": "Line 3 PLC",
+                      "type": "plc",
+                      "ip": "10.20.70.24"
+                    },
+                    {
+                      "id": "KF-PLC-004",
+                      "name": "Line 4 PLC",
+                      "type": "plc",
+                      "ip": "10.20.70.25"
+                    },
+                    {
+                      "id": "KF-CMP-001",
+                      "name": "Air compressor 1",
+                      "type": "air_compressor",
+                      "ip": "10.20.70.26"
+                    },
+                    {
+                      "id": "KF-CMP-002",
+                      "name": "Air compressor 2",
+                      "type": "air_compressor",
+                      "ip": "10.20.70.27"
+                    },
+                    {
+                      "id": "KF-LBL-001",
+                      "name": "Production label printer 1",
+                      "type": "label_printer",
+                      "ip": "10.20.40.13"
+                    },
+                    {
+                      "id": "KF-LBL-002",
+                      "name": "Production label printer 2",
+                      "type": "label_printer",
+                      "ip": "10.20.40.14"
+                    },
+                    {
+                      "id": "KF-LBL-003",
+                      "name": "Production label printer 3",
+                      "type": "label_printer",
+                      "ip": "10.20.40.15"
+                    },
+                    {
+                      "id": "KF-CAM-002",
+                      "name": "Production hall camera 1",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.14"
+                    },
+                    {
+                      "id": "KF-CAM-003",
+                      "name": "Production hall camera 2",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.15"
+                    },
+                    {
+                      "id": "KF-CAM-004",
+                      "name": "Production hall camera 3",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.16"
+                    },
+                    {
+                      "id": "KF-CAM-005",
+                      "name": "Production hall camera 4",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.17"
+                    },
+                    {
+                      "id": "KF-CAM-006",
+                      "name": "Production hall camera 5",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.18"
+                    },
+                    {
+                      "id": "KF-CAM-007",
+                      "name": "Production hall camera 6",
+                      "type": "ip_camera",
+                      "ip": "10.20.60.19"
+                    },
+                    {
+                      "id": "KF-LGT-007",
+                      "name": "High-bay lights row 1",
+                      "type": "smart_light",
+                      "ip": "10.20.50.46"
+                    },
+                    {
+                      "id": "KF-LGT-008",
+                      "name": "High-bay lights row 2",
+                      "type": "smart_light",
+                      "ip": "10.20.50.47"
+                    },
+                    {
+                      "id": "KF-LGT-009",
+                      "name": "High-bay lights row 3",
+                      "type": "smart_light",
+                      "ip": "10.20.50.48"
+                    },
+                    {
+                      "id": "KF-LGT-010",
+                      "name": "High-bay lights row 4",
+                      "type": "smart_light",
+                      "ip": "10.20.50.49"
+                    },
+                    {
+                      "id": "KF-LGT-011",
+                      "name": "High-bay lights row 5",
+                      "type": "smart_light",
+                      "ip": "10.20.50.50"
+                    },
+                    {
+                      "id": "KF-LGT-012",
+                      "name": "High-bay lights row 6",
+                      "type": "smart_light",
+                      "ip": "10.20.50.51"
+                    },
+                    {
+                      "id": "KF-AHU-001",
+                      "name": "Production hall ventilation",
+                      "type": "hvac_unit",
+                      "ip": "10.20.50.52"
+                    },
+                    {
+                      "id": "KF-EVC-001",
+                      "name": "Forklift charger 1",
+                      "type": "ev_charger",
+                      "ip": "10.20.20.27"
+                    },
+                    {
+                      "id": "KF-EVC-002",
+                      "name": "Forklift charger 2",
+                      "type": "ev_charger",
+                      "ip": "10.20.20.28"
+                    },
+                    {
+                      "id": "KF-EVC-003",
+                      "name": "Forklift charger 3",
+                      "type": "ev_charger",
+                      "ip": "10.20.20.29"
+                    },
+                    {
+                      "id": "KF-DOOR-003",
+                      "name": "Hall loading gate",
+                      "type": "door_access",
+                      "ip": "10.20.60.20"
+                    },
+                    {
+                      "id": "KF-WS-015",
+                      "name": "PC - Laura Orzeł",
+                      "type": "workstation",
+                      "ip": "10.20.30.33"
+                    },
+                    {
+                      "id": "KF-WS-016",
+                      "name": "PC - Julia Fairley",
+                      "type": "workstation",
+                      "ip": "10.20.30.34"
+                    }
+                  ]
+                },
+                {
+                  "id": "KF-SW-005",
+                  "name": "Prototype lab switch",
+                  "type": "switch",
+                  "ip": "10.20.10.25",
+                  "children": [
+                    {
+                      "id": "KF-AP-006",
+                      "name": "Prototype lab Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.20.10.26"
+                    },
+                    {
+                      "id": "KF-GW-004",
+                      "name": "Prototype lab IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.20.10.27",
+                      "children": [
+                        {
+                          "id": "KF-TMP-006",
+                          "name": "Adhesive & resin fridge - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.54"
+                        },
+                        {
+                          "id": "KF-AQ-002",
+                          "name": "Print farm air quality",
+                          "type": "air_quality",
+                          "ip": "10.20.50.55"
+                        },
+                        {
+                          "id": "KF-SMK-007",
+                          "name": "Lab smoke detector",
+                          "type": "smoke_detector",
+                          "ip": "10.20.50.56"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "KF-P3D-001",
+                      "name": "3D printer 1",
+                      "type": "printer_3d",
+                      "ip": "10.20.70.28"
+                    },
+                    {
+                      "id": "KF-P3D-002",
+                      "name": "3D printer 2",
+                      "type": "printer_3d",
+                      "ip": "10.20.70.29"
+                    },
+                    {
+                      "id": "KF-P3D-003",
+                      "name": "3D printer 3",
+                      "type": "printer_3d",
+                      "ip": "10.20.70.30"
+                    },
+                    {
+                      "id": "KF-P3D-004",
+                      "name": "3D printer 4",
+                      "type": "printer_3d",
+                      "ip": "10.20.70.31"
+                    },
+                    {
+                      "id": "KF-P3D-005",
+                      "name": "3D printer 5",
+                      "type": "printer_3d",
+                      "ip": "10.20.70.32"
+                    },
+                    {
+                      "id": "KF-P3D-006",
+                      "name": "3D printer 6",
+                      "type": "printer_3d",
+                      "ip": "10.20.70.33"
+                    },
+                    {
+                      "id": "KF-FRG-002",
+                      "name": "Adhesive & resin fridge",
+                      "type": "smart_cooler",
+                      "ip": "10.20.50.53"
+                    },
+                    {
+                      "id": "KF-WS-017",
+                      "name": "PC - Sofia Halden",
+                      "type": "workstation",
+                      "ip": "10.20.30.35"
+                    },
+                    {
+                      "id": "KF-WS-018",
+                      "name": "PC - Elena Lis",
+                      "type": "workstation",
+                      "ip": "10.20.30.36"
+                    },
+                    {
+                      "id": "KF-DOOR-004",
+                      "name": "Prototype lab door",
+                      "type": "door_access",
+                      "ip": "10.20.60.21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

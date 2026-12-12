@@ -1,0 +1,25 @@
+{
+  "id": "SA-BED-028",
+  "name": "Ward A - Internal medicine bed WA-12",
+  "type": "smart_bed",
+  "category": "Medical",
+  "manufacturer": "Restwell Medical",
+  "model": "RW-Care Bed",
+  "serial": "RE739-777742",
+  "firmware": "5.7.20",
+  "mac": "02:1e:c0:0b:90:00",
+  "ip": "10.30.80.91",
+  "vlan": 80,
+  "uplink": "SA-GW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Room 6"
+  },
+  "installed": "2020-07-05",
+  "simulated": true,
+  "config": {
+    "bed": "WA-12"
+  }
+}

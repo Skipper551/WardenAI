@@ -1,0 +1,26 @@
+{
+  "id": "KF-DOOR-003",
+  "name": "Hall loading gate",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE281-795436",
+  "firmware": "5.0.30",
+  "mac": "02:14:f0:db:60:91",
+  "ip": "10.20.60.20",
+  "vlan": 60,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Loading bay"
+  },
+  "installed": "2023-01-01",
+  "simulated": true,
+  "config": {
+    "door": "Loading gate",
+    "swipes_per_hour": 20
+  }
+}

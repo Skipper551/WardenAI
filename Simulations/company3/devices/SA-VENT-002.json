@@ -1,0 +1,25 @@
+{
+  "id": "SA-VENT-002",
+  "name": "Intensive care unit ventilator ICU-02",
+  "type": "ventilator",
+  "category": "Medical",
+  "manufacturer": "Aerolune",
+  "model": "AL-800 ICU Ventilator",
+  "serial": "AE242-126948",
+  "firmware": "2.12.11",
+  "mac": "02:1e:cb:72:07:2a",
+  "ip": "10.30.80.42",
+  "vlan": 80,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Room 1"
+  },
+  "installed": "2023-01-03",
+  "simulated": true,
+  "config": {
+    "bed": "ICU-02"
+  }
+}

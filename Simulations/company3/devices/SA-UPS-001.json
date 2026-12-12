@@ -1,0 +1,25 @@
+{
+  "id": "SA-UPS-001",
+  "name": "UPS 1",
+  "type": "ups",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VX-10K Online UPS",
+  "serial": "VO122-140979",
+  "firmware": "3.8.5",
+  "mac": "02:1e:59:d3:21:72",
+  "ip": "10.30.20.25",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Electrical room"
+  },
+  "installed": "2022-08-15",
+  "simulated": true,
+  "config": {
+    "capacity_va": 40000
+  }
+}

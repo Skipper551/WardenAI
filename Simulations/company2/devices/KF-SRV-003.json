@@ -1,0 +1,45 @@
+{
+  "id": "KF-SRV-003",
+  "name": "Git & CI server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR203-377677",
+  "firmware": "6.2.5",
+  "mac": "02:14:69:b7:cd:61",
+  "ip": "10.20.20.13",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R1"
+  },
+  "installed": "2023-12-29",
+  "simulated": true,
+  "config": {
+    "hostname": "kf-git01",
+    "role": "Source control / CI",
+    "os": "Linux (simulated)",
+    "services": [
+      "git",
+      "ci-runner",
+      "artifact-store"
+    ],
+    "base_load": 0.25,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

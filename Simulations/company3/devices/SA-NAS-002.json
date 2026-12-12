@@ -1,0 +1,25 @@
+{
+  "id": "SA-NAS-002",
+  "name": "Backup NAS",
+  "type": "nas",
+  "category": "Servers",
+  "manufacturer": "Datavault",
+  "model": "DV-1240 RackStation",
+  "serial": "DA291-499242",
+  "firmware": "1.11.30",
+  "mac": "02:1e:a7:e0:c7:93",
+  "ip": "10.30.20.20",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R2"
+  },
+  "installed": "2024-12-06",
+  "simulated": true,
+  "config": {
+    "capacity_tb": 200
+  }
+}

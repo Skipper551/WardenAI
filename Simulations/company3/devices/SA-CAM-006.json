@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-006",
+  "name": "Ward B - Surgery corridor camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP315-946506",
+  "firmware": "4.7.4",
+  "mac": "02:1e:e6:e8:b1:98",
+  "ip": "10.30.60.21",
+  "vlan": 60,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Corridor"
+  },
+  "installed": "2023-07-17",
+  "simulated": true,
+  "config": {}
+}

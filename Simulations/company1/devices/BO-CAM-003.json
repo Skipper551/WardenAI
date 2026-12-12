@@ -1,0 +1,23 @@
+{
+  "id": "BO-CAM-003",
+  "name": "Floor 2 corridor camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP378-438919",
+  "firmware": "2.6.33",
+  "mac": "02:0a:a0:4a:2f:ff",
+  "ip": "10.10.60.15",
+  "vlan": 60,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Corridor"
+  },
+  "installed": "2022-08-31",
+  "simulated": true,
+  "config": {}
+}

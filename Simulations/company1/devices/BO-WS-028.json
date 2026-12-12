@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-028",
+  "name": "PC - Mia Zielińska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO759-814780",
+  "firmware": "6.2.22",
+  "mac": "02:0a:79:ab:12:bd",
+  "ip": "10.10.30.50",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Open space"
+  },
+  "installed": "2022-03-09",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS028",
+    "user": "Mia Zielińska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.14,
+    "leave": 17.88
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-003",
+  "name": "Ward A - Internal medicine medication fridge",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR794-958586",
+  "firmware": "5.6.31",
+  "mac": "02:1e:40:c4:7d:d7",
+  "ip": "10.30.50.38",
+  "vlan": 50,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Medication room"
+  },
+  "installed": "2024-09-26",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 5,
+    "contents": "medicines 2-8°C",
+    "alarm_delta_c": 2
+  }
+}

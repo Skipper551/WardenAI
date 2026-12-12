@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-014",
+  "name": "PC - Paweł Halden",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO845-168371",
+  "firmware": "2.1.7",
+  "mac": "02:0a:2f:45:d0:ca",
+  "ip": "10.10.30.30",
+  "vlan": 30,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Focus room"
+  },
+  "installed": "2022-12-01",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS014",
+    "user": "Paweł Halden",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.26,
+    "leave": 17.7
+  }
+}

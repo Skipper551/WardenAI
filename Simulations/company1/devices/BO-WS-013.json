@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-013",
+  "name": "PC - Liam Lis",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO556-505850",
+  "firmware": "3.12.38",
+  "mac": "02:0a:15:5f:a6:35",
+  "ip": "10.10.30.29",
+  "vlan": 30,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Open space"
+  },
+  "installed": "2025-08-28",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS013",
+    "user": "Liam Lis",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.43,
+    "leave": 16.84
+  }
+}

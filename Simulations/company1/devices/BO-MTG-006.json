@@ -1,0 +1,26 @@
+{
+  "id": "BO-MTG-006",
+  "name": "Meeting room 'Karkonosze' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI242-799165",
+  "firmware": "2.4.29",
+  "mac": "02:0a:be:1b:ba:f9",
+  "ip": "10.10.50.72",
+  "vlan": 50,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Meeting room Karkonosze"
+  },
+  "installed": "2022-07-02",
+  "simulated": true,
+  "config": {
+    "room": "Karkonosze",
+    "seats": 8
+  }
+}

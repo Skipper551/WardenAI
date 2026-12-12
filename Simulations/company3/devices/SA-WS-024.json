@@ -1,0 +1,29 @@
+{
+  "id": "SA-WS-024",
+  "name": "PC - Magdalena Krzak",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO871-143048",
+  "firmware": "4.11.7",
+  "mac": "02:1e:5f:d8:c2:48",
+  "ip": "10.30.30.34",
+  "vlan": 30,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2020-02-24",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS024",
+    "user": "Magdalena Krzak",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.09,
+    "leave": 17.84
+  }
+}

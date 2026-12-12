@@ -1,0 +1,29 @@
+{
+  "id": "SA-WS-021",
+  "name": "PC - Olga Borowiec",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO485-355250",
+  "firmware": "1.6.18",
+  "mac": "02:1e:cd:74:21:0f",
+  "ip": "10.30.30.31",
+  "vlan": 30,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2020-12-21",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS021",
+    "user": "Olga Borowiec",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.77,
+    "leave": 16.88
+  }
+}

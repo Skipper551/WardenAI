@@ -1,0 +1,26 @@
+{
+  "id": "SA-PDU-003",
+  "name": "Rack R2 PDU feed A",
+  "type": "pdu",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VP-24 Metered PDU",
+  "serial": "VO208-648638",
+  "firmware": "4.2.28",
+  "mac": "02:1e:14:aa:58:5d",
+  "ip": "10.30.20.23",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R2"
+  },
+  "installed": "2021-06-22",
+  "simulated": true,
+  "config": {
+    "rack": "R2",
+    "feeds": 2
+  }
+}

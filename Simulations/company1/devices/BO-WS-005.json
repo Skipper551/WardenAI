@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-005",
+  "name": "PC - Olga Borowiec",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO747-708146",
+  "firmware": "4.1.29",
+  "mac": "02:0a:7b:11:03:93",
+  "ip": "10.10.30.15",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Corner office"
+  },
+  "installed": "2022-11-03",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS005",
+    "user": "Olga Borowiec",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.68,
+    "leave": 16.54
+  }
+}

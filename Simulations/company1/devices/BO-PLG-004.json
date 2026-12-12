@@ -1,0 +1,28 @@
+{
+  "id": "BO-PLG-004",
+  "name": "Kitchen smart plug - Water dispenser",
+  "type": "smart_plug",
+  "category": "Power",
+  "manufacturer": "Lumora",
+  "model": "PlugIQ 16A",
+  "serial": "LU586-915725",
+  "firmware": "5.6.31",
+  "mac": "02:0a:d5:4b:c1:3a",
+  "ip": "10.10.20.20",
+  "vlan": 20,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2023-05-16",
+  "simulated": true,
+  "config": {
+    "load": "Water dispenser",
+    "load_w": 90,
+    "duty": 0.4,
+    "schedule": "office"
+  }
+}

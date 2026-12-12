@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-002",
+  "name": "Intensive care unit medication fridge - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE198-349122",
+  "firmware": "1.10.16",
+  "mac": "02:1e:25:6a:0e:de",
+  "ip": "10.30.50.27",
+  "vlan": 50,
+  "uplink": "SA-GW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Medication room"
+  },
+  "installed": "2021-10-19",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRG-002",
+    "max_c": 8,
+    "humidity": 60
+  }
+}

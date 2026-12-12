@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-016",
+  "name": "PC - Paweł Głowacka",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO408-722178",
+  "firmware": "4.7.40",
+  "mac": "02:1e:fe:c8:0d:fb",
+  "ip": "10.30.30.26",
+  "vlan": 30,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2025-07-02",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-LAB016",
+    "user": "Paweł Głowacka",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.35,
+    "leave": 16.48,
+    "always_on": true
+  }
+}

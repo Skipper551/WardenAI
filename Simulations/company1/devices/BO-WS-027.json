@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-027",
+  "name": "PC - Igor Grabowska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO579-249490",
+  "firmware": "4.6.18",
+  "mac": "02:0a:7b:c6:97:5b",
+  "ip": "10.10.30.49",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Open space"
+  },
+  "installed": "2019-10-25",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS027",
+    "user": "Igor Grabowska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.02,
+    "leave": 16.71
+  }
+}

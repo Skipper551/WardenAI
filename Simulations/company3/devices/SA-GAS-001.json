@@ -1,0 +1,25 @@
+{
+  "id": "SA-GAS-001",
+  "name": "Emergency department medical gas alarm panel",
+  "type": "medical_gas",
+  "category": "Utilities",
+  "manufacturer": "Gasguard",
+  "model": "GG-Alarm Panel",
+  "serial": "GA373-790612",
+  "firmware": "6.4.8",
+  "mac": "02:1e:75:f8:90:eb",
+  "ip": "10.30.70.11",
+  "vlan": 70,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Corridor"
+  },
+  "installed": "2024-07-02",
+  "simulated": true,
+  "config": {
+    "zone": "Emergency department"
+  }
+}

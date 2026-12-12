@@ -1,0 +1,23 @@
+{
+  "id": "BO-VND-001",
+  "name": "Snack vending machine",
+  "type": "vending_machine",
+  "category": "Amenities",
+  "manufacturer": "Vendico",
+  "model": "SnackTower V8",
+  "serial": "VE937-227225",
+  "firmware": "4.1.26",
+  "mac": "02:0a:29:19:27:38",
+  "ip": "10.10.50.82",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Lobby"
+  },
+  "installed": "2025-05-11",
+  "simulated": true,
+  "config": {}
+}

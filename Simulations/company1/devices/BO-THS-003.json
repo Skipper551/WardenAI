@@ -1,0 +1,26 @@
+{
+  "id": "BO-THS-003",
+  "name": "Floor 3 zone thermostat",
+  "type": "thermostat",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "Zone Pro T5",
+  "serial": "CA581-297775",
+  "firmware": "5.11.23",
+  "mac": "02:0a:1d:d4:6f:ed",
+  "ip": "10.10.50.56",
+  "vlan": 50,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Corridor"
+  },
+  "installed": "2023-11-17",
+  "simulated": true,
+  "config": {
+    "zone": "Floor 3",
+    "setpoint_c": 21.5
+  }
+}

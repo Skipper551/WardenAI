@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-008",
+  "name": "Laptop - Anna Zielińska",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO659-990971",
+  "firmware": "2.9.14",
+  "mac": "02:14:99:9a:47:97",
+  "ip": "10.20.30.32",
+  "vlan": 30,
+  "uplink": "KF-AP-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2021-12-24",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS008",
+    "user": "Anna Zielińska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.13,
+    "leave": 17.36
+  }
+}

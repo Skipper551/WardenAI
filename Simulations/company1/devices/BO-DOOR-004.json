@@ -1,0 +1,25 @@
+{
+  "id": "BO-DOOR-004",
+  "name": "Floor 3 entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE817-670157",
+  "firmware": "1.7.29",
+  "mac": "02:0a:73:f3:e0:85",
+  "ip": "10.10.60.18",
+  "vlan": 60,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Lift lobby"
+  },
+  "installed": "2025-04-17",
+  "simulated": true,
+  "config": {
+    "door": "Floor 3 entrance"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "KF-SW-003",
+  "name": "Engineering office switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE892-860110",
+  "firmware": "2.10.14",
+  "mac": "02:14:de:26:32:73",
+  "ip": "10.20.10.16",
+  "vlan": 10,
+  "uplink": "KF-SW-001",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Comms cabinet"
+  },
+  "installed": "2023-12-25",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-eng"
+  }
+}

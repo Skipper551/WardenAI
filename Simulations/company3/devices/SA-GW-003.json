@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-003",
+  "name": "Intensive care unit IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY388-456308",
+  "firmware": "2.9.15",
+  "mac": "02:1e:8b:bd:7f:32",
+  "ip": "10.30.10.23",
+  "vlan": 10,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Comms cabinet"
+  },
+  "installed": "2026-02-01",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

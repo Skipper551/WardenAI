@@ -1,0 +1,26 @@
+{
+  "id": "BO-SW-005",
+  "name": "Floor 3 switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE982-795803",
+  "firmware": "6.0.25",
+  "mac": "02:0a:b8:8c:86:a6",
+  "ip": "10.10.10.24",
+  "vlan": 10,
+  "uplink": "BO-SW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Comms cabinet"
+  },
+  "installed": "2020-02-26",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-f3"
+  }
+}

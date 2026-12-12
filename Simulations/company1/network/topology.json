@@ -1,0 +1,1069 @@
+{
+  "cidr": "10.10.0.0/16",
+  "domain": "brightwell-orme.lan",
+  "vlans": {
+    "10": {
+      "subnet": "10.10.10.0/24",
+      "used_by": [
+        "Network"
+      ]
+    },
+    "20": {
+      "subnet": "10.10.20.0/24",
+      "used_by": [
+        "Power",
+        "Servers"
+      ]
+    },
+    "30": {
+      "subnet": "10.10.30.0/24",
+      "used_by": [
+        "Computers"
+      ]
+    },
+    "40": {
+      "subnet": "10.10.40.0/24",
+      "used_by": [
+        "Printers"
+      ]
+    },
+    "50": {
+      "subnet": "10.10.50.0/24",
+      "used_by": [
+        "Amenities",
+        "Building",
+        "Climate",
+        "Lighting",
+        "Refrigeration",
+        "Safety",
+        "Sensors"
+      ]
+    },
+    "60": {
+      "subnet": "10.10.60.0/24",
+      "used_by": [
+        "Security"
+      ]
+    }
+  },
+  "tree": [
+    {
+      "id": "BO-RTR-001",
+      "name": "Internet edge router",
+      "type": "router",
+      "ip": "10.10.10.11",
+      "children": [
+        {
+          "id": "BO-FW-001",
+          "name": "Perimeter firewall",
+          "type": "firewall",
+          "ip": "10.10.10.12",
+          "children": [
+            {
+              "id": "BO-SW-001",
+              "name": "Core switch",
+              "type": "switch",
+              "ip": "10.10.10.13",
+              "children": [
+                {
+                  "id": "BO-SW-002",
+                  "name": "Server room switch",
+                  "type": "switch",
+                  "ip": "10.10.10.14",
+                  "children": [
+                    {
+                      "id": "BO-GW-001",
+                      "name": "Server room IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.10.10.15",
+                      "children": [
+                        {
+                          "id": "BO-LEAK-001",
+                          "name": "Server room floor leak sensor",
+                          "type": "water_leak",
+                          "ip": "10.10.50.12"
+                        },
+                        {
+                          "id": "BO-SMK-001",
+                          "name": "Server room smoke detector",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.13"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-SRV-001",
+                      "name": "Domain controller",
+                      "type": "server",
+                      "ip": "10.10.20.11"
+                    },
+                    {
+                      "id": "BO-SRV-002",
+                      "name": "File server",
+                      "type": "server",
+                      "ip": "10.10.20.12"
+                    },
+                    {
+                      "id": "BO-SRV-003",
+                      "name": "CRM & ERP app server",
+                      "type": "server",
+                      "ip": "10.10.20.13"
+                    },
+                    {
+                      "id": "BO-SRV-004",
+                      "name": "Backup server",
+                      "type": "server",
+                      "ip": "10.10.20.14"
+                    },
+                    {
+                      "id": "BO-NAS-001",
+                      "name": "Archive NAS",
+                      "type": "nas",
+                      "ip": "10.10.20.15"
+                    },
+                    {
+                      "id": "BO-UPS-001",
+                      "name": "Server room UPS",
+                      "type": "ups",
+                      "ip": "10.10.20.16"
+                    },
+                    {
+                      "id": "BO-CRAC-001",
+                      "name": "Server room air conditioner",
+                      "type": "crac_unit",
+                      "ip": "10.10.50.11"
+                    },
+                    {
+                      "id": "BO-CAM-001",
+                      "name": "Server room camera",
+                      "type": "ip_camera",
+                      "ip": "10.10.60.11"
+                    },
+                    {
+                      "id": "BO-DOOR-001",
+                      "name": "Server room door",
+                      "type": "door_access",
+                      "ip": "10.10.60.12"
+                    },
+                    {
+                      "id": "BO-AHU-001",
+                      "name": "Rooftop air handling unit",
+                      "type": "hvac_unit",
+                      "ip": "10.10.50.14"
+                    },
+                    {
+                      "id": "BO-ELV-001",
+                      "name": "Main elevator",
+                      "type": "elevator",
+                      "ip": "10.10.50.15"
+                    }
+                  ]
+                },
+                {
+                  "id": "BO-SW-003",
+                  "name": "Floor 1 switch",
+                  "type": "switch",
+                  "ip": "10.10.10.16",
+                  "children": [
+                    {
+                      "id": "BO-AP-001",
+                      "name": "Floor 1 Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.10.10.17",
+                      "children": [
+                        {
+                          "id": "BO-LT-001",
+                          "name": "Laptop - Bartosz Sosna",
+                          "type": "laptop",
+                          "ip": "10.10.30.21"
+                        },
+                        {
+                          "id": "BO-LT-002",
+                          "name": "Laptop - Dawid Zielińska",
+                          "type": "laptop",
+                          "ip": "10.10.30.22"
+                        },
+                        {
+                          "id": "BO-LT-005",
+                          "name": "Laptop - Szymon Halden",
+                          "type": "laptop",
+                          "ip": "10.10.30.25"
+                        },
+                        {
+                          "id": "BO-LT-006",
+                          "name": "Laptop - Olga Orzeł",
+                          "type": "laptop",
+                          "ip": "10.10.30.26"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-AP-002",
+                      "name": "Floor 1 Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.10.10.18",
+                      "children": [
+                        {
+                          "id": "BO-LT-003",
+                          "name": "Laptop - Anna Marlow",
+                          "type": "laptop",
+                          "ip": "10.10.30.23"
+                        },
+                        {
+                          "id": "BO-LT-004",
+                          "name": "Laptop - Lucas Kowal",
+                          "type": "laptop",
+                          "ip": "10.10.30.24"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-GW-002",
+                      "name": "Floor 1 IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.10.10.19",
+                      "children": [
+                        {
+                          "id": "BO-RAD-001",
+                          "name": "Floor 1 radiator 1",
+                          "type": "radiator",
+                          "ip": "10.10.50.17"
+                        },
+                        {
+                          "id": "BO-RAD-002",
+                          "name": "Floor 1 radiator 2",
+                          "type": "radiator",
+                          "ip": "10.10.50.18"
+                        },
+                        {
+                          "id": "BO-RAD-003",
+                          "name": "Floor 1 radiator 3",
+                          "type": "radiator",
+                          "ip": "10.10.50.19"
+                        },
+                        {
+                          "id": "BO-RAD-004",
+                          "name": "Floor 1 radiator 4",
+                          "type": "radiator",
+                          "ip": "10.10.50.20"
+                        },
+                        {
+                          "id": "BO-RAD-005",
+                          "name": "Floor 1 radiator 5",
+                          "type": "radiator",
+                          "ip": "10.10.50.21"
+                        },
+                        {
+                          "id": "BO-RAD-006",
+                          "name": "Floor 1 radiator 6",
+                          "type": "radiator",
+                          "ip": "10.10.50.22"
+                        },
+                        {
+                          "id": "BO-AQ-001",
+                          "name": "Floor 1 air quality",
+                          "type": "air_quality",
+                          "ip": "10.10.50.28"
+                        },
+                        {
+                          "id": "BO-MOT-001",
+                          "name": "Floor 1 motion sensor 1",
+                          "type": "motion_sensor",
+                          "ip": "10.10.50.29"
+                        },
+                        {
+                          "id": "BO-MOT-002",
+                          "name": "Floor 1 motion sensor 2",
+                          "type": "motion_sensor",
+                          "ip": "10.10.50.31"
+                        },
+                        {
+                          "id": "BO-SMK-002",
+                          "name": "Floor 1 smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.33"
+                        },
+                        {
+                          "id": "BO-SMK-003",
+                          "name": "Floor 1 smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.34"
+                        },
+                        {
+                          "id": "BO-SMK-004",
+                          "name": "Floor 1 smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.35"
+                        },
+                        {
+                          "id": "BO-TMP-001",
+                          "name": "Kitchen fridge (F1) - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.10.50.79"
+                        },
+                        {
+                          "id": "BO-LEAK-002",
+                          "name": "Kitchen leak sensor (F1)",
+                          "type": "water_leak",
+                          "ip": "10.10.50.83"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-THS-001",
+                      "name": "Floor 1 zone thermostat",
+                      "type": "thermostat",
+                      "ip": "10.10.50.16"
+                    },
+                    {
+                      "id": "BO-WS-001",
+                      "name": "PC - Joanna Fairley",
+                      "type": "workstation",
+                      "ip": "10.10.30.11"
+                    },
+                    {
+                      "id": "BO-WS-002",
+                      "name": "PC - Oskar Wrona",
+                      "type": "workstation",
+                      "ip": "10.10.30.12"
+                    },
+                    {
+                      "id": "BO-WS-003",
+                      "name": "PC - Natalia Fairley",
+                      "type": "workstation",
+                      "ip": "10.10.30.13"
+                    },
+                    {
+                      "id": "BO-WS-004",
+                      "name": "PC - Krzysztof Wilk",
+                      "type": "workstation",
+                      "ip": "10.10.30.14"
+                    },
+                    {
+                      "id": "BO-WS-005",
+                      "name": "PC - Olga Borowiec",
+                      "type": "workstation",
+                      "ip": "10.10.30.15"
+                    },
+                    {
+                      "id": "BO-WS-006",
+                      "name": "PC - Emilia Thorne",
+                      "type": "workstation",
+                      "ip": "10.10.30.16"
+                    },
+                    {
+                      "id": "BO-WS-007",
+                      "name": "PC - Joanna Głowacka",
+                      "type": "workstation",
+                      "ip": "10.10.30.17"
+                    },
+                    {
+                      "id": "BO-WS-008",
+                      "name": "PC - Igor Kruk",
+                      "type": "workstation",
+                      "ip": "10.10.30.18"
+                    },
+                    {
+                      "id": "BO-WS-009",
+                      "name": "PC - Dawid Brzoza",
+                      "type": "workstation",
+                      "ip": "10.10.30.19"
+                    },
+                    {
+                      "id": "BO-WS-010",
+                      "name": "PC - Jakub Grabowska",
+                      "type": "workstation",
+                      "ip": "10.10.30.20"
+                    },
+                    {
+                      "id": "BO-PRN-001",
+                      "name": "Floor 1 printer",
+                      "type": "printer",
+                      "ip": "10.10.40.11"
+                    },
+                    {
+                      "id": "BO-LGT-001",
+                      "name": "Floor 1 lights - Open space 1",
+                      "type": "smart_light",
+                      "ip": "10.10.50.23"
+                    },
+                    {
+                      "id": "BO-LGT-002",
+                      "name": "Floor 1 lights - Open space 2",
+                      "type": "smart_light",
+                      "ip": "10.10.50.24"
+                    },
+                    {
+                      "id": "BO-LGT-003",
+                      "name": "Floor 1 lights - Open space 3",
+                      "type": "smart_light",
+                      "ip": "10.10.50.25"
+                    },
+                    {
+                      "id": "BO-LGT-004",
+                      "name": "Floor 1 lights - Focus room 4",
+                      "type": "smart_light",
+                      "ip": "10.10.50.26"
+                    },
+                    {
+                      "id": "BO-LGT-005",
+                      "name": "Floor 1 lights - Corner office 5",
+                      "type": "smart_light",
+                      "ip": "10.10.50.27"
+                    },
+                    {
+                      "id": "BO-MTG-001",
+                      "name": "Meeting room 'Vistula' display",
+                      "type": "meeting_display",
+                      "ip": "10.10.50.30"
+                    },
+                    {
+                      "id": "BO-MTG-002",
+                      "name": "Meeting room 'Wawel' display",
+                      "type": "meeting_display",
+                      "ip": "10.10.50.32"
+                    },
+                    {
+                      "id": "BO-CAM-002",
+                      "name": "Floor 1 corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.10.60.13"
+                    },
+                    {
+                      "id": "BO-DOOR-002",
+                      "name": "Floor 1 entrance",
+                      "type": "door_access",
+                      "ip": "10.10.60.14"
+                    },
+                    {
+                      "id": "BO-COF-001",
+                      "name": "Kitchen coffee machine (F1)",
+                      "type": "coffee_machine",
+                      "ip": "10.10.50.76"
+                    },
+                    {
+                      "id": "BO-FRG-001",
+                      "name": "Kitchen fridge (F1)",
+                      "type": "smart_cooler",
+                      "ip": "10.10.50.78"
+                    },
+                    {
+                      "id": "BO-VND-001",
+                      "name": "Snack vending machine",
+                      "type": "vending_machine",
+                      "ip": "10.10.50.82"
+                    },
+                    {
+                      "id": "BO-PLG-001",
+                      "name": "Kitchen smart plug - Kettle",
+                      "type": "smart_plug",
+                      "ip": "10.10.20.17"
+                    },
+                    {
+                      "id": "BO-PLG-002",
+                      "name": "Kitchen smart plug - Microwave",
+                      "type": "smart_plug",
+                      "ip": "10.10.20.18"
+                    },
+                    {
+                      "id": "BO-PLG-003",
+                      "name": "Kitchen smart plug - Dishwasher",
+                      "type": "smart_plug",
+                      "ip": "10.10.20.19"
+                    },
+                    {
+                      "id": "BO-PLG-004",
+                      "name": "Kitchen smart plug - Water dispenser",
+                      "type": "smart_plug",
+                      "ip": "10.10.20.20"
+                    },
+                    {
+                      "id": "BO-CAM-005",
+                      "name": "Reception camera",
+                      "type": "ip_camera",
+                      "ip": "10.10.60.19"
+                    },
+                    {
+                      "id": "BO-CAM-006",
+                      "name": "Garage camera",
+                      "type": "ip_camera",
+                      "ip": "10.10.60.20"
+                    },
+                    {
+                      "id": "BO-DOOR-005",
+                      "name": "Main entrance",
+                      "type": "door_access",
+                      "ip": "10.10.60.21"
+                    },
+                    {
+                      "id": "BO-EVC-001",
+                      "name": "Garage EV charger 1",
+                      "type": "ev_charger",
+                      "ip": "10.10.20.21"
+                    },
+                    {
+                      "id": "BO-EVC-002",
+                      "name": "Garage EV charger 2",
+                      "type": "ev_charger",
+                      "ip": "10.10.20.22"
+                    }
+                  ]
+                },
+                {
+                  "id": "BO-SW-004",
+                  "name": "Floor 2 switch",
+                  "type": "switch",
+                  "ip": "10.10.10.20",
+                  "children": [
+                    {
+                      "id": "BO-AP-003",
+                      "name": "Floor 2 Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.10.10.21",
+                      "children": [
+                        {
+                          "id": "BO-LT-007",
+                          "name": "Laptop - Elena Wierzba",
+                          "type": "laptop",
+                          "ip": "10.10.30.37"
+                        },
+                        {
+                          "id": "BO-LT-009",
+                          "name": "Laptop - Marek Krzak",
+                          "type": "laptop",
+                          "ip": "10.10.30.39"
+                        },
+                        {
+                          "id": "BO-LT-010",
+                          "name": "Laptop - Oskar Borowiec",
+                          "type": "laptop",
+                          "ip": "10.10.30.40"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-AP-004",
+                      "name": "Floor 2 Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.10.10.22",
+                      "children": [
+                        {
+                          "id": "BO-LT-008",
+                          "name": "Laptop - Tomasz Borowiec",
+                          "type": "laptop",
+                          "ip": "10.10.30.38"
+                        },
+                        {
+                          "id": "BO-LT-011",
+                          "name": "Laptop - Mia Vance",
+                          "type": "laptop",
+                          "ip": "10.10.30.41"
+                        },
+                        {
+                          "id": "BO-LT-012",
+                          "name": "Laptop - Agnieszka Krzak",
+                          "type": "laptop",
+                          "ip": "10.10.30.42"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-GW-003",
+                      "name": "Floor 2 IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.10.10.23",
+                      "children": [
+                        {
+                          "id": "BO-RAD-007",
+                          "name": "Floor 2 radiator 1",
+                          "type": "radiator",
+                          "ip": "10.10.50.37"
+                        },
+                        {
+                          "id": "BO-RAD-008",
+                          "name": "Floor 2 radiator 2",
+                          "type": "radiator",
+                          "ip": "10.10.50.38"
+                        },
+                        {
+                          "id": "BO-RAD-009",
+                          "name": "Floor 2 radiator 3",
+                          "type": "radiator",
+                          "ip": "10.10.50.39"
+                        },
+                        {
+                          "id": "BO-RAD-010",
+                          "name": "Floor 2 radiator 4",
+                          "type": "radiator",
+                          "ip": "10.10.50.40"
+                        },
+                        {
+                          "id": "BO-RAD-011",
+                          "name": "Floor 2 radiator 5",
+                          "type": "radiator",
+                          "ip": "10.10.50.41"
+                        },
+                        {
+                          "id": "BO-RAD-012",
+                          "name": "Floor 2 radiator 6",
+                          "type": "radiator",
+                          "ip": "10.10.50.42"
+                        },
+                        {
+                          "id": "BO-AQ-002",
+                          "name": "Floor 2 air quality",
+                          "type": "air_quality",
+                          "ip": "10.10.50.48"
+                        },
+                        {
+                          "id": "BO-MOT-003",
+                          "name": "Floor 2 motion sensor 1",
+                          "type": "motion_sensor",
+                          "ip": "10.10.50.49"
+                        },
+                        {
+                          "id": "BO-MOT-004",
+                          "name": "Floor 2 motion sensor 2",
+                          "type": "motion_sensor",
+                          "ip": "10.10.50.51"
+                        },
+                        {
+                          "id": "BO-SMK-005",
+                          "name": "Floor 2 smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.53"
+                        },
+                        {
+                          "id": "BO-SMK-006",
+                          "name": "Floor 2 smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.54"
+                        },
+                        {
+                          "id": "BO-SMK-007",
+                          "name": "Floor 2 smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.55"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-THS-002",
+                      "name": "Floor 2 zone thermostat",
+                      "type": "thermostat",
+                      "ip": "10.10.50.36"
+                    },
+                    {
+                      "id": "BO-WS-011",
+                      "name": "PC - Dawid Lis",
+                      "type": "workstation",
+                      "ip": "10.10.30.27"
+                    },
+                    {
+                      "id": "BO-WS-012",
+                      "name": "PC - Michał Sosna",
+                      "type": "workstation",
+                      "ip": "10.10.30.28"
+                    },
+                    {
+                      "id": "BO-WS-013",
+                      "name": "PC - Liam Lis",
+                      "type": "workstation",
+                      "ip": "10.10.30.29"
+                    },
+                    {
+                      "id": "BO-WS-014",
+                      "name": "PC - Paweł Halden",
+                      "type": "workstation",
+                      "ip": "10.10.30.30"
+                    },
+                    {
+                      "id": "BO-WS-015",
+                      "name": "PC - Marek Zielińska",
+                      "type": "workstation",
+                      "ip": "10.10.30.31"
+                    },
+                    {
+                      "id": "BO-WS-016",
+                      "name": "PC - Lucas Halden",
+                      "type": "workstation",
+                      "ip": "10.10.30.32"
+                    },
+                    {
+                      "id": "BO-WS-017",
+                      "name": "PC - Oskar Vance",
+                      "type": "workstation",
+                      "ip": "10.10.30.33"
+                    },
+                    {
+                      "id": "BO-WS-018",
+                      "name": "PC - Paweł Fairley",
+                      "type": "workstation",
+                      "ip": "10.10.30.34"
+                    },
+                    {
+                      "id": "BO-WS-019",
+                      "name": "PC - Ewa Zielińska",
+                      "type": "workstation",
+                      "ip": "10.10.30.35"
+                    },
+                    {
+                      "id": "BO-WS-020",
+                      "name": "PC - Filip Sosna",
+                      "type": "workstation",
+                      "ip": "10.10.30.36"
+                    },
+                    {
+                      "id": "BO-PRN-002",
+                      "name": "Floor 2 printer",
+                      "type": "printer",
+                      "ip": "10.10.40.12"
+                    },
+                    {
+                      "id": "BO-LGT-006",
+                      "name": "Floor 2 lights - Open space 1",
+                      "type": "smart_light",
+                      "ip": "10.10.50.43"
+                    },
+                    {
+                      "id": "BO-LGT-007",
+                      "name": "Floor 2 lights - Open space 2",
+                      "type": "smart_light",
+                      "ip": "10.10.50.44"
+                    },
+                    {
+                      "id": "BO-LGT-008",
+                      "name": "Floor 2 lights - Open space 3",
+                      "type": "smart_light",
+                      "ip": "10.10.50.45"
+                    },
+                    {
+                      "id": "BO-LGT-009",
+                      "name": "Floor 2 lights - Focus room 4",
+                      "type": "smart_light",
+                      "ip": "10.10.50.46"
+                    },
+                    {
+                      "id": "BO-LGT-010",
+                      "name": "Floor 2 lights - Corner office 5",
+                      "type": "smart_light",
+                      "ip": "10.10.50.47"
+                    },
+                    {
+                      "id": "BO-MTG-003",
+                      "name": "Meeting room 'Tatra' display",
+                      "type": "meeting_display",
+                      "ip": "10.10.50.50"
+                    },
+                    {
+                      "id": "BO-MTG-004",
+                      "name": "Meeting room 'Baltic' display",
+                      "type": "meeting_display",
+                      "ip": "10.10.50.52"
+                    },
+                    {
+                      "id": "BO-CAM-003",
+                      "name": "Floor 2 corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.10.60.15"
+                    },
+                    {
+                      "id": "BO-DOOR-003",
+                      "name": "Floor 2 entrance",
+                      "type": "door_access",
+                      "ip": "10.10.60.16"
+                    }
+                  ]
+                },
+                {
+                  "id": "BO-SW-005",
+                  "name": "Floor 3 switch",
+                  "type": "switch",
+                  "ip": "10.10.10.24",
+                  "children": [
+                    {
+                      "id": "BO-AP-005",
+                      "name": "Floor 3 Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.10.10.25",
+                      "children": [
+                        {
+                          "id": "BO-LT-014",
+                          "name": "Laptop - Ewa Brzoza",
+                          "type": "laptop",
+                          "ip": "10.10.30.54"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-AP-006",
+                      "name": "Floor 3 Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.10.10.26",
+                      "children": [
+                        {
+                          "id": "BO-LT-013",
+                          "name": "Laptop - Szymon Pietrzyk",
+                          "type": "laptop",
+                          "ip": "10.10.30.53"
+                        },
+                        {
+                          "id": "BO-LT-015",
+                          "name": "Laptop - Kamil Mróz",
+                          "type": "laptop",
+                          "ip": "10.10.30.55"
+                        },
+                        {
+                          "id": "BO-LT-016",
+                          "name": "Laptop - Adam Quinn",
+                          "type": "laptop",
+                          "ip": "10.10.30.56"
+                        },
+                        {
+                          "id": "BO-LT-017",
+                          "name": "Laptop - Oskar Jaworska",
+                          "type": "laptop",
+                          "ip": "10.10.30.57"
+                        },
+                        {
+                          "id": "BO-LT-018",
+                          "name": "Laptop - Tomasz Orzeł",
+                          "type": "laptop",
+                          "ip": "10.10.30.58"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-GW-004",
+                      "name": "Floor 3 IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.10.10.27",
+                      "children": [
+                        {
+                          "id": "BO-RAD-013",
+                          "name": "Floor 3 radiator 1",
+                          "type": "radiator",
+                          "ip": "10.10.50.57"
+                        },
+                        {
+                          "id": "BO-RAD-014",
+                          "name": "Floor 3 radiator 2",
+                          "type": "radiator",
+                          "ip": "10.10.50.58"
+                        },
+                        {
+                          "id": "BO-RAD-015",
+                          "name": "Floor 3 radiator 3",
+                          "type": "radiator",
+                          "ip": "10.10.50.59"
+                        },
+                        {
+                          "id": "BO-RAD-016",
+                          "name": "Floor 3 radiator 4",
+                          "type": "radiator",
+                          "ip": "10.10.50.60"
+                        },
+                        {
+                          "id": "BO-RAD-017",
+                          "name": "Floor 3 radiator 5",
+                          "type": "radiator",
+                          "ip": "10.10.50.61"
+                        },
+                        {
+                          "id": "BO-RAD-018",
+                          "name": "Floor 3 radiator 6",
+                          "type": "radiator",
+                          "ip": "10.10.50.62"
+                        },
+                        {
+                          "id": "BO-AQ-003",
+                          "name": "Floor 3 air quality",
+                          "type": "air_quality",
+                          "ip": "10.10.50.68"
+                        },
+                        {
+                          "id": "BO-MOT-005",
+                          "name": "Floor 3 motion sensor 1",
+                          "type": "motion_sensor",
+                          "ip": "10.10.50.69"
+                        },
+                        {
+                          "id": "BO-MOT-006",
+                          "name": "Floor 3 motion sensor 2",
+                          "type": "motion_sensor",
+                          "ip": "10.10.50.71"
+                        },
+                        {
+                          "id": "BO-SMK-008",
+                          "name": "Floor 3 smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.73"
+                        },
+                        {
+                          "id": "BO-SMK-009",
+                          "name": "Floor 3 smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.74"
+                        },
+                        {
+                          "id": "BO-SMK-010",
+                          "name": "Floor 3 smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.10.50.75"
+                        },
+                        {
+                          "id": "BO-TMP-002",
+                          "name": "Kitchen fridge (F3) - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.10.50.81"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BO-THS-003",
+                      "name": "Floor 3 zone thermostat",
+                      "type": "thermostat",
+                      "ip": "10.10.50.56"
+                    },
+                    {
+                      "id": "BO-WS-021",
+                      "name": "PC - Anna Nowicki",
+                      "type": "workstation",
+                      "ip": "10.10.30.43"
+                    },
+                    {
+                      "id": "BO-WS-022",
+                      "name": "PC - Oskar Grabowska",
+                      "type": "workstation",
+                      "ip": "10.10.30.44"
+                    },
+                    {
+                      "id": "BO-WS-023",
+                      "name": "PC - Filip Malina",
+                      "type": "workstation",
+                      "ip": "10.10.30.45"
+                    },
+                    {
+                      "id": "BO-WS-024",
+                      "name": "PC - Joanna Wierzba",
+                      "type": "workstation",
+                      "ip": "10.10.30.46"
+                    },
+                    {
+                      "id": "BO-WS-025",
+                      "name": "PC - Filip Nowicki",
+                      "type": "workstation",
+                      "ip": "10.10.30.47"
+                    },
+                    {
+                      "id": "BO-WS-026",
+                      "name": "PC - Ida Mróz",
+                      "type": "workstation",
+                      "ip": "10.10.30.48"
+                    },
+                    {
+                      "id": "BO-WS-027",
+                      "name": "PC - Igor Grabowska",
+                      "type": "workstation",
+                      "ip": "10.10.30.49"
+                    },
+                    {
+                      "id": "BO-WS-028",
+                      "name": "PC - Mia Zielińska",
+                      "type": "workstation",
+                      "ip": "10.10.30.50"
+                    },
+                    {
+                      "id": "BO-WS-029",
+                      "name": "PC - Jakub Sadowska",
+                      "type": "workstation",
+                      "ip": "10.10.30.51"
+                    },
+                    {
+                      "id": "BO-WS-030",
+                      "name": "PC - Szymon Nowicki",
+                      "type": "workstation",
+                      "ip": "10.10.30.52"
+                    },
+                    {
+                      "id": "BO-PRN-003",
+                      "name": "Floor 3 printer",
+                      "type": "printer",
+                      "ip": "10.10.40.13"
+                    },
+                    {
+                      "id": "BO-LGT-011",
+                      "name": "Floor 3 lights - Open space 1",
+                      "type": "smart_light",
+                      "ip": "10.10.50.63"
+                    },
+                    {
+                      "id": "BO-LGT-012",
+                      "name": "Floor 3 lights - Open space 2",
+                      "type": "smart_light",
+                      "ip": "10.10.50.64"
+                    },
+                    {
+                      "id": "BO-LGT-013",
+                      "name": "Floor 3 lights - Open space 3",
+                      "type": "smart_light",
+                      "ip": "10.10.50.65"
+                    },
+                    {
+                      "id": "BO-LGT-014",
+                      "name": "Floor 3 lights - Focus room 4",
+                      "type": "smart_light",
+                      "ip": "10.10.50.66"
+                    },
+                    {
+                      "id": "BO-LGT-015",
+                      "name": "Floor 3 lights - Corner office 5",
+                      "type": "smart_light",
+                      "ip": "10.10.50.67"
+                    },
+                    {
+                      "id": "BO-MTG-005",
+                      "name": "Meeting room 'Mazury' display",
+                      "type": "meeting_display",
+                      "ip": "10.10.50.70"
+                    },
+                    {
+                      "id": "BO-MTG-006",
+                      "name": "Meeting room 'Karkonosze' display",
+                      "type": "meeting_display",
+                      "ip": "10.10.50.72"
+                    },
+                    {
+                      "id": "BO-CAM-004",
+                      "name": "Floor 3 corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.10.60.17"
+                    },
+                    {
+                      "id": "BO-DOOR-004",
+                      "name": "Floor 3 entrance",
+                      "type": "door_access",
+                      "ip": "10.10.60.18"
+                    },
+                    {
+                      "id": "BO-COF-002",
+                      "name": "Kitchen coffee machine (F3)",
+                      "type": "coffee_machine",
+                      "ip": "10.10.50.77"
+                    },
+                    {
+                      "id": "BO-FRG-002",
+                      "name": "Kitchen fridge (F3)",
+                      "type": "smart_cooler",
+                      "ip": "10.10.50.80"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

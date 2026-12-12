@@ -1,0 +1,26 @@
+{
+  "id": "SA-LBL-001",
+  "name": "ED wristband printer",
+  "type": "label_printer",
+  "category": "Printers",
+  "manufacturer": "Tagwave",
+  "model": "TL-410 Thermal Label",
+  "serial": "TA357-696901",
+  "firmware": "2.12.31",
+  "mac": "02:1e:02:17:8e:b9",
+  "ip": "10.30.40.12",
+  "vlan": 40,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Triage"
+  },
+  "installed": "2020-05-22",
+  "simulated": true,
+  "config": {
+    "media": "Patient wristband",
+    "labels_per_hour": 10
+  }
+}

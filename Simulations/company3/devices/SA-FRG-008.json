@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-008",
+  "name": "Pharmacy fridge 1",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Thermaxis",
+  "model": "CoolSense CX-400",
+  "serial": "TH705-616343",
+  "firmware": "3.1.18",
+  "mac": "02:1e:ad:ba:ce:d5",
+  "ip": "10.30.50.73",
+  "vlan": 50,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Pharmacy store"
+  },
+  "installed": "2025-06-13",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 5,
+    "contents": "vaccines, insulin, biologics",
+    "alarm_delta_c": 2
+  }
+}

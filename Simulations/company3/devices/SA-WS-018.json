@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-018",
+  "name": "PC - Adam Fairley",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO202-312549",
+  "firmware": "1.10.17",
+  "mac": "02:1e:30:74:03:95",
+  "ip": "10.30.30.28",
+  "vlan": 30,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Dispensary"
+  },
+  "installed": "2024-09-27",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-PHA018",
+    "user": "Adam Fairley",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.88,
+    "leave": 16.22,
+    "always_on": true
+  }
+}

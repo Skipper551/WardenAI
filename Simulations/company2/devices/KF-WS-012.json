@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-012",
+  "name": "PC - Paweł Borowiec",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO684-714995",
+  "firmware": "2.7.5",
+  "mac": "02:14:d4:b7:cf:27",
+  "ip": "10.20.30.22",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2025-03-02",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD012",
+    "user": "Paweł Borowiec",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 8.56,
+    "leave": 15.57,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

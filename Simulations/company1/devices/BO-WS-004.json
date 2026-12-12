@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-004",
+  "name": "PC - Krzysztof Wilk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO176-814870",
+  "firmware": "3.1.19",
+  "mac": "02:0a:64:78:a9:57",
+  "ip": "10.10.30.14",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Focus room"
+  },
+  "installed": "2025-01-15",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS004",
+    "user": "Krzysztof Wilk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.49,
+    "leave": 15.57
+  }
+}

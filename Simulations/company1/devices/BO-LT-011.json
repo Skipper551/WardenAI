@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-011",
+  "name": "Laptop - Mia Vance",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO813-450802",
+  "firmware": "2.0.6",
+  "mac": "02:0a:ad:8e:e4:3c",
+  "ip": "10.10.30.41",
+  "vlan": 30,
+  "uplink": "BO-AP-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Hot desk"
+  },
+  "installed": "2021-06-16",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS011",
+    "user": "Mia Vance",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.02,
+    "leave": 18.12
+  }
+}

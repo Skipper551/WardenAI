@@ -1,0 +1,23 @@
+{
+  "id": "SA-RAD-022",
+  "name": "Admin radiator 6",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA679-147073",
+  "firmware": "4.2.23",
+  "mac": "02:1e:cd:23:be:dd",
+  "ip": "10.30.50.86",
+  "vlan": 50,
+  "uplink": "SA-GW-009",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2019-07-29",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "KF-GW-002",
+  "name": "Engineering office IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY161-919631",
+  "firmware": "4.5.23",
+  "mac": "02:14:4b:7e:f7:85",
+  "ip": "10.20.10.19",
+  "vlan": 10,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Comms cabinet"
+  },
+  "installed": "2019-09-16",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

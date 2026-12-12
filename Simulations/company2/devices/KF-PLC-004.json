@@ -1,0 +1,26 @@
+{
+  "id": "KF-PLC-004",
+  "name": "Line 4 PLC",
+  "type": "plc",
+  "category": "Automation",
+  "manufacturer": "Automax",
+  "model": "AX-1500 CPU",
+  "serial": "AU352-467474",
+  "firmware": "1.6.40",
+  "mac": "02:14:63:c8:a1:e4",
+  "ip": "10.20.70.25",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Control cabinet 4"
+  },
+  "installed": "2025-03-24",
+  "simulated": true,
+  "config": {
+    "program": "LINE4_CTRL_v3.3",
+    "io_points": 320
+  }
+}

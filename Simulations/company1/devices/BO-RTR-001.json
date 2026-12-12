@@ -1,0 +1,28 @@
+{
+  "id": "BO-RTR-001",
+  "name": "Internet edge router",
+  "type": "router",
+  "category": "Network",
+  "manufacturer": "Routelight",
+  "model": "RL-9000 Edge Router",
+  "serial": "RO813-133995",
+  "firmware": "2.4.24",
+  "mac": "02:0a:c6:c2:4d:aa",
+  "ip": "10.10.10.11",
+  "vlan": 10,
+  "uplink": null,
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2021-09-16",
+  "simulated": true,
+  "config": {
+    "wan_ip": "203.0.113.10",
+    "isp": "Vistula Fibre (fictional ISP)",
+    "wan_mbps": 1000,
+    "hostname": "bo-rtr01"
+  }
+}

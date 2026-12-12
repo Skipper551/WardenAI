@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-014",
+  "name": "PC - Dawid Malina",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO584-789619",
+  "firmware": "4.8.35",
+  "mac": "02:14:b5:32:44:a2",
+  "ip": "10.20.30.24",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2024-12-04",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD014",
+    "user": "Dawid Malina",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 7.89,
+    "leave": 18.33,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-015",
+  "name": "Laptop - Kamil Mróz",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO306-144020",
+  "firmware": "1.12.10",
+  "mac": "02:0a:59:dc:4e:23",
+  "ip": "10.10.30.55",
+  "vlan": 30,
+  "uplink": "BO-AP-006",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Hot desk"
+  },
+  "installed": "2025-02-13",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS015",
+    "user": "Kamil Mróz",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.3,
+    "leave": 16.95
+  }
+}

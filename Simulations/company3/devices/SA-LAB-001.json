@@ -1,0 +1,26 @@
+{
+  "id": "SA-LAB-001",
+  "name": "Clinical chemistry analyzer",
+  "type": "lab_analyzer",
+  "category": "Laboratory",
+  "manufacturer": "Labcore",
+  "model": "LC-Series Analyzer",
+  "serial": "LA269-347682",
+  "firmware": "6.12.3",
+  "mac": "02:1e:37:fe:7c:41",
+  "ip": "10.30.80.125",
+  "vlan": 80,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2022-07-05",
+  "simulated": true,
+  "config": {
+    "analyzer": "Clinical chemistry",
+    "tph": 1200
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-006",
+  "name": "Reagent refrigerator 2",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR793-157373",
+  "firmware": "3.9.35",
+  "mac": "02:1e:4c:6c:1c:f3",
+  "ip": "10.30.50.65",
+  "vlan": 50,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2019-06-08",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 4,
+    "contents": "reagents",
+    "alarm_delta_c": 2
+  }
+}

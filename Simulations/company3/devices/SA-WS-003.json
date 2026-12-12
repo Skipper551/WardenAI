@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-003",
+  "name": "PC - Zofia Kruk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO485-397881",
+  "firmware": "1.8.28",
+  "mac": "02:1e:cd:7a:76:75",
+  "ip": "10.30.30.13",
+  "vlan": 30,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Nurses' station"
+  },
+  "installed": "2019-01-24",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN003",
+    "user": "Zofia Kruk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.12,
+    "leave": 15.74,
+    "always_on": true
+  }
+}

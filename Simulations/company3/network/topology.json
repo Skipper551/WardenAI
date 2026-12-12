@@ -1,0 +1,2069 @@
+{
+  "cidr": "10.30.0.0/16",
+  "domain": "st-aurelia.lan",
+  "vlans": {
+    "10": {
+      "subnet": "10.30.10.0/24",
+      "used_by": [
+        "Network"
+      ]
+    },
+    "20": {
+      "subnet": "10.30.20.0/24",
+      "used_by": [
+        "Power",
+        "Servers"
+      ]
+    },
+    "30": {
+      "subnet": "10.30.30.0/24",
+      "used_by": [
+        "Computers"
+      ]
+    },
+    "40": {
+      "subnet": "10.30.40.0/24",
+      "used_by": [
+        "Printers"
+      ]
+    },
+    "50": {
+      "subnet": "10.30.50.0/24",
+      "used_by": [
+        "Amenities",
+        "Building",
+        "Climate",
+        "Lighting",
+        "Refrigeration",
+        "Safety",
+        "Sensors"
+      ]
+    },
+    "60": {
+      "subnet": "10.30.60.0/24",
+      "used_by": [
+        "Security"
+      ]
+    },
+    "70": {
+      "subnet": "10.30.70.0/24",
+      "used_by": [
+        "Utilities"
+      ]
+    },
+    "80": {
+      "subnet": "10.30.80.0/24",
+      "used_by": [
+        "Imaging",
+        "Laboratory",
+        "Medical"
+      ]
+    }
+  },
+  "tree": [
+    {
+      "id": "SA-RTR-001",
+      "name": "Internet edge router",
+      "type": "router",
+      "ip": "10.30.10.11",
+      "children": [
+        {
+          "id": "SA-FW-001",
+          "name": "Perimeter firewall",
+          "type": "firewall",
+          "ip": "10.30.10.12",
+          "children": [
+            {
+              "id": "SA-SW-001",
+              "name": "Core switch",
+              "type": "switch",
+              "ip": "10.30.10.13",
+              "children": [
+                {
+                  "id": "SA-SW-002",
+                  "name": "Data centre switch",
+                  "type": "switch",
+                  "ip": "10.30.10.14",
+                  "children": [
+                    {
+                      "id": "SA-GW-001",
+                      "name": "Data centre IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.15",
+                      "children": [
+                        {
+                          "id": "SA-LEAK-001",
+                          "name": "Data centre leak sensor",
+                          "type": "water_leak",
+                          "ip": "10.30.50.13"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-SRV-001",
+                      "name": "EHR application server 1",
+                      "type": "server",
+                      "ip": "10.30.20.11"
+                    },
+                    {
+                      "id": "SA-SRV-002",
+                      "name": "EHR application server 2",
+                      "type": "server",
+                      "ip": "10.30.20.12"
+                    },
+                    {
+                      "id": "SA-SRV-003",
+                      "name": "EHR database server",
+                      "type": "server",
+                      "ip": "10.30.20.13"
+                    },
+                    {
+                      "id": "SA-SRV-004",
+                      "name": "PACS image server",
+                      "type": "server",
+                      "ip": "10.30.20.14"
+                    },
+                    {
+                      "id": "SA-SRV-005",
+                      "name": "Laboratory information system",
+                      "type": "server",
+                      "ip": "10.30.20.15"
+                    },
+                    {
+                      "id": "SA-SRV-006",
+                      "name": "Integration engine",
+                      "type": "server",
+                      "ip": "10.30.20.16"
+                    },
+                    {
+                      "id": "SA-SRV-007",
+                      "name": "Domain controller",
+                      "type": "server",
+                      "ip": "10.30.20.17"
+                    },
+                    {
+                      "id": "SA-SRV-008",
+                      "name": "Backup server",
+                      "type": "server",
+                      "ip": "10.30.20.18"
+                    },
+                    {
+                      "id": "SA-NAS-001",
+                      "name": "PACS long-term archive",
+                      "type": "nas",
+                      "ip": "10.30.20.19"
+                    },
+                    {
+                      "id": "SA-NAS-002",
+                      "name": "Backup NAS",
+                      "type": "nas",
+                      "ip": "10.30.20.20"
+                    },
+                    {
+                      "id": "SA-PDU-001",
+                      "name": "Rack R1 PDU feed A",
+                      "type": "pdu",
+                      "ip": "10.30.20.21"
+                    },
+                    {
+                      "id": "SA-PDU-002",
+                      "name": "Rack R1 PDU feed B",
+                      "type": "pdu",
+                      "ip": "10.30.20.22"
+                    },
+                    {
+                      "id": "SA-PDU-003",
+                      "name": "Rack R2 PDU feed A",
+                      "type": "pdu",
+                      "ip": "10.30.20.23"
+                    },
+                    {
+                      "id": "SA-PDU-004",
+                      "name": "Rack R2 PDU feed B",
+                      "type": "pdu",
+                      "ip": "10.30.20.24"
+                    },
+                    {
+                      "id": "SA-UPS-001",
+                      "name": "UPS 1",
+                      "type": "ups",
+                      "ip": "10.30.20.25"
+                    },
+                    {
+                      "id": "SA-UPS-002",
+                      "name": "UPS 2",
+                      "type": "ups",
+                      "ip": "10.30.20.26"
+                    },
+                    {
+                      "id": "SA-UPS-003",
+                      "name": "UPS 3",
+                      "type": "ups",
+                      "ip": "10.30.20.27"
+                    },
+                    {
+                      "id": "SA-GEN-001",
+                      "name": "Emergency generator 1",
+                      "type": "generator",
+                      "ip": "10.30.20.28"
+                    },
+                    {
+                      "id": "SA-GEN-002",
+                      "name": "Emergency generator 2",
+                      "type": "generator",
+                      "ip": "10.30.20.29"
+                    },
+                    {
+                      "id": "SA-CRAC-001",
+                      "name": "Data centre cooling 1",
+                      "type": "crac_unit",
+                      "ip": "10.30.50.11"
+                    },
+                    {
+                      "id": "SA-CRAC-002",
+                      "name": "Data centre cooling 2",
+                      "type": "crac_unit",
+                      "ip": "10.30.50.12"
+                    },
+                    {
+                      "id": "SA-DOOR-001",
+                      "name": "Data centre door",
+                      "type": "door_access",
+                      "ip": "10.30.60.11"
+                    },
+                    {
+                      "id": "SA-CAM-001",
+                      "name": "Data centre camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.12"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-003",
+                  "name": "Emergency department switch",
+                  "type": "switch",
+                  "ip": "10.30.10.16",
+                  "children": [
+                    {
+                      "id": "SA-AP-001",
+                      "name": "Emergency department Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.17",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-002",
+                          "name": "Emergency department infusion pump 2",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.29"
+                        },
+                        {
+                          "id": "SA-PUMP-004",
+                          "name": "Emergency department infusion pump 4",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.31"
+                        },
+                        {
+                          "id": "SA-PUMP-006",
+                          "name": "Emergency department infusion pump 6",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.33"
+                        },
+                        {
+                          "id": "SA-PUMP-007",
+                          "name": "Emergency department infusion pump 7",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.34"
+                        },
+                        {
+                          "id": "SA-PUMP-008",
+                          "name": "Emergency department infusion pump 8",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.35"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-AP-002",
+                      "name": "Emergency department Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.30.10.18",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-001",
+                          "name": "Emergency department infusion pump 1",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.28"
+                        },
+                        {
+                          "id": "SA-PUMP-003",
+                          "name": "Emergency department infusion pump 3",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.30"
+                        },
+                        {
+                          "id": "SA-PUMP-005",
+                          "name": "Emergency department infusion pump 5",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.32"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-GW-002",
+                      "name": "Emergency department IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.19",
+                      "children": [
+                        {
+                          "id": "SA-BED-001",
+                          "name": "Emergency department bed ED-01",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.12"
+                        },
+                        {
+                          "id": "SA-BED-002",
+                          "name": "Emergency department bed ED-02",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.14"
+                        },
+                        {
+                          "id": "SA-BED-003",
+                          "name": "Emergency department bed ED-03",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.16"
+                        },
+                        {
+                          "id": "SA-BED-004",
+                          "name": "Emergency department bed ED-04",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.18"
+                        },
+                        {
+                          "id": "SA-BED-005",
+                          "name": "Emergency department bed ED-05",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.20"
+                        },
+                        {
+                          "id": "SA-BED-006",
+                          "name": "Emergency department bed ED-06",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.22"
+                        },
+                        {
+                          "id": "SA-BED-007",
+                          "name": "Emergency department bed ED-07",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.24"
+                        },
+                        {
+                          "id": "SA-BED-008",
+                          "name": "Emergency department bed ED-08",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.26"
+                        },
+                        {
+                          "id": "SA-TMP-001",
+                          "name": "Emergency department medication fridge - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.15"
+                        },
+                        {
+                          "id": "SA-RAD-001",
+                          "name": "Emergency department radiator 1",
+                          "type": "radiator",
+                          "ip": "10.30.50.16"
+                        },
+                        {
+                          "id": "SA-RAD-002",
+                          "name": "Emergency department radiator 2",
+                          "type": "radiator",
+                          "ip": "10.30.50.17"
+                        },
+                        {
+                          "id": "SA-RAD-003",
+                          "name": "Emergency department radiator 3",
+                          "type": "radiator",
+                          "ip": "10.30.50.18"
+                        },
+                        {
+                          "id": "SA-RAD-004",
+                          "name": "Emergency department radiator 4",
+                          "type": "radiator",
+                          "ip": "10.30.50.19"
+                        },
+                        {
+                          "id": "SA-SMK-001",
+                          "name": "Emergency department smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.23"
+                        },
+                        {
+                          "id": "SA-SMK-002",
+                          "name": "Emergency department smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.24"
+                        },
+                        {
+                          "id": "SA-SMK-003",
+                          "name": "Emergency department smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.25"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-NC-001",
+                      "name": "Emergency department nurse call station",
+                      "type": "nurse_call",
+                      "ip": "10.30.80.11"
+                    },
+                    {
+                      "id": "SA-GAS-001",
+                      "name": "Emergency department medical gas alarm panel",
+                      "type": "medical_gas",
+                      "ip": "10.30.70.11"
+                    },
+                    {
+                      "id": "SA-MON-001",
+                      "name": "Emergency department monitor ED-01",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.13"
+                    },
+                    {
+                      "id": "SA-MON-002",
+                      "name": "Emergency department monitor ED-02",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.15"
+                    },
+                    {
+                      "id": "SA-MON-003",
+                      "name": "Emergency department monitor ED-03",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.17"
+                    },
+                    {
+                      "id": "SA-MON-004",
+                      "name": "Emergency department monitor ED-04",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.19"
+                    },
+                    {
+                      "id": "SA-MON-005",
+                      "name": "Emergency department monitor ED-05",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.21"
+                    },
+                    {
+                      "id": "SA-MON-006",
+                      "name": "Emergency department monitor ED-06",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.23"
+                    },
+                    {
+                      "id": "SA-MON-007",
+                      "name": "Emergency department monitor ED-07",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.25"
+                    },
+                    {
+                      "id": "SA-MON-008",
+                      "name": "Emergency department monitor ED-08",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.27"
+                    },
+                    {
+                      "id": "SA-FRG-001",
+                      "name": "Emergency department medication fridge",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.14"
+                    },
+                    {
+                      "id": "SA-WS-001",
+                      "name": "PC - Katarzyna Malina",
+                      "type": "workstation",
+                      "ip": "10.30.30.11"
+                    },
+                    {
+                      "id": "SA-WS-002",
+                      "name": "PC - Olga Orzeł",
+                      "type": "workstation",
+                      "ip": "10.30.30.12"
+                    },
+                    {
+                      "id": "SA-WS-003",
+                      "name": "PC - Zofia Kruk",
+                      "type": "workstation",
+                      "ip": "10.30.30.13"
+                    },
+                    {
+                      "id": "SA-PRN-001",
+                      "name": "Emergency department printer",
+                      "type": "printer",
+                      "ip": "10.30.40.11"
+                    },
+                    {
+                      "id": "SA-LGT-001",
+                      "name": "Emergency department corridor lights 1",
+                      "type": "smart_light",
+                      "ip": "10.30.50.20"
+                    },
+                    {
+                      "id": "SA-LGT-002",
+                      "name": "Emergency department corridor lights 2",
+                      "type": "smart_light",
+                      "ip": "10.30.50.21"
+                    },
+                    {
+                      "id": "SA-LGT-003",
+                      "name": "Emergency department corridor lights 3",
+                      "type": "smart_light",
+                      "ip": "10.30.50.22"
+                    },
+                    {
+                      "id": "SA-CAM-002",
+                      "name": "Emergency department corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.13"
+                    },
+                    {
+                      "id": "SA-DOOR-002",
+                      "name": "Emergency department entrance",
+                      "type": "door_access",
+                      "ip": "10.30.60.14"
+                    },
+                    {
+                      "id": "SA-LBL-001",
+                      "name": "ED wristband printer",
+                      "type": "label_printer",
+                      "ip": "10.30.40.12"
+                    },
+                    {
+                      "id": "SA-CAM-003",
+                      "name": "Ambulance bay camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.15"
+                    },
+                    {
+                      "id": "SA-DOOR-003",
+                      "name": "Ambulance bay doors",
+                      "type": "door_access",
+                      "ip": "10.30.60.16"
+                    },
+                    {
+                      "id": "SA-VND-002",
+                      "name": "ED waiting room vending machine",
+                      "type": "vending_machine",
+                      "ip": "10.30.50.89"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-004",
+                  "name": "Intensive care unit switch",
+                  "type": "switch",
+                  "ip": "10.30.10.20",
+                  "children": [
+                    {
+                      "id": "SA-AP-003",
+                      "name": "Intensive care unit Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.21",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-009",
+                          "name": "Intensive care unit infusion pump 1",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.59"
+                        },
+                        {
+                          "id": "SA-PUMP-010",
+                          "name": "Intensive care unit infusion pump 2",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.60"
+                        },
+                        {
+                          "id": "SA-PUMP-011",
+                          "name": "Intensive care unit infusion pump 3",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.61"
+                        },
+                        {
+                          "id": "SA-PUMP-012",
+                          "name": "Intensive care unit infusion pump 4",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.62"
+                        },
+                        {
+                          "id": "SA-PUMP-013",
+                          "name": "Intensive care unit infusion pump 5",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.63"
+                        },
+                        {
+                          "id": "SA-PUMP-018",
+                          "name": "Intensive care unit infusion pump 10",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.68"
+                        },
+                        {
+                          "id": "SA-PUMP-022",
+                          "name": "Intensive care unit infusion pump 14",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.72"
+                        },
+                        {
+                          "id": "SA-PUMP-023",
+                          "name": "Intensive care unit infusion pump 15",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.73"
+                        },
+                        {
+                          "id": "SA-PUMP-024",
+                          "name": "Intensive care unit infusion pump 16",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.74"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-AP-004",
+                      "name": "Intensive care unit Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.30.10.22",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-014",
+                          "name": "Intensive care unit infusion pump 6",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.64"
+                        },
+                        {
+                          "id": "SA-PUMP-015",
+                          "name": "Intensive care unit infusion pump 7",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.65"
+                        },
+                        {
+                          "id": "SA-PUMP-016",
+                          "name": "Intensive care unit infusion pump 8",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.66"
+                        },
+                        {
+                          "id": "SA-PUMP-017",
+                          "name": "Intensive care unit infusion pump 9",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.67"
+                        },
+                        {
+                          "id": "SA-PUMP-019",
+                          "name": "Intensive care unit infusion pump 11",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.69"
+                        },
+                        {
+                          "id": "SA-PUMP-020",
+                          "name": "Intensive care unit infusion pump 12",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.70"
+                        },
+                        {
+                          "id": "SA-PUMP-021",
+                          "name": "Intensive care unit infusion pump 13",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.71"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-GW-003",
+                      "name": "Intensive care unit IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.23",
+                      "children": [
+                        {
+                          "id": "SA-BED-009",
+                          "name": "Intensive care unit bed ICU-01",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.37"
+                        },
+                        {
+                          "id": "SA-BED-010",
+                          "name": "Intensive care unit bed ICU-02",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.40"
+                        },
+                        {
+                          "id": "SA-BED-011",
+                          "name": "Intensive care unit bed ICU-03",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.43"
+                        },
+                        {
+                          "id": "SA-BED-012",
+                          "name": "Intensive care unit bed ICU-04",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.46"
+                        },
+                        {
+                          "id": "SA-BED-013",
+                          "name": "Intensive care unit bed ICU-05",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.49"
+                        },
+                        {
+                          "id": "SA-BED-014",
+                          "name": "Intensive care unit bed ICU-06",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.52"
+                        },
+                        {
+                          "id": "SA-BED-015",
+                          "name": "Intensive care unit bed ICU-07",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.55"
+                        },
+                        {
+                          "id": "SA-BED-016",
+                          "name": "Intensive care unit bed ICU-08",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.57"
+                        },
+                        {
+                          "id": "SA-TMP-002",
+                          "name": "Intensive care unit medication fridge - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.27"
+                        },
+                        {
+                          "id": "SA-RAD-005",
+                          "name": "Intensive care unit radiator 1",
+                          "type": "radiator",
+                          "ip": "10.30.50.28"
+                        },
+                        {
+                          "id": "SA-RAD-006",
+                          "name": "Intensive care unit radiator 2",
+                          "type": "radiator",
+                          "ip": "10.30.50.29"
+                        },
+                        {
+                          "id": "SA-RAD-007",
+                          "name": "Intensive care unit radiator 3",
+                          "type": "radiator",
+                          "ip": "10.30.50.30"
+                        },
+                        {
+                          "id": "SA-RAD-008",
+                          "name": "Intensive care unit radiator 4",
+                          "type": "radiator",
+                          "ip": "10.30.50.31"
+                        },
+                        {
+                          "id": "SA-SMK-004",
+                          "name": "Intensive care unit smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.35"
+                        },
+                        {
+                          "id": "SA-SMK-005",
+                          "name": "Intensive care unit smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.36"
+                        },
+                        {
+                          "id": "SA-SMK-006",
+                          "name": "Intensive care unit smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.37"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-NC-002",
+                      "name": "Intensive care unit nurse call station",
+                      "type": "nurse_call",
+                      "ip": "10.30.80.36"
+                    },
+                    {
+                      "id": "SA-GAS-002",
+                      "name": "Intensive care unit medical gas alarm panel",
+                      "type": "medical_gas",
+                      "ip": "10.30.70.12"
+                    },
+                    {
+                      "id": "SA-MON-009",
+                      "name": "Intensive care unit monitor ICU-01",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.38"
+                    },
+                    {
+                      "id": "SA-VENT-001",
+                      "name": "Intensive care unit ventilator ICU-01",
+                      "type": "ventilator",
+                      "ip": "10.30.80.39"
+                    },
+                    {
+                      "id": "SA-MON-010",
+                      "name": "Intensive care unit monitor ICU-02",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.41"
+                    },
+                    {
+                      "id": "SA-VENT-002",
+                      "name": "Intensive care unit ventilator ICU-02",
+                      "type": "ventilator",
+                      "ip": "10.30.80.42"
+                    },
+                    {
+                      "id": "SA-MON-011",
+                      "name": "Intensive care unit monitor ICU-03",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.44"
+                    },
+                    {
+                      "id": "SA-VENT-003",
+                      "name": "Intensive care unit ventilator ICU-03",
+                      "type": "ventilator",
+                      "ip": "10.30.80.45"
+                    },
+                    {
+                      "id": "SA-MON-012",
+                      "name": "Intensive care unit monitor ICU-04",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.47"
+                    },
+                    {
+                      "id": "SA-VENT-004",
+                      "name": "Intensive care unit ventilator ICU-04",
+                      "type": "ventilator",
+                      "ip": "10.30.80.48"
+                    },
+                    {
+                      "id": "SA-MON-013",
+                      "name": "Intensive care unit monitor ICU-05",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.50"
+                    },
+                    {
+                      "id": "SA-VENT-005",
+                      "name": "Intensive care unit ventilator ICU-05",
+                      "type": "ventilator",
+                      "ip": "10.30.80.51"
+                    },
+                    {
+                      "id": "SA-MON-014",
+                      "name": "Intensive care unit monitor ICU-06",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.53"
+                    },
+                    {
+                      "id": "SA-VENT-006",
+                      "name": "Intensive care unit ventilator ICU-06",
+                      "type": "ventilator",
+                      "ip": "10.30.80.54"
+                    },
+                    {
+                      "id": "SA-MON-015",
+                      "name": "Intensive care unit monitor ICU-07",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.56"
+                    },
+                    {
+                      "id": "SA-MON-016",
+                      "name": "Intensive care unit monitor ICU-08",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.58"
+                    },
+                    {
+                      "id": "SA-FRG-002",
+                      "name": "Intensive care unit medication fridge",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.26"
+                    },
+                    {
+                      "id": "SA-WS-004",
+                      "name": "PC - Marek Krzak",
+                      "type": "workstation",
+                      "ip": "10.30.30.14"
+                    },
+                    {
+                      "id": "SA-WS-005",
+                      "name": "PC - Katarzyna Sikora",
+                      "type": "workstation",
+                      "ip": "10.30.30.15"
+                    },
+                    {
+                      "id": "SA-WS-006",
+                      "name": "PC - Ewa Głowacka",
+                      "type": "workstation",
+                      "ip": "10.30.30.16"
+                    },
+                    {
+                      "id": "SA-PRN-002",
+                      "name": "Intensive care unit printer",
+                      "type": "printer",
+                      "ip": "10.30.40.13"
+                    },
+                    {
+                      "id": "SA-LGT-004",
+                      "name": "Intensive care unit corridor lights 1",
+                      "type": "smart_light",
+                      "ip": "10.30.50.32"
+                    },
+                    {
+                      "id": "SA-LGT-005",
+                      "name": "Intensive care unit corridor lights 2",
+                      "type": "smart_light",
+                      "ip": "10.30.50.33"
+                    },
+                    {
+                      "id": "SA-LGT-006",
+                      "name": "Intensive care unit corridor lights 3",
+                      "type": "smart_light",
+                      "ip": "10.30.50.34"
+                    },
+                    {
+                      "id": "SA-CAM-004",
+                      "name": "Intensive care unit corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.17"
+                    },
+                    {
+                      "id": "SA-DOOR-004",
+                      "name": "Intensive care unit entrance",
+                      "type": "door_access",
+                      "ip": "10.30.60.18"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-005",
+                  "name": "Ward A - Internal medicine switch",
+                  "type": "switch",
+                  "ip": "10.30.10.24",
+                  "children": [
+                    {
+                      "id": "SA-AP-005",
+                      "name": "Ward A - Internal medicine Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.25",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-026",
+                          "name": "Ward A - Internal medicine infusion pump 2",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.93"
+                        },
+                        {
+                          "id": "SA-PUMP-029",
+                          "name": "Ward A - Internal medicine infusion pump 5",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.96"
+                        },
+                        {
+                          "id": "SA-PUMP-030",
+                          "name": "Ward A - Internal medicine infusion pump 6",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.97"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-AP-006",
+                      "name": "Ward A - Internal medicine Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.30.10.26",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-025",
+                          "name": "Ward A - Internal medicine infusion pump 1",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.92"
+                        },
+                        {
+                          "id": "SA-PUMP-027",
+                          "name": "Ward A - Internal medicine infusion pump 3",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.94"
+                        },
+                        {
+                          "id": "SA-PUMP-028",
+                          "name": "Ward A - Internal medicine infusion pump 4",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.95"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-GW-004",
+                      "name": "Ward A - Internal medicine IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.27",
+                      "children": [
+                        {
+                          "id": "SA-BED-017",
+                          "name": "Ward A - Internal medicine bed WA-01",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.76"
+                        },
+                        {
+                          "id": "SA-BED-018",
+                          "name": "Ward A - Internal medicine bed WA-02",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.78"
+                        },
+                        {
+                          "id": "SA-BED-019",
+                          "name": "Ward A - Internal medicine bed WA-03",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.80"
+                        },
+                        {
+                          "id": "SA-BED-020",
+                          "name": "Ward A - Internal medicine bed WA-04",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.82"
+                        },
+                        {
+                          "id": "SA-BED-021",
+                          "name": "Ward A - Internal medicine bed WA-05",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.84"
+                        },
+                        {
+                          "id": "SA-BED-022",
+                          "name": "Ward A - Internal medicine bed WA-06",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.85"
+                        },
+                        {
+                          "id": "SA-BED-023",
+                          "name": "Ward A - Internal medicine bed WA-07",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.86"
+                        },
+                        {
+                          "id": "SA-BED-024",
+                          "name": "Ward A - Internal medicine bed WA-08",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.87"
+                        },
+                        {
+                          "id": "SA-BED-025",
+                          "name": "Ward A - Internal medicine bed WA-09",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.88"
+                        },
+                        {
+                          "id": "SA-BED-026",
+                          "name": "Ward A - Internal medicine bed WA-10",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.89"
+                        },
+                        {
+                          "id": "SA-BED-027",
+                          "name": "Ward A - Internal medicine bed WA-11",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.90"
+                        },
+                        {
+                          "id": "SA-BED-028",
+                          "name": "Ward A - Internal medicine bed WA-12",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.91"
+                        },
+                        {
+                          "id": "SA-TMP-003",
+                          "name": "Ward A - Internal medicine medication fridge - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.39"
+                        },
+                        {
+                          "id": "SA-RAD-009",
+                          "name": "Ward A - Internal medicine radiator 1",
+                          "type": "radiator",
+                          "ip": "10.30.50.40"
+                        },
+                        {
+                          "id": "SA-RAD-010",
+                          "name": "Ward A - Internal medicine radiator 2",
+                          "type": "radiator",
+                          "ip": "10.30.50.41"
+                        },
+                        {
+                          "id": "SA-RAD-011",
+                          "name": "Ward A - Internal medicine radiator 3",
+                          "type": "radiator",
+                          "ip": "10.30.50.42"
+                        },
+                        {
+                          "id": "SA-RAD-012",
+                          "name": "Ward A - Internal medicine radiator 4",
+                          "type": "radiator",
+                          "ip": "10.30.50.43"
+                        },
+                        {
+                          "id": "SA-SMK-007",
+                          "name": "Ward A - Internal medicine smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.47"
+                        },
+                        {
+                          "id": "SA-SMK-008",
+                          "name": "Ward A - Internal medicine smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.48"
+                        },
+                        {
+                          "id": "SA-SMK-009",
+                          "name": "Ward A - Internal medicine smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.49"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-NC-003",
+                      "name": "Ward A - Internal medicine nurse call station",
+                      "type": "nurse_call",
+                      "ip": "10.30.80.75"
+                    },
+                    {
+                      "id": "SA-GAS-003",
+                      "name": "Ward A - Internal medicine medical gas alarm panel",
+                      "type": "medical_gas",
+                      "ip": "10.30.70.13"
+                    },
+                    {
+                      "id": "SA-MON-017",
+                      "name": "Ward A - Internal medicine monitor WA-01",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.77"
+                    },
+                    {
+                      "id": "SA-MON-018",
+                      "name": "Ward A - Internal medicine monitor WA-02",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.79"
+                    },
+                    {
+                      "id": "SA-MON-019",
+                      "name": "Ward A - Internal medicine monitor WA-03",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.81"
+                    },
+                    {
+                      "id": "SA-MON-020",
+                      "name": "Ward A - Internal medicine monitor WA-04",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.83"
+                    },
+                    {
+                      "id": "SA-FRG-003",
+                      "name": "Ward A - Internal medicine medication fridge",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.38"
+                    },
+                    {
+                      "id": "SA-WS-007",
+                      "name": "PC - Helena Krzak",
+                      "type": "workstation",
+                      "ip": "10.30.30.17"
+                    },
+                    {
+                      "id": "SA-WS-008",
+                      "name": "PC - Krzysztof Wilk",
+                      "type": "workstation",
+                      "ip": "10.30.30.18"
+                    },
+                    {
+                      "id": "SA-WS-009",
+                      "name": "PC - Krzysztof Orzeł",
+                      "type": "workstation",
+                      "ip": "10.30.30.19"
+                    },
+                    {
+                      "id": "SA-PRN-003",
+                      "name": "Ward A - Internal medicine printer",
+                      "type": "printer",
+                      "ip": "10.30.40.14"
+                    },
+                    {
+                      "id": "SA-LGT-007",
+                      "name": "Ward A - Internal medicine corridor lights 1",
+                      "type": "smart_light",
+                      "ip": "10.30.50.44"
+                    },
+                    {
+                      "id": "SA-LGT-008",
+                      "name": "Ward A - Internal medicine corridor lights 2",
+                      "type": "smart_light",
+                      "ip": "10.30.50.45"
+                    },
+                    {
+                      "id": "SA-LGT-009",
+                      "name": "Ward A - Internal medicine corridor lights 3",
+                      "type": "smart_light",
+                      "ip": "10.30.50.46"
+                    },
+                    {
+                      "id": "SA-CAM-005",
+                      "name": "Ward A - Internal medicine corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.19"
+                    },
+                    {
+                      "id": "SA-DOOR-005",
+                      "name": "Ward A - Internal medicine entrance",
+                      "type": "door_access",
+                      "ip": "10.30.60.20"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-006",
+                  "name": "Ward B - Surgery switch",
+                  "type": "switch",
+                  "ip": "10.30.10.28",
+                  "children": [
+                    {
+                      "id": "SA-AP-007",
+                      "name": "Ward B - Surgery Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.29",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-031",
+                          "name": "Ward B - Surgery infusion pump 1",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.115"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-AP-008",
+                      "name": "Ward B - Surgery Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.30.10.30",
+                      "children": [
+                        {
+                          "id": "SA-PUMP-032",
+                          "name": "Ward B - Surgery infusion pump 2",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.116"
+                        },
+                        {
+                          "id": "SA-PUMP-033",
+                          "name": "Ward B - Surgery infusion pump 3",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.117"
+                        },
+                        {
+                          "id": "SA-PUMP-034",
+                          "name": "Ward B - Surgery infusion pump 4",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.118"
+                        },
+                        {
+                          "id": "SA-PUMP-035",
+                          "name": "Ward B - Surgery infusion pump 5",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.119"
+                        },
+                        {
+                          "id": "SA-PUMP-036",
+                          "name": "Ward B - Surgery infusion pump 6",
+                          "type": "infusion_pump",
+                          "ip": "10.30.80.120"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-GW-005",
+                      "name": "Ward B - Surgery IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.31",
+                      "children": [
+                        {
+                          "id": "SA-BED-029",
+                          "name": "Ward B - Surgery bed WB-01",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.99"
+                        },
+                        {
+                          "id": "SA-BED-030",
+                          "name": "Ward B - Surgery bed WB-02",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.101"
+                        },
+                        {
+                          "id": "SA-BED-031",
+                          "name": "Ward B - Surgery bed WB-03",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.103"
+                        },
+                        {
+                          "id": "SA-BED-032",
+                          "name": "Ward B - Surgery bed WB-04",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.105"
+                        },
+                        {
+                          "id": "SA-BED-033",
+                          "name": "Ward B - Surgery bed WB-05",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.107"
+                        },
+                        {
+                          "id": "SA-BED-034",
+                          "name": "Ward B - Surgery bed WB-06",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.108"
+                        },
+                        {
+                          "id": "SA-BED-035",
+                          "name": "Ward B - Surgery bed WB-07",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.109"
+                        },
+                        {
+                          "id": "SA-BED-036",
+                          "name": "Ward B - Surgery bed WB-08",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.110"
+                        },
+                        {
+                          "id": "SA-BED-037",
+                          "name": "Ward B - Surgery bed WB-09",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.111"
+                        },
+                        {
+                          "id": "SA-BED-038",
+                          "name": "Ward B - Surgery bed WB-10",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.112"
+                        },
+                        {
+                          "id": "SA-BED-039",
+                          "name": "Ward B - Surgery bed WB-11",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.113"
+                        },
+                        {
+                          "id": "SA-BED-040",
+                          "name": "Ward B - Surgery bed WB-12",
+                          "type": "smart_bed",
+                          "ip": "10.30.80.114"
+                        },
+                        {
+                          "id": "SA-TMP-004",
+                          "name": "Ward B - Surgery medication fridge - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.51"
+                        },
+                        {
+                          "id": "SA-RAD-013",
+                          "name": "Ward B - Surgery radiator 1",
+                          "type": "radiator",
+                          "ip": "10.30.50.52"
+                        },
+                        {
+                          "id": "SA-RAD-014",
+                          "name": "Ward B - Surgery radiator 2",
+                          "type": "radiator",
+                          "ip": "10.30.50.53"
+                        },
+                        {
+                          "id": "SA-RAD-015",
+                          "name": "Ward B - Surgery radiator 3",
+                          "type": "radiator",
+                          "ip": "10.30.50.54"
+                        },
+                        {
+                          "id": "SA-RAD-016",
+                          "name": "Ward B - Surgery radiator 4",
+                          "type": "radiator",
+                          "ip": "10.30.50.55"
+                        },
+                        {
+                          "id": "SA-SMK-010",
+                          "name": "Ward B - Surgery smoke detector 1",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.59"
+                        },
+                        {
+                          "id": "SA-SMK-011",
+                          "name": "Ward B - Surgery smoke detector 2",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.60"
+                        },
+                        {
+                          "id": "SA-SMK-012",
+                          "name": "Ward B - Surgery smoke detector 3",
+                          "type": "smoke_detector",
+                          "ip": "10.30.50.61"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-NC-004",
+                      "name": "Ward B - Surgery nurse call station",
+                      "type": "nurse_call",
+                      "ip": "10.30.80.98"
+                    },
+                    {
+                      "id": "SA-GAS-004",
+                      "name": "Ward B - Surgery medical gas alarm panel",
+                      "type": "medical_gas",
+                      "ip": "10.30.70.14"
+                    },
+                    {
+                      "id": "SA-MON-021",
+                      "name": "Ward B - Surgery monitor WB-01",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.100"
+                    },
+                    {
+                      "id": "SA-MON-022",
+                      "name": "Ward B - Surgery monitor WB-02",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.102"
+                    },
+                    {
+                      "id": "SA-MON-023",
+                      "name": "Ward B - Surgery monitor WB-03",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.104"
+                    },
+                    {
+                      "id": "SA-MON-024",
+                      "name": "Ward B - Surgery monitor WB-04",
+                      "type": "patient_monitor",
+                      "ip": "10.30.80.106"
+                    },
+                    {
+                      "id": "SA-FRG-004",
+                      "name": "Ward B - Surgery medication fridge",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.50"
+                    },
+                    {
+                      "id": "SA-WS-010",
+                      "name": "PC - Adam Ashby",
+                      "type": "workstation",
+                      "ip": "10.30.30.20"
+                    },
+                    {
+                      "id": "SA-WS-011",
+                      "name": "PC - Olga Pietrzyk",
+                      "type": "workstation",
+                      "ip": "10.30.30.21"
+                    },
+                    {
+                      "id": "SA-WS-012",
+                      "name": "PC - Bartosz Quinn",
+                      "type": "workstation",
+                      "ip": "10.30.30.22"
+                    },
+                    {
+                      "id": "SA-PRN-004",
+                      "name": "Ward B - Surgery printer",
+                      "type": "printer",
+                      "ip": "10.30.40.15"
+                    },
+                    {
+                      "id": "SA-LGT-010",
+                      "name": "Ward B - Surgery corridor lights 1",
+                      "type": "smart_light",
+                      "ip": "10.30.50.56"
+                    },
+                    {
+                      "id": "SA-LGT-011",
+                      "name": "Ward B - Surgery corridor lights 2",
+                      "type": "smart_light",
+                      "ip": "10.30.50.57"
+                    },
+                    {
+                      "id": "SA-LGT-012",
+                      "name": "Ward B - Surgery corridor lights 3",
+                      "type": "smart_light",
+                      "ip": "10.30.50.58"
+                    },
+                    {
+                      "id": "SA-CAM-006",
+                      "name": "Ward B - Surgery corridor camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.21"
+                    },
+                    {
+                      "id": "SA-DOOR-006",
+                      "name": "Ward B - Surgery entrance",
+                      "type": "door_access",
+                      "ip": "10.30.60.22"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-007",
+                  "name": "Radiology switch",
+                  "type": "switch",
+                  "ip": "10.30.10.32",
+                  "children": [
+                    {
+                      "id": "SA-AP-009",
+                      "name": "Radiology Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.33"
+                    },
+                    {
+                      "id": "SA-GW-006",
+                      "name": "Radiology IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.34"
+                    },
+                    {
+                      "id": "SA-IMG-001",
+                      "name": "CT scanner - CT room",
+                      "type": "imaging_scanner",
+                      "ip": "10.30.80.121"
+                    },
+                    {
+                      "id": "SA-IMG-002",
+                      "name": "MRI scanner - MRI suite",
+                      "type": "imaging_scanner",
+                      "ip": "10.30.80.122"
+                    },
+                    {
+                      "id": "SA-IMG-003",
+                      "name": "X-Ray scanner - X-ray room 1",
+                      "type": "imaging_scanner",
+                      "ip": "10.30.80.123"
+                    },
+                    {
+                      "id": "SA-IMG-004",
+                      "name": "X-Ray scanner - X-ray room 2",
+                      "type": "imaging_scanner",
+                      "ip": "10.30.80.124"
+                    },
+                    {
+                      "id": "SA-WS-013",
+                      "name": "PC - Ewa Vance",
+                      "type": "workstation",
+                      "ip": "10.30.30.23"
+                    },
+                    {
+                      "id": "SA-WS-014",
+                      "name": "PC - Sofia Lis",
+                      "type": "workstation",
+                      "ip": "10.30.30.24"
+                    },
+                    {
+                      "id": "SA-WS-015",
+                      "name": "PC - Ewa Quinn",
+                      "type": "workstation",
+                      "ip": "10.30.30.25"
+                    },
+                    {
+                      "id": "SA-PRN-005",
+                      "name": "Radiology printer",
+                      "type": "printer",
+                      "ip": "10.30.40.16"
+                    },
+                    {
+                      "id": "SA-AHU-001",
+                      "name": "Radiology air handling",
+                      "type": "hvac_unit",
+                      "ip": "10.30.50.62"
+                    },
+                    {
+                      "id": "SA-DOOR-007",
+                      "name": "MRI zone IV door",
+                      "type": "door_access",
+                      "ip": "10.30.60.23"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-008",
+                  "name": "Laboratory switch",
+                  "type": "switch",
+                  "ip": "10.30.10.35",
+                  "children": [
+                    {
+                      "id": "SA-AP-010",
+                      "name": "Laboratory Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.36"
+                    },
+                    {
+                      "id": "SA-GW-007",
+                      "name": "Laboratory IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.37",
+                      "children": [
+                        {
+                          "id": "SA-TMP-005",
+                          "name": "Reagent refrigerator 1 - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.64"
+                        },
+                        {
+                          "id": "SA-TMP-006",
+                          "name": "Reagent refrigerator 2 - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.66"
+                        },
+                        {
+                          "id": "SA-TMP-007",
+                          "name": "Blood bank refrigerator - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.68"
+                        },
+                        {
+                          "id": "SA-TMP-008",
+                          "name": "Plasma freezer - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.70"
+                        },
+                        {
+                          "id": "SA-TMP-009",
+                          "name": "Ultra-low freezer (-80°C) - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.72"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-LAB-001",
+                      "name": "Clinical chemistry analyzer",
+                      "type": "lab_analyzer",
+                      "ip": "10.30.80.125"
+                    },
+                    {
+                      "id": "SA-LAB-002",
+                      "name": "Hematology analyzer",
+                      "type": "lab_analyzer",
+                      "ip": "10.30.80.126"
+                    },
+                    {
+                      "id": "SA-LAB-003",
+                      "name": "Immunoassay analyzer",
+                      "type": "lab_analyzer",
+                      "ip": "10.30.80.127"
+                    },
+                    {
+                      "id": "SA-LAB-004",
+                      "name": "Coagulation analyzer",
+                      "type": "lab_analyzer",
+                      "ip": "10.30.80.128"
+                    },
+                    {
+                      "id": "SA-FRG-005",
+                      "name": "Reagent refrigerator 1",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.63"
+                    },
+                    {
+                      "id": "SA-FRG-006",
+                      "name": "Reagent refrigerator 2",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.65"
+                    },
+                    {
+                      "id": "SA-FRG-007",
+                      "name": "Blood bank refrigerator",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.67"
+                    },
+                    {
+                      "id": "SA-FRZ-001",
+                      "name": "Plasma freezer",
+                      "type": "freezer",
+                      "ip": "10.30.50.69"
+                    },
+                    {
+                      "id": "SA-FRZ-002",
+                      "name": "Ultra-low freezer (-80°C)",
+                      "type": "freezer",
+                      "ip": "10.30.50.71"
+                    },
+                    {
+                      "id": "SA-LBL-002",
+                      "name": "Sample label printer 1",
+                      "type": "label_printer",
+                      "ip": "10.30.40.17"
+                    },
+                    {
+                      "id": "SA-LBL-003",
+                      "name": "Sample label printer 2",
+                      "type": "label_printer",
+                      "ip": "10.30.40.18"
+                    },
+                    {
+                      "id": "SA-WS-016",
+                      "name": "PC - Paweł Głowacka",
+                      "type": "workstation",
+                      "ip": "10.30.30.26"
+                    },
+                    {
+                      "id": "SA-WS-017",
+                      "name": "PC - Laura Wrona",
+                      "type": "workstation",
+                      "ip": "10.30.30.27"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-009",
+                  "name": "Pharmacy & CSSD switch",
+                  "type": "switch",
+                  "ip": "10.30.10.38",
+                  "children": [
+                    {
+                      "id": "SA-AP-011",
+                      "name": "Pharmacy & CSSD Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.39"
+                    },
+                    {
+                      "id": "SA-GW-008",
+                      "name": "Pharmacy & CSSD IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.40",
+                      "children": [
+                        {
+                          "id": "SA-TMP-010",
+                          "name": "Pharmacy fridge 1 - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.74"
+                        },
+                        {
+                          "id": "SA-TMP-011",
+                          "name": "Pharmacy fridge 2 - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.76"
+                        },
+                        {
+                          "id": "SA-TMP-012",
+                          "name": "Pharmacy fridge 3 - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.78"
+                        },
+                        {
+                          "id": "SA-TMP-013",
+                          "name": "Pharmacy freezer - independent probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.80"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-FRG-008",
+                      "name": "Pharmacy fridge 1",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.73"
+                    },
+                    {
+                      "id": "SA-FRG-009",
+                      "name": "Pharmacy fridge 2",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.75"
+                    },
+                    {
+                      "id": "SA-FRG-010",
+                      "name": "Pharmacy fridge 3",
+                      "type": "smart_cooler",
+                      "ip": "10.30.50.77"
+                    },
+                    {
+                      "id": "SA-FRZ-003",
+                      "name": "Pharmacy freezer",
+                      "type": "freezer",
+                      "ip": "10.30.50.79"
+                    },
+                    {
+                      "id": "SA-LBL-004",
+                      "name": "Pharmacy label printer",
+                      "type": "label_printer",
+                      "ip": "10.30.40.19"
+                    },
+                    {
+                      "id": "SA-WS-018",
+                      "name": "PC - Adam Fairley",
+                      "type": "workstation",
+                      "ip": "10.30.30.28"
+                    },
+                    {
+                      "id": "SA-WS-019",
+                      "name": "PC - Magdalena Halden",
+                      "type": "workstation",
+                      "ip": "10.30.30.29"
+                    },
+                    {
+                      "id": "SA-STER-001",
+                      "name": "Steam sterilizer 1",
+                      "type": "sterilizer",
+                      "ip": "10.30.80.129"
+                    },
+                    {
+                      "id": "SA-STER-002",
+                      "name": "Steam sterilizer 2",
+                      "type": "sterilizer",
+                      "ip": "10.30.80.130"
+                    },
+                    {
+                      "id": "SA-STER-003",
+                      "name": "Steam sterilizer 3",
+                      "type": "sterilizer",
+                      "ip": "10.30.80.131"
+                    }
+                  ]
+                },
+                {
+                  "id": "SA-SW-010",
+                  "name": "Administration switch",
+                  "type": "switch",
+                  "ip": "10.30.10.41",
+                  "children": [
+                    {
+                      "id": "SA-AP-012",
+                      "name": "Administration Wi-Fi AP 1",
+                      "type": "access_point",
+                      "ip": "10.30.10.42",
+                      "children": [
+                        {
+                          "id": "SA-LT-001",
+                          "name": "Laptop - Magdalena Głowacka",
+                          "type": "laptop",
+                          "ip": "10.30.30.38"
+                        },
+                        {
+                          "id": "SA-LT-002",
+                          "name": "Laptop - Krzysztof Pietrzyk",
+                          "type": "laptop",
+                          "ip": "10.30.30.39"
+                        },
+                        {
+                          "id": "SA-LT-004",
+                          "name": "Laptop - Katarzyna Głowacka",
+                          "type": "laptop",
+                          "ip": "10.30.30.41"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-AP-013",
+                      "name": "Administration Wi-Fi AP 2",
+                      "type": "access_point",
+                      "ip": "10.30.10.43",
+                      "children": [
+                        {
+                          "id": "SA-LT-003",
+                          "name": "Laptop - Ida Pietrzyk",
+                          "type": "laptop",
+                          "ip": "10.30.30.40"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-GW-009",
+                      "name": "Administration IoT gateway",
+                      "type": "iot_gateway",
+                      "ip": "10.30.10.44",
+                      "children": [
+                        {
+                          "id": "SA-RAD-017",
+                          "name": "Admin radiator 1",
+                          "type": "radiator",
+                          "ip": "10.30.50.81"
+                        },
+                        {
+                          "id": "SA-RAD-018",
+                          "name": "Admin radiator 2",
+                          "type": "radiator",
+                          "ip": "10.30.50.82"
+                        },
+                        {
+                          "id": "SA-RAD-019",
+                          "name": "Admin radiator 3",
+                          "type": "radiator",
+                          "ip": "10.30.50.83"
+                        },
+                        {
+                          "id": "SA-RAD-020",
+                          "name": "Admin radiator 4",
+                          "type": "radiator",
+                          "ip": "10.30.50.84"
+                        },
+                        {
+                          "id": "SA-RAD-021",
+                          "name": "Admin radiator 5",
+                          "type": "radiator",
+                          "ip": "10.30.50.85"
+                        },
+                        {
+                          "id": "SA-RAD-022",
+                          "name": "Admin radiator 6",
+                          "type": "radiator",
+                          "ip": "10.30.50.86"
+                        },
+                        {
+                          "id": "SA-LEAK-002",
+                          "name": "Plant room leak sensor 1",
+                          "type": "water_leak",
+                          "ip": "10.30.50.97"
+                        },
+                        {
+                          "id": "SA-LEAK-003",
+                          "name": "Plant room leak sensor 2",
+                          "type": "water_leak",
+                          "ip": "10.30.50.98"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "SA-WS-020",
+                      "name": "PC - Agnieszka Wilk",
+                      "type": "workstation",
+                      "ip": "10.30.30.30"
+                    },
+                    {
+                      "id": "SA-WS-021",
+                      "name": "PC - Olga Borowiec",
+                      "type": "workstation",
+                      "ip": "10.30.30.31"
+                    },
+                    {
+                      "id": "SA-WS-022",
+                      "name": "PC - Piotr Sikora",
+                      "type": "workstation",
+                      "ip": "10.30.30.32"
+                    },
+                    {
+                      "id": "SA-WS-023",
+                      "name": "PC - Anna Krzak",
+                      "type": "workstation",
+                      "ip": "10.30.30.33"
+                    },
+                    {
+                      "id": "SA-WS-024",
+                      "name": "PC - Magdalena Krzak",
+                      "type": "workstation",
+                      "ip": "10.30.30.34"
+                    },
+                    {
+                      "id": "SA-WS-025",
+                      "name": "PC - Paweł Mróz",
+                      "type": "workstation",
+                      "ip": "10.30.30.35"
+                    },
+                    {
+                      "id": "SA-WS-026",
+                      "name": "PC - Sofia Pietrzyk",
+                      "type": "workstation",
+                      "ip": "10.30.30.36"
+                    },
+                    {
+                      "id": "SA-WS-027",
+                      "name": "PC - Paweł Grabowska",
+                      "type": "workstation",
+                      "ip": "10.30.30.37"
+                    },
+                    {
+                      "id": "SA-PRN-006",
+                      "name": "Admin printer 1",
+                      "type": "printer",
+                      "ip": "10.30.40.20"
+                    },
+                    {
+                      "id": "SA-PRN-007",
+                      "name": "Admin printer 2",
+                      "type": "printer",
+                      "ip": "10.30.40.21"
+                    },
+                    {
+                      "id": "SA-COF-001",
+                      "name": "Staff room coffee machine",
+                      "type": "coffee_machine",
+                      "ip": "10.30.50.87"
+                    },
+                    {
+                      "id": "SA-VND-001",
+                      "name": "Main lobby vending machine",
+                      "type": "vending_machine",
+                      "ip": "10.30.50.88"
+                    },
+                    {
+                      "id": "SA-MTG-001",
+                      "name": "Board room display",
+                      "type": "meeting_display",
+                      "ip": "10.30.50.90"
+                    },
+                    {
+                      "id": "SA-MTG-002",
+                      "name": "Teaching room display",
+                      "type": "meeting_display",
+                      "ip": "10.30.50.91"
+                    },
+                    {
+                      "id": "SA-AHU-002",
+                      "name": "Main building AHU 1",
+                      "type": "hvac_unit",
+                      "ip": "10.30.50.92"
+                    },
+                    {
+                      "id": "SA-AHU-003",
+                      "name": "Main building AHU 2",
+                      "type": "hvac_unit",
+                      "ip": "10.30.50.93"
+                    },
+                    {
+                      "id": "SA-ELV-001",
+                      "name": "Bed elevator 1",
+                      "type": "elevator",
+                      "ip": "10.30.50.94"
+                    },
+                    {
+                      "id": "SA-ELV-002",
+                      "name": "Bed elevator 2",
+                      "type": "elevator",
+                      "ip": "10.30.50.95"
+                    },
+                    {
+                      "id": "SA-ELV-003",
+                      "name": "Bed elevator 3",
+                      "type": "elevator",
+                      "ip": "10.30.50.96"
+                    },
+                    {
+                      "id": "SA-CAM-007",
+                      "name": "Main entrance camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.24"
+                    },
+                    {
+                      "id": "SA-CAM-008",
+                      "name": "Car park camera",
+                      "type": "ip_camera",
+                      "ip": "10.30.60.25"
+                    },
+                    {
+                      "id": "SA-DOOR-008",
+                      "name": "Main entrance",
+                      "type": "door_access",
+                      "ip": "10.30.60.26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

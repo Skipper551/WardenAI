@@ -1,0 +1,27 @@
+{
+  "id": "KF-PDU-003",
+  "name": "Rack R2 PDU feed A",
+  "type": "pdu",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VP-24 Metered PDU",
+  "serial": "VO291-568448",
+  "firmware": "6.11.7",
+  "mac": "02:14:50:0b:fb:e4",
+  "ip": "10.20.20.22",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R2"
+  },
+  "installed": "2026-05-10",
+  "simulated": true,
+  "config": {
+    "rack": "R2",
+    "max_a": 32,
+    "feeds": 2
+  }
+}

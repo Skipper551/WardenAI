@@ -1,0 +1,23 @@
+{
+  "id": "BO-LEAK-002",
+  "name": "Kitchen leak sensor (F1)",
+  "type": "water_leak",
+  "category": "Safety",
+  "manufacturer": "Aquaguard",
+  "model": "AG-Leak 1",
+  "serial": "AQ642-254480",
+  "firmware": "2.2.2",
+  "mac": "02:0a:9b:53:83:90",
+  "ip": "10.10.50.83",
+  "vlan": 50,
+  "uplink": "BO-GW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen - under sink"
+  },
+  "installed": "2019-05-03",
+  "simulated": true,
+  "config": {}
+}

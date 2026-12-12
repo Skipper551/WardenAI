@@ -1,0 +1,23 @@
+{
+  "id": "SA-STER-001",
+  "name": "Steam sterilizer 1",
+  "type": "sterilizer",
+  "category": "Medical",
+  "manufacturer": "Sterimax",
+  "model": "SM-Autoclave 300",
+  "serial": "ST693-164513",
+  "firmware": "2.10.40",
+  "mac": "02:1e:7a:b2:1d:a8",
+  "ip": "10.30.80.129",
+  "vlan": 80,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "CSSD"
+  },
+  "installed": "2020-12-29",
+  "simulated": true,
+  "config": {}
+}

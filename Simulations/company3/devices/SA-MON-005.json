@@ -1,0 +1,25 @@
+{
+  "id": "SA-MON-005",
+  "name": "Emergency department monitor ED-05",
+  "type": "patient_monitor",
+  "category": "Medical",
+  "manufacturer": "Vitanexa Medical",
+  "model": "VX-12 Bedside Monitor",
+  "serial": "VI327-430059",
+  "firmware": "4.2.36",
+  "mac": "02:1e:a4:66:76:5e",
+  "ip": "10.30.80.21",
+  "vlan": 80,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Room 3"
+  },
+  "installed": "2019-07-24",
+  "simulated": true,
+  "config": {
+    "bed": "ED-05"
+  }
+}

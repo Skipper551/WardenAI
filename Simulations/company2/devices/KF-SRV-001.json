@@ -1,0 +1,45 @@
+{
+  "id": "KF-SRV-001",
+  "name": "PDM / PLM server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO622-448757",
+  "firmware": "4.12.10",
+  "mac": "02:14:79:29:4b:02",
+  "ip": "10.20.20.11",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R1"
+  },
+  "installed": "2019-08-01",
+  "simulated": true,
+  "config": {
+    "hostname": "kf-pdm01",
+    "role": "Product data management",
+    "os": "Linux (simulated)",
+    "services": [
+      "pdm-vault",
+      "postgresql",
+      "search-indexer"
+    ],
+    "base_load": 0.3,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/vault": 16000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.1
+  }
+}

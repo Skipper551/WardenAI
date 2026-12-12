@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-009",
+  "name": "Radiology Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE867-262110",
+  "firmware": "5.12.33",
+  "mac": "02:1e:00:a2:3a:c1",
+  "ip": "10.30.10.33",
+  "vlan": 10,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "Ceiling"
+  },
+  "installed": "2020-10-23",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

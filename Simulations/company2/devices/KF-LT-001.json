@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-001",
+  "name": "Laptop - Joanna Jaworska",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO986-894620",
+  "firmware": "6.0.23",
+  "mac": "02:14:4d:87:f8:20",
+  "ip": "10.20.30.25",
+  "vlan": 30,
+  "uplink": "KF-AP-001",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2022-09-12",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS001",
+    "user": "Joanna Jaworska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.32,
+    "leave": 16.98
+  }
+}

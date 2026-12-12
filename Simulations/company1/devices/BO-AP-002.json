@@ -1,0 +1,25 @@
+{
+  "id": "BO-AP-002",
+  "name": "Floor 1 Wi-Fi AP 2",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE834-628602",
+  "firmware": "2.12.33",
+  "mac": "02:0a:58:1b:c5:ba",
+  "ip": "10.10.10.18",
+  "vlan": 10,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Ceiling"
+  },
+  "installed": "2024-06-05",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

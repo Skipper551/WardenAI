@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-009",
+  "name": "PC - Dawid Brzoza",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO515-133890",
+  "firmware": "6.2.26",
+  "mac": "02:0a:14:5d:b2:1c",
+  "ip": "10.10.30.19",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Focus room"
+  },
+  "installed": "2024-12-12",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS009",
+    "user": "Dawid Brzoza",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.54,
+    "leave": 17.63
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SA-RAD-005",
+  "name": "Intensive care unit radiator 1",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA960-281203",
+  "firmware": "4.0.14",
+  "mac": "02:1e:38:35:a2:c0",
+  "ip": "10.30.50.28",
+  "vlan": 50,
+  "uplink": "SA-GW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Room 1"
+  },
+  "installed": "2021-07-25",
+  "simulated": true,
+  "config": {
+    "always_occupied": true,
+    "comfort_c": 22.5
+  }
+}

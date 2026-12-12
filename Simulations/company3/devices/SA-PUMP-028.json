@@ -1,0 +1,25 @@
+{
+  "id": "SA-PUMP-028",
+  "name": "Ward A - Internal medicine infusion pump 4",
+  "type": "infusion_pump",
+  "category": "Medical",
+  "manufacturer": "Medifuse",
+  "model": "MF-Volumetric 3",
+  "serial": "ME559-105865",
+  "firmware": "5.8.33",
+  "mac": "02:1e:25:97:5e:51",
+  "ip": "10.30.80.95",
+  "vlan": 80,
+  "uplink": "SA-AP-006",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Room 2"
+  },
+  "installed": "2021-09-26",
+  "simulated": true,
+  "config": {
+    "bed": "WA-04"
+  }
+}

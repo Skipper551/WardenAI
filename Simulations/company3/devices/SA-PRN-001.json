@@ -1,0 +1,26 @@
+{
+  "id": "SA-PRN-001",
+  "name": "Emergency department printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Printora",
+  "model": "P-MFC 4520 Color MFP",
+  "serial": "PR590-226472",
+  "firmware": "4.2.22",
+  "mac": "02:1e:45:dc:ce:10",
+  "ip": "10.30.40.11",
+  "vlan": 40,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Nurses' station"
+  },
+  "installed": "2022-04-02",
+  "simulated": true,
+  "config": {
+    "color": false,
+    "jobs_per_hour": 12
+  }
+}
