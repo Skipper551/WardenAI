@@ -29,5 +29,25 @@ def initialize():
                     db.execute('INSERT OR IGNORE INTO records VALUES (?,?,?,?)',('telemetry',ident,device.facility_id,json.dumps(record)))
 
 def records(kind, facility_id='facility-01'):
+    view = _read_view.get()
+    if view is not None:
+        return deepcopy(view.get(kind, [])) if facility_id == 'facility-01' else []
     with connect() as db:
         return [json.loads(row[0]) for row in db.execute('SELECT payload FROM records WHERE kind=? AND facility_id=? ORDER BY id',(kind,facility_id))]
+
+# Context-local, immutable-by-copy evidence view for read-only investigations.
+from contextvars import ContextVar
+from copy import deepcopy
+_read_view = ContextVar('warden_read_view', default=None)
+
+@contextmanager
+def read_view(data):
+    token = _read_view.set(deepcopy(data))
+    try:
+        yield
+    finally:
+        _read_view.reset(token)
+
+def current_read_view():
+    value = _read_view.get()
+    return deepcopy(value) if value is not None else None

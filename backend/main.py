@@ -95,3 +95,8 @@ def policies(device_id: str | None=None): return evidence('policies',device_id)
 # Read-only FakeIoT bridge; no raw simulator control is exposed.
 from backend.fakeiot_adapter import router as fakeiot_router
 app.include_router(fakeiot_router)
+
+from backend.fakeiot_live import router as fakeiot_live_router
+from backend.simulation_api import router as simulation_router
+app.include_router(fakeiot_live_router)
+app.include_router(simulation_router)

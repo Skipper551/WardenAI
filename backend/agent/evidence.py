@@ -13,7 +13,7 @@ import statistics
 from datetime import datetime, timezone
 from typing import Any
 
-from backend.database import records
+from backend.database import records, current_read_view
 from backend.simulator.devices import seed_devices
 from backend.simulator.resilience import compare, dependents, snapshot
 
@@ -167,6 +167,8 @@ def dependencies(device_id: str) -> dict[str, Any]:
 
 def impact(device_id: str) -> dict[str, Any]:
     _require_device(device_id)
+    if current_read_view() is not None:
+        return {"target": device_id, "model": "unavailable_for_live_read_only_view", "reason": "Network topology and physical consequences are not verified; no execution or impact estimate is available."}
     return compare(snapshot(), target=device_id)
 
 
