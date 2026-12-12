@@ -42,3 +42,16 @@ def metrics(): return records('metrics')
 def agent(): raise HTTPException(503,'Agent and security gateway integration pending')
 @app.post('/api/approve')
 def approve(): raise HTTPException(503,'Approval and security gateway integration pending')
+
+# Read-only evidence endpoints for agent and frontend integration.
+def evidence(kind, device_id=None):
+    return [r for r in records(kind) if device_id is None or r.get('device_id')==device_id]
+
+@app.get('/api/network-events')
+def network_events(device_id: str | None=None): return evidence('network_events',device_id)
+@app.get('/api/maintenance')
+def maintenance(device_id: str | None=None): return evidence('maintenance',device_id)
+@app.get('/api/configuration-history')
+def configuration_history(device_id: str | None=None): return evidence('configuration_history',device_id)
+@app.get('/api/policies')
+def policies(device_id: str | None=None): return evidence('policies',device_id)

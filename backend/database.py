@@ -17,6 +17,8 @@ def connect():
 def initialize():
     with connect() as db:
         db.execute('CREATE TABLE IF NOT EXISTS records (kind TEXT, id TEXT, facility_id TEXT, payload TEXT, PRIMARY KEY(kind,id,facility_id))')
+        if db.execute("SELECT 1 FROM records WHERE kind='devices' AND facility_id='facility-01' LIMIT 1").fetchone():
+            return
         for device in seed_devices():
             db.execute('INSERT OR IGNORE INTO records VALUES (?,?,?,?)',('devices',device.id,device.facility_id,device.model_dump_json()))
             for metric,value in device.telemetry.items():
