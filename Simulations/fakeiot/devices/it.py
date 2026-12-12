@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-import time
 
 from .base import Device, CommandError, LINK_DOWN, approach, clamp, onoff
 
@@ -51,10 +50,10 @@ class Workstation(Device):
             self._absent_since = 0.0
         else:
             if not self._absent_since:
-                self._absent_since = time.time()
+                self._absent_since = self.now()
                 if s["logged_in"]:
                     s["locked"] = True
-            if s["power"] == "on" and time.time() - self._absent_since > 1800 and not self.cfg.get("always_on"):
+            if s["power"] == "on" and self.now() - self._absent_since > 1800 and not self.cfg.get("always_on"):
                 s["power"] = "sleep"
         self.standby = s["power"] != "on"
         if s["power"] == "on":
@@ -91,7 +90,7 @@ class Workstation(Device):
     def cmd_wake(self):
         self._forced_off = False
         self.state["power"] = "on"
-        self._absent_since = time.time()
+        self._absent_since = self.now()
 
     def cmd_shutdown(self):
         self.state.update(power="off", logged_in=False, locked=True)
@@ -209,7 +208,7 @@ class Server(Device):
         elif pattern == "batch":
             target = base * (2.5 if 0 <= h < 5 else 0.5)
         elif pattern == "compute":
-            target = base * (0.6 + 0.4 * math.sin(time.time() / 600) ** 2)
+            target = base * (0.6 + 0.4 * math.sin(self.now() / 600) ** 2)
         else:
             target = base
         target = clamp(target * 100 + self.r(-8, 8), 1, 100)
@@ -286,7 +285,7 @@ class Nas(Device):
         cap = self.cfg.get("capacity_tb", 48)
         self.state.update(capacity_tb=cap, used_tb=cap * self.r(0.4, 0.8), volume="healthy",
                           disk_temp_c=36.0, throughput_mbps=20.0, backup="idle", backup_pct=None,
-                          last_backup=time.time() - self.r(3600, 80000), rebuild_pct=None)
+                          last_backup=self.now() - self.r(3600, 80000), rebuild_pct=None)
 
     def update(self, dt, env):
         s = self.state
@@ -299,7 +298,7 @@ class Nas(Device):
             s["backup_pct"] += 0.8 * dt
             s["throughput_mbps"] = self.r(600, 900)
             if s["backup_pct"] >= 100:
-                s.update(backup="success", backup_pct=None, last_backup=time.time())
+                s.update(backup="success", backup_pct=None, last_backup=self.now())
                 self.clear_fault("backup_failed", "backup succeeded")
                 self.log("info", "Backup completed successfully")
         else:
@@ -326,7 +325,7 @@ class Nas(Device):
         pct = s["used_tb"] / s["capacity_tb"] * 100
         if pct > 90:
             out.append(("space", "warning", f"Volume {pct:.0f}% full"))
-        if time.time() - s["last_backup"] > 36 * 3600:
+        if self.now() - s["last_backup"] > 36 * 3600:
             out.append(("backup_age", "warning", "No successful backup in the last 36h"))
         return out
 
@@ -445,6 +444,9 @@ class Firewall(Device):
 
     def cmd_block_ip(self, ip):
         self.state["blocked_ips"] = (self.state["blocked_ips"] + [ip])[-20:]
+        if ip and ip == getattr(self, "scan_source", None):
+            self.scan_source = None
+            self.clear_fault("port_scan", f"scan source {ip} blocked")
         return {"blocked": ip}
 
 
@@ -480,8 +482,13 @@ class Switch(Device):
                 ["Traffic", f"{s['rx_gbps'] + s['tx_gbps']:.2f} Gb/s"], ["Temp", f"{s['temp_c']:.0f} °C"]]
 
     def cmd_bounce_port(self, port):
-        self.clear_fault("port_flapping", f"port {int(port)} bounced")
-        return {"port": int(port), "link": "up"}
+        kids = self.company.children.get(self.id, [])
+        p = int(port)
+        hit = kids[p - 1] if 1 <= p <= len(kids) else None
+        if hit is not None:            # link drops for a few seconds while the port renegotiates
+            self.company.link_down_until[hit.id] = self.now() + 5
+        self.clear_fault("port_flapping", f"port {p} bounced")
+        return {"port": p, "link": "up", "device": hit.id if hit else None, "down_s": 5 if hit else 0}
 
     def cmd_save_config(self):
         return {"saved": True}
@@ -519,11 +526,14 @@ class AccessPoint(Device):
 class IotGateway(Device):
     TYPE = "iot_gateway"; CATEGORY = "Network"; ICON = "📡"
     COMMANDS = {"permit_join": {"label": "Permit join (60 s)"}}
-    FAULTS = {"link_down": {**LINK_DOWN, "rate": 0.02}}
+    FAULTS = {"link_down": {**LINK_DOWN, "rate": 0.02},
+              # never random: only injected by experimenters / scenarios
+              "compromised": {"rate": 0, "severity": "warning", "message": "Unexpected outbound connections to unknown hosts (beaconing)"}}
 
     def init_state(self):
         self.state.update(protocol=self.cfg.get("protocol", "Zigbee 3.0"), nodes=0, nodes_online=0,
-                          messages_per_min=0, permit_join=False, channel=self.cfg.get("channel", 15))
+                          messages_per_min=0, permit_join=False, channel=self.cfg.get("channel", 15),
+                          uplink_kbps=2.0, connections=2)
         self._join_until = 0.0
 
     def update(self, dt, env):
@@ -532,14 +542,18 @@ class IotGateway(Device):
         s["nodes"] = len(kids)
         s["nodes_online"] = sum(1 for k in kids if k.status not in ("offline", "rebooting"))
         s["messages_per_min"] = int(s["nodes_online"] * self.r(1.5, 3))
-        s["permit_join"] = time.time() < self._join_until
+        s["permit_join"] = self.now() < self._join_until
+        bad = "compromised" in self.faults
+        s["uplink_kbps"] = 1.5 + s["nodes_online"] * self.r(0.6, 1.2) + (self.r(1800, 4200) if bad else 0)
+        s["connections"] = 2 + (self.rng.randint(150, 400) if bad else 0)
 
     def display(self):
         s = self.state
-        return [["Protocol", s["protocol"]], ["Nodes", f"{s['nodes_online']}/{s['nodes']}"], ["Msg/min", s["messages_per_min"]]]
+        return [["Protocol", s["protocol"]], ["Nodes", f"{s['nodes_online']}/{s['nodes']}"], ["Msg/min", s["messages_per_min"]],
+                ["Uplink", f"{s['uplink_kbps']:.0f} kb/s"]]
 
     def cmd_permit_join(self):
-        self._join_until = time.time() + 60
+        self._join_until = self.now() + 60
         return {"permit_join_s": 60}
 
 
@@ -569,7 +583,7 @@ class Printer(Device):
                           tray_capacity=self.cfg.get("tray_capacity", 550), queue_pages=0,
                           pages_total=self.rng.randint(5000, 150000), pages_today=0, jobs_today=0)
         self._acc = 0.0
-        self._idle_since = time.time() - 900
+        self._idle_since = self.now() - 900
 
     def update(self, dt, env):
         s = self.state
@@ -581,7 +595,7 @@ class Printer(Device):
             s["status"] = "error" if self.has("paper_jam", "fuser_error") else "paused"
         elif s["queue_pages"] > 0:
             s["status"] = "printing"
-            self._idle_since = time.time()
+            self._idle_since = self.now()
             self._acc += self.cfg.get("ppm", 35) / 60 * dt
             n = min(int(self._acc), s["queue_pages"], s["paper"])
             self._acc -= int(self._acc)
@@ -590,7 +604,7 @@ class Printer(Device):
                 for c in s["toner"]:
                     s["toner"][c] = max(0.0, s["toner"][c] - n * (0.02 if c == "black" else 0.012) * self.r(0.5, 1.5))
         else:
-            s["status"] = "sleep" if time.time() - self._idle_since > 300 else "idle"
+            s["status"] = "sleep" if self.now() - self._idle_since > 300 else "idle"
         self.standby = s["status"] == "sleep"
 
     def checks(self):
@@ -728,7 +742,7 @@ class Ups(Device):
 
     def update(self, dt, env):
         s = self.state
-        testing = time.time() < self._test_until
+        testing = self.now() < self._test_until
         on_batt = (not env["mains_ok"]) or testing
         s["source"] = "battery (self-test)" if testing and env["mains_ok"] else ("battery" if on_batt else "mains")
         s["input_v"] = 0.0 if not env["mains_ok"] else 230 + self.r(-4, 4)
@@ -755,7 +769,7 @@ class Ups(Device):
                 ["Runtime", f"{s['runtime_min']:.0f} min"], ["Input", f"{s['input_v']:.0f} V"]]
 
     def cmd_self_test(self):
-        self._test_until = time.time() + 10
+        self._test_until = self.now() + 10
         return {"self_test": "running", "duration_s": 10}
 
     def cmd_silence_alarm(self):
@@ -764,17 +778,20 @@ class Ups(Device):
 
 class Pdu(Device):
     TYPE = "pdu"; CATEGORY = "Power"; ICON = "🔌"
-    COMMANDS = {"cycle_outlet": {"label": "Power-cycle outlet", "params": {"outlet": {"type": "number", "default": 1, "min": 1, "max": 24}}}}
+    COMMANDS = {"cycle_outlet": {"label": "Power-cycle outlet", "params": {"outlet": {"type": "number", "default": 1, "min": 1, "max": 24}}},
+                "outlet_off": {"label": "Switch outlet off", "params": {"outlet": {"type": "number", "default": 1, "min": 1, "max": 24}}},
+                "outlet_on": {"label": "Switch outlet on", "params": {"outlet": {"type": "number", "default": 1, "min": 1, "max": 24}}}}
     FAULTS = {"breaker_trip": {"rate": 0.005, "severity": "critical", "message": "Branch breaker B2 tripped"}, "link_down": LINK_DOWN}
 
     def init_state(self):
-        self.state.update(current_a=4.0, power_kw=0.9, voltage_v=230.0, max_a=self.cfg.get("max_a", 32), outlets=self.cfg.get("outlets", 24))
+        self.state.update(current_a=4.0, power_kw=0.9, voltage_v=230.0, max_a=self.cfg.get("max_a", 32), outlets=self.cfg.get("outlets", 24),
+                          outlets_off=[])
 
     def update(self, dt, env):
         s = self.state
         rack = self.cfg.get("rack")
         w = sum(d.state.get("power_w", 0) for d in self.company.devices.values()
-                if d.cfg.get("rack") == rack and d.TYPE != "pdu") / max(1, self.cfg.get("feeds", 2))
+                if d.cfg.get("rack") == rack and d.TYPE != "pdu" and d.powered) / max(1, self.cfg.get("feeds", 2))
         w += self.cfg.get("other_load_w", 300)
         s["power_kw"] = w / 1000
         s["voltage_v"] = 230 + self.r(-3, 3)
@@ -791,7 +808,33 @@ class Pdu(Device):
         return [["Load", f"{s['power_kw']:.2f} kW"], ["Current", f"{s['current_a']:.1f}/{s['max_a']} A"], ["Voltage", f"{s['voltage_v']:.0f} V"]]
 
     def cmd_cycle_outlet(self, outlet):
-        return {"outlet": int(outlet), "cycled": True}
+        o = int(outlet)
+        fed = [d for d in self.company.devices.values() if d is not self and (
+            (d.cfg.get("pdu") == self.id and int(d.cfg.get("outlet", -1)) == o) or
+            (d.cfg.get("pdu_b") == self.id and int(d.cfg.get("outlet_b", -1)) == o))]
+        down = [d.id for d in fed if d.lose_power_feed(self.id)]
+        return {"outlet": o, "cycled": True, "devices": [d.id for d in fed], "went_down": down}
+
+    def fed_by(self, outlet):
+        o = int(outlet)
+        return [d.id for d in self.company.devices.values() if d is not self and (
+            (d.cfg.get("pdu") == self.id and int(d.cfg.get("outlet", -1)) == o) or
+            (d.cfg.get("pdu_b") == self.id and int(d.cfg.get("outlet_b", -1)) == o))]
+
+    def cmd_outlet_off(self, outlet):
+        o = int(outlet)
+        if o not in self.state["outlets_off"]:
+            self.state["outlets_off"] = sorted(self.state["outlets_off"] + [o])
+        return {"outlet": o, "on": False, "feeds": self.fed_by(o)}
+
+    def cmd_outlet_on(self, outlet):
+        o = int(outlet)
+        self.state["outlets_off"] = [x for x in self.state["outlets_off"] if x != o]
+        return {"outlet": o, "on": True, "feeds": self.fed_by(o)}
+
+    def outlet_live(self, outlet):
+        """Does this outlet deliver power? (PDU powered, breaker closed, outlet switched on)."""
+        return self.powered and "breaker_trip" not in self.faults and int(outlet) not in self.state.get("outlets_off", [])
 
 
 class Generator(Device):
@@ -808,7 +851,7 @@ class Generator(Device):
 
     def update(self, dt, env):
         s = self.state
-        now = time.time()
+        now = self.now()
         if env["outage"]:
             self._outage_since = self._outage_since or now
         else:
@@ -836,7 +879,7 @@ class Generator(Device):
         return [["Mode", s["mode"]], ["Output", f"{s['output_kw']:.0f} kW"], ["Fuel", f"{s['fuel_pct']:.0f}%"], ["Coolant", f"{s['coolant_c']:.0f} °C"]]
 
     def cmd_start_test(self):
-        self._test_until = time.time() + 60
+        self._test_until = self.now() + 60
 
     def cmd_stop(self):
         self._test_until = 0.0

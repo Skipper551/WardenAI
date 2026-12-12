@@ -22,5 +22,6 @@
   "config": {
     "door": "Emergency department entrance",
     "swipes_per_hour": 30
-  }
+  },
+  "criticality": "high"
 }

@@ -22,5 +22,6 @@
   "config": {
     "media": "Medication label",
     "labels_per_hour": 40
-  }
+  },
+  "criticality": "normal"
 }

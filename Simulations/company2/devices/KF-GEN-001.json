@@ -22,5 +22,6 @@
   "config": {
     "rated_kw": 400,
     "tank_l": 3000
-  }
+  },
+  "criticality": "high"
 }

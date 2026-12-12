@@ -23,6 +23,9 @@
     "wan_ip": "203.0.113.20",
     "isp": "Oder Networks (fictional ISP)",
     "wan_mbps": 1000,
-    "hostname": "kf-rtr01"
-  }
+    "hostname": "kf-rtr01",
+    "ups": "KF-UPS-001",
+    "snmp_community": "synth-62553d04dc"
+  },
+  "criticality": "high"
 }

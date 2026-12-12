@@ -1,0 +1,29 @@
+{
+  "id": "SA-DCT-005",
+  "name": "Ward A - Internal medicine entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE716-399850",
+  "firmware": "6.12.15",
+  "mac": "02:1e:c5:2b:09:61",
+  "ip": "10.30.60.31",
+  "vlan": 60,
+  "uplink": "SA-GW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Ward entrance"
+  },
+  "installed": "2025-03-20",
+  "simulated": true,
+  "config": {
+    "observes": "SA-DOOR-005",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Ward A - Internal medicine entrance"
+  },
+  "criticality": "normal"
+}

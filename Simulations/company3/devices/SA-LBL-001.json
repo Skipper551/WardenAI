@@ -22,5 +22,6 @@
   "config": {
     "media": "Patient wristband",
     "labels_per_hour": 10
-  }
+  },
+  "criticality": "normal"
 }

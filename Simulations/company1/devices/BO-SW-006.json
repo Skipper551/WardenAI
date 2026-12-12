@@ -1,0 +1,28 @@
+{
+  "id": "BO-SW-006",
+  "name": "Core switch B",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE239-418953",
+  "firmware": "5.5.12",
+  "mac": "02:0a:5b:97:90:8e",
+  "ip": "10.10.10.28",
+  "vlan": 10,
+  "uplink": "BO-FW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2024-11-03",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "bo-core02",
+    "ups": "BO-UPS-002"
+  },
+  "criticality": "high"
+}

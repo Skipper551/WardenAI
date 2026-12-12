@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "zone": "Office"
-  }
+  },
+  "criticality": "normal"
 }

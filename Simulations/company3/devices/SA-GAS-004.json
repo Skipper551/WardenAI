@@ -20,6 +20,8 @@
   "installed": "2023-10-05",
   "simulated": true,
   "config": {
-    "zone": "Ward B - Surgery"
-  }
+    "zone": "Ward B - Surgery",
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

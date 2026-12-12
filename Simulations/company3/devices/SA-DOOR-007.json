@@ -22,5 +22,6 @@
   "config": {
     "door": "MRI controlled zone",
     "swipes_per_hour": 6
-  }
+  },
+  "criticality": "high"
 }

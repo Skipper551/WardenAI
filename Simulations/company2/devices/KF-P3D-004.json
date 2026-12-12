@@ -22,5 +22,6 @@
   "config": {
     "material": "Nylon-CF",
     "job_s": 2100
-  }
+  },
+  "criticality": "normal"
 }

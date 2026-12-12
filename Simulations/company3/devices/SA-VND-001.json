@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "sales_per_hour": 20
-  }
+  },
+  "criticality": "normal"
 }

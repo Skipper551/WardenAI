@@ -22,5 +22,6 @@
   "config": {
     "door": "Main entrance",
     "swipes_per_hour": 80
-  }
+  },
+  "criticality": "high"
 }

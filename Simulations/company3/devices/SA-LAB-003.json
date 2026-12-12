@@ -22,5 +22,6 @@
   "config": {
     "analyzer": "Immunoassay",
     "tph": 300
-  }
+  },
+  "criticality": "high"
 }

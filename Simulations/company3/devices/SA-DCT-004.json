@@ -1,0 +1,29 @@
+{
+  "id": "SA-DCT-004",
+  "name": "Intensive care unit entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE529-735695",
+  "firmware": "1.6.6",
+  "mac": "02:1e:f7:af:7a:a9",
+  "ip": "10.30.60.30",
+  "vlan": 60,
+  "uplink": "SA-GW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Ward entrance"
+  },
+  "installed": "2019-06-02",
+  "simulated": true,
+  "config": {
+    "observes": "SA-DOOR-004",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Intensive care unit entrance"
+  },
+  "criticality": "normal"
+}

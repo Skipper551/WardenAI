@@ -22,6 +22,8 @@
   "config": {
     "rack": "R1",
     "max_a": 32,
-    "feeds": 2
-  }
+    "feeds": 2,
+    "ups": "KF-UPS-001"
+  },
+  "criticality": "normal"
 }

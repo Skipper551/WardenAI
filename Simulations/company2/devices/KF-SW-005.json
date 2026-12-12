@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "sw-lab"
-  }
+    "hostname": "sw-lab",
+    "uplink_backup": "KF-SW-006"
+  },
+  "criticality": "normal"
 }

@@ -23,5 +23,6 @@
     "setpoint_c": 5,
     "contents": "vaccines, insulin, biologics",
     "alarm_delta_c": 2
-  }
+  },
+  "criticality": "high"
 }

@@ -40,6 +40,12 @@
     "idle_w": 140,
     "w_per_pct": 3.0,
     "net_mbps": 400,
-    "disk_growth_pct_h": 0.08
-  }
+    "disk_growth_pct_h": 0.08,
+    "pdu": "BO-PDU-001",
+    "outlet": 2,
+    "pdu_b": "BO-PDU-002",
+    "outlet_b": 2,
+    "ups": "BO-UPS-001"
+  },
+  "criticality": "high"
 }

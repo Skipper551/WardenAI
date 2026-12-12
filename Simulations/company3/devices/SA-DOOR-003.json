@@ -22,5 +22,6 @@
   "config": {
     "door": "Ambulance bay",
     "swipes_per_hour": 15
-  }
+  },
+  "criticality": "high"
 }

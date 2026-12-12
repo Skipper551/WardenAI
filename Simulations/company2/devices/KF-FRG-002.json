@@ -23,5 +23,6 @@
     "setpoint_c": 6,
     "contents": "adhesives, resins",
     "alarm_delta_c": 3
-  }
+  },
+  "criticality": "normal"
 }

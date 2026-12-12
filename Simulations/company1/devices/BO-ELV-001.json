@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "floors": 4
-  }
+  },
+  "criticality": "normal"
 }

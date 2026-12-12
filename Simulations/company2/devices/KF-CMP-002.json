@@ -22,5 +22,6 @@
   "config": {
     "rated_kw": 37,
     "target_bar": 7.5
-  }
+  },
+  "criticality": "normal"
 }

@@ -21,6 +21,9 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "sw-hall"
-  }
+    "hostname": "sw-hall",
+    "ups": "KF-UPS-002",
+    "uplink_backup": "KF-SW-006"
+  },
+  "criticality": "normal"
 }

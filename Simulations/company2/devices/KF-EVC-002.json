@@ -27,5 +27,6 @@
       "Forklift FL-03",
       "Reach truck RT-01"
     ]
-  }
+  },
+  "criticality": "normal"
 }

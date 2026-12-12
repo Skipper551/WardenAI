@@ -19,5 +19,8 @@
   },
   "installed": "2022-02-12",
   "simulated": true,
-  "config": {}
+  "config": {
+    "covers": "KF-DOOR-001"
+  },
+  "criticality": "normal"
 }

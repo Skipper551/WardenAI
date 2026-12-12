@@ -22,5 +22,6 @@
   "config": {
     "room": "Mazury",
     "seats": 6
-  }
+  },
+  "criticality": "normal"
 }

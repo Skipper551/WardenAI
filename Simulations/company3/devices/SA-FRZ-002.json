@@ -23,5 +23,6 @@
     "setpoint_c": -80,
     "contents": "samples",
     "alarm_delta_c": 8
-  }
+  },
+  "criticality": "normal"
 }

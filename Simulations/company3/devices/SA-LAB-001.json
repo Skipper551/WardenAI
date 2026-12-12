@@ -22,5 +22,6 @@
   "config": {
     "analyzer": "Clinical chemistry",
     "tph": 1200
-  }
+  },
+  "criticality": "high"
 }

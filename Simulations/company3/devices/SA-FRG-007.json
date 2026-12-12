@@ -23,5 +23,6 @@
     "setpoint_c": 4,
     "contents": "red cell units",
     "alarm_delta_c": 2
-  }
+  },
+  "criticality": "high"
 }

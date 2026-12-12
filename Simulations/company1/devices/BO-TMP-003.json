@@ -1,0 +1,32 @@
+{
+  "id": "BO-TMP-003",
+  "name": "Rack A1 inlet probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE141-939042",
+  "firmware": "6.2.4",
+  "mac": "02:0a:08:32:5f:c3",
+  "ip": "10.10.50.84",
+  "vlan": 50,
+  "uplink": "BO-GW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack A1"
+  },
+  "installed": "2021-09-07",
+  "simulated": true,
+  "config": {
+    "observes": "BO-SRV-001",
+    "observes_metric": "inlet_c",
+    "measures": "temp_c",
+    "rack_inlet": "A1",
+    "max_c": 30,
+    "humidity": 40,
+    "base_c": 22
+  },
+  "criticality": "normal"
+}

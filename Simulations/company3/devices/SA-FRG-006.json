@@ -23,5 +23,6 @@
     "setpoint_c": 4,
     "contents": "reagents",
     "alarm_delta_c": 2
-  }
+  },
+  "criticality": "normal"
 }

@@ -1,0 +1,29 @@
+{
+  "id": "BO-PDU-001",
+  "name": "Rack A1 PDU feed A",
+  "type": "pdu",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VP-24 Metered PDU",
+  "serial": "VO221-774441",
+  "firmware": "1.9.18",
+  "mac": "02:0a:77:7a:75:39",
+  "ip": "10.10.20.23",
+  "vlan": 20,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack A1"
+  },
+  "installed": "2025-06-08",
+  "simulated": true,
+  "config": {
+    "rack": "A1",
+    "max_a": 16,
+    "feeds": 2,
+    "ups": "BO-UPS-001"
+  },
+  "criticality": "normal"
+}

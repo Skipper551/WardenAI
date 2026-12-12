@@ -20,6 +20,13 @@
   "installed": "2020-11-21",
   "simulated": true,
   "config": {
-    "capacity_tb": 120
-  }
+    "capacity_tb": 120,
+    "rack": "R1",
+    "pdu": "KF-PDU-001",
+    "outlet": 5,
+    "ups": "KF-UPS-001",
+    "admin_user": "nasadmin",
+    "admin_password": "Synth-7e69e41fb5"
+  },
+  "criticality": "high"
 }

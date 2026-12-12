@@ -23,5 +23,6 @@
     "follows": "BO-FRG-002",
     "max_c": 9,
     "humidity": 60
-  }
+  },
+  "criticality": "normal"
 }

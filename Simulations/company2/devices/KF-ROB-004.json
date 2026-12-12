@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "task": "Palletising",
-    "cycle_s": 30
-  }
+    "cycle_s": 30,
+    "plc": "KF-PLC-004"
+  },
+  "criticality": "normal"
 }

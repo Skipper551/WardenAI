@@ -22,5 +22,6 @@
   "config": {
     "door": "Loading gate",
     "swipes_per_hour": 20
-  }
+  },
+  "criticality": "high"
 }

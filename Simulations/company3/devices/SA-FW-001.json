@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "vpn_tunnels": 3,
-    "hostname": "sa-fw01"
-  }
+    "hostname": "sa-fw01",
+    "ups": "SA-UPS-002"
+  },
+  "criticality": "high"
 }

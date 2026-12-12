@@ -20,6 +20,8 @@
   "installed": "2024-07-02",
   "simulated": true,
   "config": {
-    "zone": "Emergency department"
-  }
+    "zone": "Emergency department",
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

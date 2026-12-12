@@ -26,5 +26,6 @@
       "Company car WX-1102",
       "Visitor EV"
     ]
-  }
+  },
+  "criticality": "normal"
 }

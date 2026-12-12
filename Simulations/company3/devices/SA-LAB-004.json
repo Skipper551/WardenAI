@@ -22,5 +22,6 @@
   "config": {
     "analyzer": "Coagulation",
     "tph": 240
-  }
+  },
+  "criticality": "high"
 }

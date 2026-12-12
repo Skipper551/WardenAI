@@ -20,6 +20,8 @@
   "installed": "2020-09-24",
   "simulated": true,
   "config": {
-    "retention_days": 90
-  }
+    "retention_days": 90,
+    "covers": "BO-DOOR-001"
+  },
+  "criticality": "normal"
 }

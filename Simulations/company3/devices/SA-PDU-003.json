@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "rack": "R2",
-    "feeds": 2
-  }
+    "feeds": 2,
+    "ups": "SA-UPS-002"
+  },
+  "criticality": "normal"
 }

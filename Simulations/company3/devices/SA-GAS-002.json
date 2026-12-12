@@ -20,6 +20,8 @@
   "installed": "2026-04-12",
   "simulated": true,
   "config": {
-    "zone": "Intensive care unit"
-  }
+    "zone": "Intensive care unit",
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

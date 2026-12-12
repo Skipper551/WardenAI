@@ -1,0 +1,29 @@
+{
+  "id": "SA-DCT-006",
+  "name": "Ward B - Surgery entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE272-496561",
+  "firmware": "2.10.8",
+  "mac": "02:1e:31:cd:79:de",
+  "ip": "10.30.60.32",
+  "vlan": 60,
+  "uplink": "SA-GW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Ward entrance"
+  },
+  "installed": "2023-03-18",
+  "simulated": true,
+  "config": {
+    "observes": "SA-DOOR-006",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Ward B - Surgery entrance"
+  },
+  "criticality": "normal"
+}

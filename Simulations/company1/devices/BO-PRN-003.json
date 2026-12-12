@@ -23,5 +23,6 @@
     "color": true,
     "jobs_per_hour": 20,
     "ppm": 35
-  }
+  },
+  "criticality": "normal"
 }

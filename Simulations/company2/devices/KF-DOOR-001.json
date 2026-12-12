@@ -22,5 +22,6 @@
   "config": {
     "door": "Server room",
     "swipes_per_hour": 2
-  }
+  },
+  "criticality": "high"
 }

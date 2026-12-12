@@ -23,5 +23,6 @@
     "follows": "SA-FRG-005",
     "max_c": 7,
     "humidity": 60
-  }
+  },
+  "criticality": "normal"
 }

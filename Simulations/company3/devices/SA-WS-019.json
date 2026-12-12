@@ -26,5 +26,6 @@
     "arrive": 8.83,
     "leave": 17.19,
     "always_on": true
-  }
+  },
+  "criticality": "normal"
 }

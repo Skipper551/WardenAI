@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "bed": "ICU-05"
-  }
+  },
+  "criticality": "life_critical"
 }
