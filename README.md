@@ -253,6 +253,50 @@ Target first customer: a commercial facilities manager responsible for interconn
 - [ ] Public GitHub repository by 19:30, after checking for secrets
 - [ ] Five-minute demonstration: product, rules, live tests and judge's unexpected scenario
 
+## Agent (Person 1) — `backend/agent/`
+
+Claude investigation agent on the shared contract above. Setup: `cp .env.example .env` and set
+`ANTHROPIC_API_KEY`; the model is `AGENT_MODEL` (default `claude-sonnet-5-5`, effort `AGENT_EFFORT`, default `medium`).
+
+**Integration.** `backend.agent.integration.agent_adapter(message)` is the `agent` adapter in
+`backend/execution/INTEGRATION.md`; register it with Person 3's gateway:
+
+```python
+from backend.execution import integration
+from backend.agent.integration import agent_adapter
+integration.configure(agent=agent_adapter, gateway=security_gateway)
+```
+
+**What Claude gets.** Read tools only: `get_device_status`, `get_sensor_history`, `get_network_events`,
+`get_maintenance_schedule`, `get_configuration_history`, `get_policy`, `get_dependencies`, and `assess_impact`
+(read-only, from `backend/simulator/resilience.py`). No write tools. `propose_action` runs the executor's own
+prechecks (device policy, action scope) and then asks the registered gateway for a **dry-run** decision.
+Accepted proposals are what the adapter returns; `/api/agent` submits them through the executor as usual.
+On `BLOCK` / `REPLAN`, a planner stops the agent resubmitting the same action and steers it to a compliant
+alternative. Cited evidence ids must exist. Without a registered gateway every proposal is blocked.
+
+**For Person 3:** dry-run calls use the normal gateway signature, with `context["dry_run"] = True`,
+`context["approved"] = False` and a proposal id starting `dryrun-`. Please treat them as advisory (no audit
+entries or side effects), or tell me and I'll switch to a separate check function.
+
+**Decisions.** Reports weigh all four causes (cyber incident, equipment fault, sensor fault, maintenance) with
+supporting and contradicting evidence ids, or conclude `unknown`. Uncertainty is in words; numeric confidence and
+leaked tool-call markup are rejected by validation.
+
+**Deterministic monitor** (`monitor.py`): source disagreement, deviation from baseline, stale readings, unusual
+events, configuration changes outside maintenance, and instruction-like text in untrusted records. Routine states
+are closed without calling Claude; each decision is logged to `logs/agent_invocations.jsonl`. It overlaps with
+Person 3's deterministic intelligence and can defer to it.
+
+**Local runs** use a temporary database and a **stand-in gateway** (`backend/agent/dev/gateway_stub.py`, a small
+subset of N2 and N4; never registered by the app):
+
+```bash
+python -m backend.agent --list
+python -m backend.agent --scenario conflicting_telemetry
+python -m pytest backend/tests
+```
+
 ## Status and limitations
 
 This README is the initial design specification, not a claim of completed functionality or security certification. The simulator is not a validated physical model. Real industrial deployments require independent hardware safeguards, specialist engineering, authorisation and validation. Novelty and comparative performance remain to be established.
