@@ -294,8 +294,13 @@ subset of N2 and N4; never registered by the app):
 ```bash
 python -m backend.agent --list
 python -m backend.agent --scenario conflicting_telemetry
+python -m backend.agent.dev.evaluate          # full eval: all fixtures + agent scenarios, full workflow
 python -m pytest backend/tests
 ```
+
+The eval runs each scenario through the same workflow as the HTTP API. A **simulated operator** approves every
+pending proposal so the feedback loop runs. Expected conclusions for the team fixtures are the agent's reading of
+the fixture data (the team defines no labels) and are listed in `backend/agent/dev/evaluate.py`.
 
 **Feedback loop** (`AgentSession.follow_up`, driven by `backend/agent/workflow.py`). Once a batch of submitted
 proposals has nothing pending and at least one executed, the agent is shown the executor results and the team's
