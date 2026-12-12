@@ -4,9 +4,9 @@
 
 | Folder | Company | Kind | Devices | Own run | Dashboard |
 |---|---|---|---|---|---|
-| `company1/` | **Brightwell & Orme Consulting** (Kraków) | Normal office company | 172 | `python company1/run.py` | http://127.0.0.1:8001 |
-| `company2/` | **Kestrel Forge Engineering** (Wrocław) | Engineering & manufacturing | 153 | `python company2/run.py` | http://127.0.0.1:8002 |
-| `company3/` | **St. Aurelia Regional Hospital** (Gdańsk) | Hospital | 334 | `python company3/run.py` | http://127.0.0.1:8003 |
+| `company1/` | **Brightwell & Orme Consulting** (Kraków) | Normal office company | 175 | `python company1/run.py` | http://127.0.0.1:8001 |
+| `company2/` | **Kestrel Forge Engineering** (Wrocław) | Engineering & manufacturing | 155 | `python company2/run.py` | http://127.0.0.1:8002 |
+| `company3/` | **St. Aurelia Regional Hospital** (Gdańsk) | Hospital | 335 | `python company3/run.py` | http://127.0.0.1:8003 |
 
 ## Quick start (Python 3.10+, standard library only)
 
@@ -14,6 +14,23 @@
 python run_all.py
 ```
 Open **http://127.0.0.1:8000/** for all three companies. Device console: `python console.py` (TCP port 2300).
+
+## Running with the WardenAI backend
+
+The backend reads FakeIoT through `backend/fakeiot_adapter.py`. The adapter expects FakeIoT at **http://127.0.0.1:8001** and reads company1's kitchen fridge `BO-FRG-001` and its probe `BO-TMP-001` (read-only). Start the two in separate terminals, from the repository root:
+
+```powershell
+python Simulations/company1/run.py                 # FakeIoT company1 on port 8001
+```
+```powershell
+python -m uvicorn backend.main:app --reload        # backend on port 8000
+```
+
+Then `GET http://127.0.0.1:8000/api/fakeiot/refrigeration` returns the live fridge and probe temperatures.
+
+- **Don't use `run_all.py` on its default port.** It takes port 8000, which is the backend's port, and the adapter looks on 8001. If you want all three companies, run `python Simulations/run_all.py --port 8001 --console-port 2301` instead. The adapter's `/api/company1/...` paths work there too.
+- **Don't start FakeIoT with `--auth`.** The adapter sends no token, so it would get `401` and the backend answers `503`.
+- If the backend answers `503 Synthetic refrigeration evidence unavailable`, FakeIoT is not running on port 8001.
 
 ## What's in each company folder
 
