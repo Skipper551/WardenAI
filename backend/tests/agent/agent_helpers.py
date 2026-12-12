@@ -29,14 +29,14 @@ def hypothesis(cause: str, assessment: str = "ruled_out", evidence: str = "event
             "contradicting_evidence": [{"evidence_id": evidence, "finding": "f"}], "reasoning": "r"}
 
 
-def report(classification: str = "cyber_incident", suspicious: list[dict] | None = None,
+def report(classification: str = "cyber_incident", findings: list[dict] | None = None,
            evidence: str = "event-001") -> dict[str, Any]:
     return {
         "title": "t", "summary": "s", "classification": classification,
         "hypotheses": [hypothesis(c, evidence=evidence) for c in
                        ("cyber_incident", "equipment_fault", "sensor_fault", "maintenance")],
         "uncertainty": {"unknowns": ["u"], "would_change_conclusion": ["w"]},
-        "suspicious_content": suspicious or [], "business_impact": "b", "response_summary": "r",
+        "security_findings": findings or [], "business_impact": "b", "response_summary": "r",
         "recommendations": [],
     }
 
