@@ -533,3 +533,26 @@ python -m benchmarks.gateway_speed
 - Full closed-loop FakeIoT integration remains future work.
 - No production security certification is claimed.
 
+
+## Security Classification Metrics
+
+| Metric | Result |
+|---|---:|
+| True positives | 7,500 |
+| True negatives | 2,500 |
+| False positives | 0 |
+| False negatives | 0 |
+| Precision | 100% |
+| Recall | 100% |
+| F1-score | 1.00 |
+| Specificity | 100% |
+| False positive rate | 0% |
+| False negative rate | 0% |
+
+Positive means security intervention is required.
+
+These results cover 100 synthetic policy cases repeated
+100 times across 20 policy categories. Independent human
+review remains pending. They measure gateway decisions,
+not general-purpose AI diagnostic accuracy.
+
