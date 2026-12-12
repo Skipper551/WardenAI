@@ -132,3 +132,10 @@ export function compactJson(value: unknown): string {
     return ''
   }
 }
+
+/** Verdict of the follow-up check after an approved action ran. */
+export const VERDICT: Record<string, string> = {
+  resolved: 'Resolved',
+  not_resolved: 'Not resolved',
+  cannot_tell: 'Cannot tell',
+}

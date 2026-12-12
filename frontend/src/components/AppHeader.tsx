@@ -19,11 +19,11 @@ export function AppHeader({ path }: { path: string }) {
   }
 
   return (
-    <header className="bg-header text-header-text">
+    <header className="shrink-0 bg-header text-header-text">
       <div className="mx-auto box-border flex max-w-[1440px] flex-wrap items-stretch justify-between gap-x-6 px-7">
-        <div className="flex items-center gap-3.5 py-3.5">
+        <div className="flex items-center gap-3.5 py-2.5">
           <div aria-hidden className="size-3.5 rounded-[4px] bg-alert" />
-          <a href="#/" className="text-[22px] font-semibold text-white no-underline hover:text-white">
+          <a href="#/" className="text-[20px] font-semibold text-white no-underline hover:text-white">
             WARDEN<span className="text-[#F08A4B]">AI</span>
           </a>
           <div aria-hidden className="my-1 w-px self-stretch bg-header-divider" />

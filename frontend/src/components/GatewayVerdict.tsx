@@ -61,87 +61,61 @@ export function GatewayVerdict({ proposals, submissions, submissionTimes, device
   }
 
   const row = 'border-b border-[#F0EDE6] py-1.5'
+  const footer =
+    isPending && focus ? (
+      <div className="-mx-3 -my-2">
+        <ApproveButton
+          busy={approving === focus.proposal_id}
+          disabled={busy}
+          onApprove={approve}
+          onReject={() => setRejected((r) => [...r, focus.proposal_id])}
+        />
+        {left !== null && <p className="m-0 -mt-1.5 px-3 pb-2 text-center font-mono text-[11px] text-ink-3">Approval window closes in {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</p>}
+      </div>
+    ) : wasRejected ? (
+      'Not approved, so nothing ran. The pending proposal lapses when its approval window ends.'
+    ) : error ? (
+      <span role="alert" className="text-alert-text">{error}</span>
+    ) : null
   return (
     <Panel
-      title="Gateway verdict"
+      fill
+      title="Agent decision"
       tone={isPending ? 'alert' : 'default'}
       action={decision ? <VerdictBadge decision={decision} ruleIds={ruleIds} /> : null}
+      footer={footer}
     >
       {!record && !focus ? (
         <Empty>No action proposed yet.</Empty>
       ) : (
         <>
-          <dl className="m-0 grid grid-cols-[96px_minmax(0,1fr)] px-3 py-1 text-[12px]">
+          <dl className="m-0 grid grid-cols-[72px_minmax(0,1fr)] px-3 py-1 text-[12px]">
             <dt className={`${row} text-ink-2`}>Action</dt>
-            <dd className={`${row} m-0`}>{ACTION_LABEL[(focus?.action ?? record?.proposal.action)!]}</dd>
-            <dt className={`${row} text-ink-2`}>Target</dt>
-            <dd className={`${row} m-0`}>
-              {focus?.device_id ?? record?.proposal.device_id}
-              {deviceName(focus?.device_id ?? record?.proposal.device_id ?? '') ? `, ${deviceName(focus?.device_id ?? record?.proposal.device_id ?? '')}` : ''}
+            <dd className={`${row} m-0 font-semibold`}>
+              {ACTION_LABEL[(focus?.action ?? record?.proposal.action)!]} on {focus?.device_id ?? record?.proposal.device_id}
+              {deviceName(focus?.device_id ?? record?.proposal.device_id ?? '') ? ` (${deviceName(focus?.device_id ?? record?.proposal.device_id ?? '')})` : ''}
             </dd>
             {record && (
               <>
-                <dt className={`${row} text-ink-2`}>Effect</dt>
-                <dd className={`${row} m-0`}>{record.proposal.expected_impact}</dd>
                 <dt className={`${row} text-ink-2`}>Why</dt>
                 <dd className={`${row} m-0`}>{record.proposal.reason_for_selection}</dd>
+                <dt className={`${row} text-ink-2`}>Effect</dt>
+                <dd className={`${row} m-0`}>{record.proposal.expected_impact}</dd>
               </>
             )}
             <dt className={`${row} text-ink-2`}>Gateway</dt>
-            <dd className={`${row} m-0`}>
-              {focus?.reason ?? record?.decision?.reason ?? 'No decision'}
-              {record?.decision && focus ? ` Dry run: ${record.decision.reason}` : ''}
-            </dd>
-            <dt className={`${row} text-ink-2`}>Status</dt>
-            <dd className={`${row} m-0 font-semibold`} data-testid="proposal-status">
+            <dd className={`${row} m-0`}>{focus?.reason ?? record?.decision?.reason ?? 'No decision'}</dd>
+            <dt className="py-1.5 text-ink-2">Status</dt>
+            <dd className="m-0 py-1.5 font-semibold" data-testid="proposal-status">
               {wasRejected ? 'Rejected by you' : focus ? focus.status.charAt(0).toUpperCase() + focus.status.slice(1) : 'Not submitted'}
+              {focus && <span className="ml-2 font-mono text-[11px] font-normal text-ink-3">{shortId(focus.proposal_id)}</span>}
             </dd>
-            {focus && (
-              <>
-                <dt className="py-1.5 text-ink-2">Proposal</dt>
-                <dd className="m-0 py-1.5 font-mono">
-                  {shortId(focus.proposal_id)} ({focus.agent_proposal_id})
-                  {isPending && left !== null ? ` / expires in about ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : ''}
-                </dd>
-              </>
-            )}
           </dl>
           {original && (
-            <div className="mx-3 mb-1 rounded-control border border-divider bg-[#F7F5F1] px-2.5 py-2 text-[12px]">
-              <span className="font-semibold">Rejected earlier</span>
-              <div>
-                {ACTION_LABEL[original.proposal.action]} on {original.proposal.device_id}
-                {original.decision?.rule_ids.length ? ` (${original.decision.rule_ids.join(', ')})` : ''}: {original.decision?.reason ?? original.note ?? 'Not submitted.'}
-              </div>
-            </div>
-          )}
-          {isPending && focus && (
-            <ApproveButton
-              busy={approving === focus.proposal_id}
-              disabled={busy}
-              onApprove={approve}
-              onReject={() => setRejected((r) => [...r, focus.proposal_id])}
-            />
-          )}
-          {wasRejected && (
-            <p className="m-0 px-3 pb-3 text-[12px] text-ink-2">Not approved, so nothing ran. The backend drops the pending proposal when its approval window ends.</p>
-          )}
-          {error && (
-            <p role="alert" className="m-0 px-3 pb-3 text-[12px] text-alert-text">
-              {error}
+            <p className="mx-3 mt-0 mb-2 rounded-control bg-ground px-2.5 py-1.5 text-[12px]" title={original.decision?.reason ?? original.note ?? ''}>
+              <span className="font-semibold">Rejected earlier:</span> {ACTION_LABEL[original.proposal.action]} on {original.proposal.device_id}
+              {original.decision?.rule_ids.length ? ` (${original.decision.rule_ids.join(', ')})` : ''}
             </p>
-          )}
-          {proposals.length > 1 && (
-            <ul className="m-0 list-none border-t border-divider px-3 py-2 text-[12px]">
-              {proposals.map((p) => (
-                <li key={p.proposal_id} className="flex items-center justify-between gap-2 py-1">
-                  <span>
-                    <span className="font-mono text-ink-3">{p.proposal_id}</span> {ACTION_LABEL[p.proposal.action]} on {p.proposal.device_id}
-                  </span>
-                  {p.decision ? <VerdictBadge decision={p.decision.decision} ruleIds={p.decision.rule_ids} testId="proposal-verdict-badge" /> : <span className="text-ink-3">{p.status}</span>}
-                </li>
-              ))}
-            </ul>
           )}
         </>
       )}
