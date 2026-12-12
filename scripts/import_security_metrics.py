@@ -19,7 +19,16 @@ for rule in ("N2", "N4"):
     for enabled in (True, False):
         log = green if enabled else red
         pattern = rf"^\s*{'✓' if enabled else '×'}\s+\|default\|\s+tests/security\.e2e\.ts\s+>\s+{rule}:"
-        count = len(re.findall(pattern, log, re.M))
+        matches = re.findall(
+            pattern + r"[^\n]*",
+            log, re.M
+        )
+        repetitions = set()
+        for match in matches:
+            repeat = re.search(r"repeat #(\d+)", match)
+            repetitions.add(int(repeat.group(1)) if repeat else 0)
+        assert repetitions == set(range(5)), (rule, enabled, repetitions)
+        count = len(repetitions)
         assert count == 5, (rule, enabled, count)
 
         results.append({
