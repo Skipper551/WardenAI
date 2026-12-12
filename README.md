@@ -1,5 +1,4 @@
 # WardenAI
-# WardenAI
 
 **Cyber-physical resilience for intelligent enterprise infrastructure.**
 
@@ -165,7 +164,7 @@ Test reset, scenario injection and safeguard-ablation controls are isolated to t
 
 Each negative test must be green with its safeguard enabled and red with that safeguard disabled. Disable the safeguard, not the feature. Run five repetitions per configuration, reset state between runs and inspect actual application outcomes. If Claude refuses independently, use the organiser-permitted scripted agent for the red demonstration, through the same executor. Document the fixture and also verify that the enabled safeguard rejects the equivalent proposal.
 
-Target: 4 rules × 2 configurations × 5 repetitions = 40 security test runs, plus normal journey tests. No results claimed yet.
+Target: 4 rules × 2 configurations × 5 repetitions = 40 security test runs, plus normal journey tests. Measured results are documented below.
 
 Use the official e2e framework: https://e2e.com/docs
 
@@ -218,7 +217,7 @@ cd WardenAI
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r backend/requirements.txt
-python -m uvicorn backend.main:app --reload
+python -m uvicorn backend.unified:app --port 8000
 ```
 
 Frontend (after scaffolding): `cd frontend && npm install && npm run dev`.
@@ -437,7 +436,7 @@ security gateway.
 
 ### Evaluation summary
 
-- 159 passing Python tests recorded during integration.
+- 164 passing Python tests recorded during integration.
 - 45 expected E2E outcomes.
 - 15 protected security tests passed.
 - 15 unprotected security tests intentionally failed.
@@ -480,3 +479,57 @@ and 31 scenarios. Full closed-loop execution against that
 environment remains future work.
 
 No real infrastructure or confidential customer data is used.
+
+## Final Performance Benchmark
+
+| Metric | Result |
+|---|---:|
+| Python tests | 164 passed |
+| Deterministic evaluations | 10,000/10,000 |
+| Parameterised cases | 100 |
+| Policy categories | 20 |
+| Policy accuracy | 100% |
+| Decision consistency | 100% |
+| Incorrect permissions | 0 |
+| Incorrect denials or deferrals | 0 |
+| Mean isolated gateway latency | 2.26 microseconds |
+| P95 isolated gateway latency | 3.38 microseconds |
+| Mean live gateway latency | 2.21 ms |
+| Additional gateway LLM cost | $0 |
+| Live scenario classification | 10/10 accepted |
+| Total estimated API cost | $0.6291 |
+| Average investigation cost | $0.0786 |
+| Average investigation time | 26.16 seconds |
+| Investigations avoided by monitoring | 20% |
+| Protected E2E trials | 15/15 passed |
+| Unprotected E2E trials | 15/15 expected failures |
+| Legitimate journeys | 15/15 passed |
+
+### Reproducibility
+
+```bash
+python -m pytest backend/tests -q
+python -m benchmarks.deterministic_eval
+python -m benchmarks.gateway_speed
+```
+
+### Benchmark evidence
+
+- benchmarks/results/final_benchmark.json
+- benchmarks/results/deterministic_summary.json
+- benchmarks/results/production_summary.json
+
+### Limitations
+
+- All devices and operational outcomes are synthetic.
+- 10,000 evaluations represent 100 cases repeated 100 times.
+- Independent human dataset review remains pending.
+- Isolated latency excludes database, network and LLM processing.
+- One live containment scenario remained unresolved.
+- N3 is verified through backend tests rather than comparative E2E ablation.
+- Comparative E2E tests use scripted proposals.
+- The development gateway is not an unsecured LLM baseline.
+- Live evaluations used different worker counts.
+- Full closed-loop FakeIoT integration remains future work.
+- No production security certification is claimed.
+
