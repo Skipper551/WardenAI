@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-006",
+  "name": "PC - Ewa Głowacka",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO734-181045",
+  "firmware": "5.4.30",
+  "mac": "02:1e:a2:b1:0b:6a",
+  "ip": "10.30.30.16",
+  "vlan": 30,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Nurses' station"
+  },
+  "installed": "2021-11-26",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN006",
+    "user": "Ewa Głowacka",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.93,
+    "leave": 15.97,
+    "always_on": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-019",
+  "name": "PC - Magdalena Halden",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO449-153328",
+  "firmware": "3.12.36",
+  "mac": "02:1e:20:68:d7:cf",
+  "ip": "10.30.30.29",
+  "vlan": 30,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Dispensary"
+  },
+  "installed": "2021-08-16",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-PHA019",
+    "user": "Magdalena Halden",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.83,
+    "leave": 17.19,
+    "always_on": true
+  }
+}

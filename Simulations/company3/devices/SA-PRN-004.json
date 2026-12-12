@@ -1,0 +1,26 @@
+{
+  "id": "SA-PRN-004",
+  "name": "Ward B - Surgery printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Printora",
+  "model": "P-MFC 4520 Color MFP",
+  "serial": "PR211-523412",
+  "firmware": "5.9.39",
+  "mac": "02:1e:49:79:7d:72",
+  "ip": "10.30.40.15",
+  "vlan": 40,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Nurses' station"
+  },
+  "installed": "2022-02-18",
+  "simulated": true,
+  "config": {
+    "color": false,
+    "jobs_per_hour": 12
+  }
+}

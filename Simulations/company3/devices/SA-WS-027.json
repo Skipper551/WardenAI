@@ -1,0 +1,29 @@
+{
+  "id": "SA-WS-027",
+  "name": "PC - Paweł Grabowska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO762-714914",
+  "firmware": "5.8.27",
+  "mac": "02:1e:6c:3c:69:77",
+  "ip": "10.30.30.37",
+  "vlan": 30,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2021-06-23",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS027",
+    "user": "Paweł Grabowska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.05,
+    "leave": 15.73
+  }
+}

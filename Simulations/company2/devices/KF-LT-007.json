@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-007",
+  "name": "Laptop - Jakub Borowiec",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO380-504000",
+  "firmware": "1.2.7",
+  "mac": "02:14:cd:ba:23:e4",
+  "ip": "10.20.30.31",
+  "vlan": 30,
+  "uplink": "KF-AP-001",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2021-08-14",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS007",
+    "user": "Jakub Borowiec",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.46,
+    "leave": 15.83
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "BO-LGT-005",
+  "name": "Floor 1 lights - Corner office 5",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU254-743516",
+  "firmware": "5.8.35",
+  "mac": "02:0a:a4:43:3e:9d",
+  "ip": "10.10.50.27",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Corner office"
+  },
+  "installed": "2025-02-13",
+  "simulated": true,
+  "config": {
+    "fixtures": 8
+  }
+}

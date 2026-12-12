@@ -1,0 +1,26 @@
+{
+  "id": "BO-SW-002",
+  "name": "Server room switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE970-158231",
+  "firmware": "4.10.19",
+  "mac": "02:0a:82:bd:ea:87",
+  "ip": "10.10.10.14",
+  "vlan": 10,
+  "uplink": "BO-SW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Comms cabinet"
+  },
+  "installed": "2020-01-10",
+  "simulated": true,
+  "config": {
+    "ports": 24,
+    "hostname": "sw-sr"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "BO-EVC-002",
+  "name": "Garage EV charger 2",
+  "type": "ev_charger",
+  "category": "Power",
+  "manufacturer": "Chargeflux",
+  "model": "CF-22 Wallbox",
+  "serial": "CH977-417716",
+  "firmware": "4.10.37",
+  "mac": "02:0a:6c:fa:ce:b2",
+  "ip": "10.10.20.22",
+  "vlan": 20,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Garage"
+  },
+  "installed": "2025-07-30",
+  "simulated": true,
+  "config": {
+    "max_kw": 22,
+    "fleet": [
+      "Company car WX-1101",
+      "Company car WX-1102",
+      "Visitor EV"
+    ]
+  }
+}

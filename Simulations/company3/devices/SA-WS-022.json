@@ -1,0 +1,29 @@
+{
+  "id": "SA-WS-022",
+  "name": "PC - Piotr Sikora",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO641-888271",
+  "firmware": "6.3.33",
+  "mac": "02:1e:8f:a0:ca:9f",
+  "ip": "10.30.30.32",
+  "vlan": 30,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2020-05-22",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS022",
+    "user": "Piotr Sikora",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.33,
+    "leave": 17.31
+  }
+}

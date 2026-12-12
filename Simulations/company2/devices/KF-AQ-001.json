@@ -1,0 +1,23 @@
+{
+  "id": "KF-AQ-001",
+  "name": "Design studio air quality",
+  "type": "air_quality",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "AirSense Q3",
+  "serial": "SE551-698094",
+  "firmware": "4.9.34",
+  "mac": "02:14:aa:89:be:df",
+  "ip": "10.20.50.31",
+  "vlan": 50,
+  "uplink": "KF-GW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2024-11-24",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-006",
+  "name": "Laptop - Elena Quinn",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO852-467365",
+  "firmware": "2.10.31",
+  "mac": "02:14:a5:60:f0:8d",
+  "ip": "10.20.30.30",
+  "vlan": 30,
+  "uplink": "KF-AP-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2022-05-23",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS006",
+    "user": "Elena Quinn",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.82,
+    "leave": 16.26
+  }
+}

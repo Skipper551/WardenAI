@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-018",
+  "name": "Laptop - Tomasz Orzeł",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO901-230289",
+  "firmware": "1.0.28",
+  "mac": "02:0a:49:d2:b6:28",
+  "ip": "10.10.30.58",
+  "vlan": 30,
+  "uplink": "BO-AP-006",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Hot desk"
+  },
+  "installed": "2025-03-25",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS018",
+    "user": "Tomasz Orzeł",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.44,
+    "leave": 16.03
+  }
+}

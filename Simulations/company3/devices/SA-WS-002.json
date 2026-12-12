@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-002",
+  "name": "PC - Olga Orzeł",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO178-320174",
+  "firmware": "1.6.29",
+  "mac": "02:1e:1c:61:97:f2",
+  "ip": "10.30.30.12",
+  "vlan": 30,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Nurses' station"
+  },
+  "installed": "2019-08-23",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN002",
+    "user": "Olga Orzeł",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.32,
+    "leave": 16.46,
+    "always_on": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-001",
+  "name": "PC - Katarzyna Malina",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO975-127929",
+  "firmware": "1.4.16",
+  "mac": "02:1e:cb:b3:d3:56",
+  "ip": "10.30.30.11",
+  "vlan": 30,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Nurses' station"
+  },
+  "installed": "2022-06-04",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN001",
+    "user": "Katarzyna Malina",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.57,
+    "leave": 15.93,
+    "always_on": true
+  }
+}

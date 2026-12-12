@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-025",
+  "name": "PC - Filip Nowicki",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO738-284195",
+  "firmware": "6.1.4",
+  "mac": "02:0a:e5:6d:42:5a",
+  "ip": "10.10.30.47",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Corner office"
+  },
+  "installed": "2026-01-03",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS025",
+    "user": "Filip Nowicki",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.42,
+    "leave": 18.13
+  }
+}

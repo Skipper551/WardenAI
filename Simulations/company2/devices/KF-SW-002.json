@@ -1,0 +1,26 @@
+{
+  "id": "KF-SW-002",
+  "name": "Server room switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE174-673066",
+  "firmware": "3.10.24",
+  "mac": "02:14:20:b4:0c:27",
+  "ip": "10.20.10.14",
+  "vlan": 10,
+  "uplink": "KF-SW-001",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Comms cabinet"
+  },
+  "installed": "2022-04-11",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-dc"
+  }
+}

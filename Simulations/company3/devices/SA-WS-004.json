@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-004",
+  "name": "PC - Marek Krzak",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO949-500258",
+  "firmware": "3.12.12",
+  "mac": "02:1e:c2:b6:8a:b6",
+  "ip": "10.30.30.14",
+  "vlan": 30,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Nurses' station"
+  },
+  "installed": "2021-02-07",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN004",
+    "user": "Marek Krzak",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.08,
+    "leave": 18.46,
+    "always_on": true
+  }
+}

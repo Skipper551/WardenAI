@@ -1,0 +1,27 @@
+{
+  "id": "BO-PRN-001",
+  "name": "Floor 1 printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Printora",
+  "model": "P-MFC 4520 Color MFP",
+  "serial": "PR681-255211",
+  "firmware": "2.10.28",
+  "mac": "02:0a:af:e1:79:a4",
+  "ip": "10.10.40.11",
+  "vlan": 40,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Print corner"
+  },
+  "installed": "2023-10-09",
+  "simulated": true,
+  "config": {
+    "color": true,
+    "jobs_per_hour": 20,
+    "ppm": 35
+  }
+}

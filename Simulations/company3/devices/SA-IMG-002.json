@@ -1,0 +1,25 @@
+{
+  "id": "SA-IMG-002",
+  "name": "MRI scanner - MRI suite",
+  "type": "imaging_scanner",
+  "category": "Imaging",
+  "manufacturer": "Magnevia",
+  "model": "MV-3T MRI",
+  "serial": "MA620-223245",
+  "firmware": "3.3.3",
+  "mac": "02:1e:a4:6d:e4:35",
+  "ip": "10.30.80.122",
+  "vlan": 80,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "MRI suite"
+  },
+  "installed": "2020-02-14",
+  "simulated": true,
+  "config": {
+    "modality": "MRI"
+  }
+}

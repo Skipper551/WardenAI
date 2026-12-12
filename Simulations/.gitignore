@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+
+# FakeIoT runtime artefacts
+company*/logs/
+company*/state/
+company*/output/
+fakeiot_tokens.json
+
+# teammates' e2e tooling output
+e2e/node_modules/
+e2e/.e2e/
+
+# scratch
+*.tmp
+*.log
+scratch/
+.scratch/

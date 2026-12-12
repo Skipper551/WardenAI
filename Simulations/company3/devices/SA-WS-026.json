@@ -1,0 +1,29 @@
+{
+  "id": "SA-WS-026",
+  "name": "PC - Sofia Pietrzyk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO541-155741",
+  "firmware": "6.9.9",
+  "mac": "02:1e:4c:61:02:d8",
+  "ip": "10.30.30.36",
+  "vlan": 30,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2022-06-10",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS026",
+    "user": "Sofia Pietrzyk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.89,
+    "leave": 17.82
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "KF-FRG-002",
+  "name": "Adhesive & resin fridge",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Thermaxis",
+  "model": "CoolSense CX-400",
+  "serial": "TH495-174968",
+  "firmware": "4.5.34",
+  "mac": "02:14:b9:91:92:a8",
+  "ip": "10.20.50.53",
+  "vlan": 50,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Materials store"
+  },
+  "installed": "2023-04-25",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 6,
+    "contents": "adhesives, resins",
+    "alarm_delta_c": 3
+  }
+}

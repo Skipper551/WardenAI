@@ -1,0 +1,23 @@
+{
+  "id": "BO-SMK-001",
+  "name": "Server room smoke detector",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU290-266260",
+  "firmware": "4.6.30",
+  "mac": "02:0a:ff:9c:5e:47",
+  "ip": "10.10.50.13",
+  "vlan": 50,
+  "uplink": "BO-GW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Ceiling"
+  },
+  "installed": "2019-09-01",
+  "simulated": true,
+  "config": {}
+}

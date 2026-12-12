@@ -1,0 +1,26 @@
+{
+  "id": "SA-LGT-002",
+  "name": "Emergency department corridor lights 2",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU211-238238",
+  "firmware": "5.1.6",
+  "mac": "02:1e:0b:fe:a5:90",
+  "ip": "10.30.50.21",
+  "vlan": 50,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Corridor"
+  },
+  "installed": "2022-01-05",
+  "simulated": true,
+  "config": {
+    "night_light": true,
+    "always_on": true
+  }
+}

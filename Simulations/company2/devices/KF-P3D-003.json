@@ -1,0 +1,26 @@
+{
+  "id": "KF-P3D-003",
+  "name": "3D printer 3",
+  "type": "printer_3d",
+  "category": "Production",
+  "manufacturer": "Layerforge",
+  "model": "LF-Pro 400",
+  "serial": "LA128-161880",
+  "firmware": "5.7.18",
+  "mac": "02:14:d5:1f:dd:5d",
+  "ip": "10.20.70.30",
+  "vlan": 70,
+  "uplink": "KF-SW-005",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Print farm"
+  },
+  "installed": "2026-04-10",
+  "simulated": true,
+  "config": {
+    "material": "ABS",
+    "job_s": 1800
+  }
+}

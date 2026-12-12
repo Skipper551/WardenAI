@@ -1,0 +1,25 @@
+{
+  "id": "BO-LGT-004",
+  "name": "Floor 1 lights - Focus room 4",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU989-487413",
+  "firmware": "6.9.37",
+  "mac": "02:0a:8c:dd:f5:a2",
+  "ip": "10.10.50.26",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Focus room"
+  },
+  "installed": "2024-06-25",
+  "simulated": true,
+  "config": {
+    "fixtures": 8
+  }
+}

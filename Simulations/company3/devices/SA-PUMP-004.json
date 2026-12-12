@@ -1,0 +1,25 @@
+{
+  "id": "SA-PUMP-004",
+  "name": "Emergency department infusion pump 4",
+  "type": "infusion_pump",
+  "category": "Medical",
+  "manufacturer": "Medifuse",
+  "model": "MF-Volumetric 3",
+  "serial": "ME936-348746",
+  "firmware": "5.0.19",
+  "mac": "02:1e:0c:0e:3b:fa",
+  "ip": "10.30.80.31",
+  "vlan": 80,
+  "uplink": "SA-AP-001",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Room 2"
+  },
+  "installed": "2019-11-17",
+  "simulated": true,
+  "config": {
+    "bed": "ED-04"
+  }
+}

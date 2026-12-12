@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-009",
+  "name": "PC - Emilia Głowacka",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO855-440232",
+  "firmware": "6.12.40",
+  "mac": "02:14:92:93:b8:42",
+  "ip": "10.20.30.19",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2019-05-17",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD009",
+    "user": "Emilia Głowacka",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 7.58,
+    "leave": 17.55,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

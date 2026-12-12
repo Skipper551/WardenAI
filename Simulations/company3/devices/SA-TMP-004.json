@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-004",
+  "name": "Ward B - Surgery medication fridge - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE456-925273",
+  "firmware": "2.9.10",
+  "mac": "02:1e:4d:0f:b9:e6",
+  "ip": "10.30.50.51",
+  "vlan": 50,
+  "uplink": "SA-GW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Medication room"
+  },
+  "installed": "2024-05-17",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRG-004",
+    "max_c": 8,
+    "humidity": 60
+  }
+}

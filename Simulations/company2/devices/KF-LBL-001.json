@@ -1,0 +1,25 @@
+{
+  "id": "KF-LBL-001",
+  "name": "Production label printer 1",
+  "type": "label_printer",
+  "category": "Printers",
+  "manufacturer": "Tagwave",
+  "model": "TL-410 Thermal Label",
+  "serial": "TA655-162646",
+  "firmware": "4.5.20",
+  "mac": "02:14:df:e9:5b:00",
+  "ip": "10.20.40.13",
+  "vlan": 40,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 1"
+  },
+  "installed": "2020-02-10",
+  "simulated": true,
+  "config": {
+    "labels_per_hour": 120
+  }
+}

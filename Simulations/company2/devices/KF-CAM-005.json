@@ -1,0 +1,23 @@
+{
+  "id": "KF-CAM-005",
+  "name": "Production hall camera 4",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP357-471804",
+  "firmware": "3.8.21",
+  "mac": "02:14:5e:2b:87:83",
+  "ip": "10.20.60.17",
+  "vlan": 60,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 1"
+  },
+  "installed": "2025-06-29",
+  "simulated": true,
+  "config": {}
+}

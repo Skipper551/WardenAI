@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-003",
+  "name": "PC - Tomasz Kruk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO976-970337",
+  "firmware": "4.7.39",
+  "mac": "02:14:dc:f4:b1:d4",
+  "ip": "10.20.30.13",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2020-05-27",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD003",
+    "user": "Tomasz Kruk",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 8.87,
+    "leave": 16.76,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

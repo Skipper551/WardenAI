@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-006",
+  "name": "PC - Emilia Thorne",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO689-213401",
+  "firmware": "3.4.35",
+  "mac": "02:0a:c6:ab:d4:23",
+  "ip": "10.10.30.16",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Open space"
+  },
+  "installed": "2024-04-07",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS006",
+    "user": "Emilia Thorne",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.9,
+    "leave": 16.7
+  }
+}

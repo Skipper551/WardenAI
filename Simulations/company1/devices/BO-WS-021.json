@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-021",
+  "name": "PC - Anna Nowicki",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO599-253552",
+  "firmware": "5.9.6",
+  "mac": "02:0a:c1:b2:5a:cc",
+  "ip": "10.10.30.43",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Open space"
+  },
+  "installed": "2024-01-10",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS021",
+    "user": "Anna Nowicki",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.71,
+    "leave": 16.51
+  }
+}

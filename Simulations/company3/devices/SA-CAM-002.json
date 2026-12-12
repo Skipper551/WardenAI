@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-002",
+  "name": "Emergency department corridor camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP859-866412",
+  "firmware": "3.7.32",
+  "mac": "02:1e:0d:86:00:60",
+  "ip": "10.30.60.13",
+  "vlan": 60,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Corridor"
+  },
+  "installed": "2020-02-09",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-006",
+  "name": "Ward A - Internal medicine Wi-Fi AP 2",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE249-408142",
+  "firmware": "1.11.34",
+  "mac": "02:1e:4d:08:44:9d",
+  "ip": "10.30.10.26",
+  "vlan": 10,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Ceiling"
+  },
+  "installed": "2021-11-23",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

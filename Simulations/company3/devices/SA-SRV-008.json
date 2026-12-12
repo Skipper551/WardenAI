@@ -1,0 +1,44 @@
+{
+  "id": "SA-SRV-008",
+  "name": "Backup server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO610-897252",
+  "firmware": "1.9.13",
+  "mac": "02:1e:1a:32:15:c2",
+  "ip": "10.30.20.18",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R2"
+  },
+  "installed": "2019-04-14",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-bkp01",
+    "role": "Backup",
+    "os": "Linux (simulated)",
+    "services": [
+      "backup-agent",
+      "tape-library"
+    ],
+    "base_load": 0.15,
+    "pattern": "batch",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R2",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

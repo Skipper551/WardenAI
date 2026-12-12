@@ -1,0 +1,31 @@
+{
+  "id": "KF-EVC-001",
+  "name": "Forklift charger 1",
+  "type": "ev_charger",
+  "category": "Power",
+  "manufacturer": "Chargeflux",
+  "model": "CF-22 Wallbox",
+  "serial": "CH714-825879",
+  "firmware": "1.0.36",
+  "mac": "02:14:65:c5:68:ad",
+  "ip": "10.20.20.27",
+  "vlan": 20,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Charging bay"
+  },
+  "installed": "2023-07-25",
+  "simulated": true,
+  "config": {
+    "max_kw": 11,
+    "fleet": [
+      "Forklift FL-01",
+      "Forklift FL-02",
+      "Forklift FL-03",
+      "Reach truck RT-01"
+    ]
+  }
+}

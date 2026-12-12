@@ -1,0 +1,25 @@
+{
+  "id": "KF-THS-001",
+  "name": "Office zone thermostat",
+  "type": "thermostat",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "Zone Pro T5",
+  "serial": "CA829-924690",
+  "firmware": "2.3.29",
+  "mac": "02:14:a2:52:b0:43",
+  "ip": "10.20.50.35",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Corridor"
+  },
+  "installed": "2019-01-13",
+  "simulated": true,
+  "config": {
+    "zone": "Office"
+  }
+}

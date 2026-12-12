@@ -1,0 +1,26 @@
+{
+  "id": "BO-MTG-005",
+  "name": "Meeting room 'Mazury' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI524-774336",
+  "firmware": "3.0.1",
+  "mac": "02:0a:cf:d5:a9:91",
+  "ip": "10.10.50.70",
+  "vlan": 50,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Meeting room Mazury"
+  },
+  "installed": "2023-11-24",
+  "simulated": true,
+  "config": {
+    "room": "Mazury",
+    "seats": 6
+  }
+}

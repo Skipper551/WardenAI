@@ -1,0 +1,26 @@
+{
+  "id": "SA-LAB-003",
+  "name": "Immunoassay analyzer",
+  "type": "lab_analyzer",
+  "category": "Laboratory",
+  "manufacturer": "Labcore",
+  "model": "LC-Series Analyzer",
+  "serial": "LA383-487931",
+  "firmware": "6.7.28",
+  "mac": "02:1e:20:b9:a6:62",
+  "ip": "10.30.80.127",
+  "vlan": 80,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2020-11-19",
+  "simulated": true,
+  "config": {
+    "analyzer": "Immunoassay",
+    "tph": 300
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SA-RAD-016",
+  "name": "Ward B - Surgery radiator 4",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA447-600212",
+  "firmware": "1.9.18",
+  "mac": "02:1e:3a:96:5f:5c",
+  "ip": "10.30.50.55",
+  "vlan": 50,
+  "uplink": "SA-GW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Room 4"
+  },
+  "installed": "2020-07-05",
+  "simulated": true,
+  "config": {
+    "always_occupied": true,
+    "comfort_c": 22.5
+  }
+}

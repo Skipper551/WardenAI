@@ -1,0 +1,23 @@
+{
+  "id": "BO-RAD-017",
+  "name": "Floor 3 radiator 5",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA341-942943",
+  "firmware": "1.5.1",
+  "mac": "02:0a:a7:3f:c3:c0",
+  "ip": "10.10.50.61",
+  "vlan": 50,
+  "uplink": "BO-GW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Corner office"
+  },
+  "installed": "2019-11-16",
+  "simulated": true,
+  "config": {}
+}

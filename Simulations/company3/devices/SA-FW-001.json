@@ -1,0 +1,26 @@
+{
+  "id": "SA-FW-001",
+  "name": "Perimeter firewall",
+  "type": "firewall",
+  "category": "Network",
+  "manufacturer": "Bastionwall",
+  "model": "BW-600 NGFW",
+  "serial": "BA660-178454",
+  "firmware": "6.12.39",
+  "mac": "02:1e:39:05:86:89",
+  "ip": "10.30.10.12",
+  "vlan": 10,
+  "uplink": "SA-RTR-001",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Server room"
+  },
+  "installed": "2023-04-01",
+  "simulated": true,
+  "config": {
+    "vpn_tunnels": 3,
+    "hostname": "sa-fw01"
+  }
+}

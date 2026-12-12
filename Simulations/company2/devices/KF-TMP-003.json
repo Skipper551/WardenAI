@@ -1,0 +1,25 @@
+{
+  "id": "KF-TMP-003",
+  "name": "Hall temperature sensor 2",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE112-482820",
+  "firmware": "6.2.11",
+  "mac": "02:14:b6:43:bf:62",
+  "ip": "10.20.50.39",
+  "vlan": 50,
+  "uplink": "KF-GW-003",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 2"
+  },
+  "installed": "2020-11-12",
+  "simulated": true,
+  "config": {
+    "max_c": 32
+  }
+}

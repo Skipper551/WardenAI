@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FakeIoT - companies</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2a3441;--text:#d7dee8;--muted:#8693a4;--accent:#4f9dff;--ok:#3fb950;--warn:#d29922;--crit:#f85149;--off:#6e7681}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,sans-serif;padding:32px}
+h1{margin:0 0 4px;font-size:24px}.muted{color:var(--muted)}
+.sim{font-size:11px;letter-spacing:.08em;background:#30363d;color:#e3b341;padding:2px 7px;border-radius:4px;font-weight:700;margin-left:8px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:24px}
+a.co{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;color:inherit;text-decoration:none}
+a.co:hover{border-color:var(--accent)}
+.co h2{margin:0;font-size:18px}.co .ind{color:var(--accent);font-size:12.5px;margin:2px 0 8px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#222;margin:12px 0 8px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.out{color:#ffb366;font-weight:600;margin-top:6px}
+code{background:#1c2430;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>FakeIoT companies <span class="sim">SIMULATION</span></h1>
+<div class="muted">Three fictional organisations full of fictional, fully simulated devices. Nothing here is real hardware.</div>
+<div class="grid" id="grid"></div>
+<p class="muted" style="margin-top:28px">API: <code>GET /api/companies</code> · <code>GET /api/&lt;company&gt;/devices</code> ·
+<code>POST /api/&lt;company&gt;/devices/&lt;id&gt;/command|data|shell</code> · see README.md</p>
+<script>
+const C = {online:"#3fb950",standby:"#58a6ff",warning:"#d29922",critical:"#f85149",offline:"#6e7681",unreachable:"#a371f7",rebooting:"#39c5cf"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function load(){
+  const cs = await (await fetch("/api/companies")).json();
+  document.getElementById("grid").innerHTML = cs.map(c => {
+    const tot = c.devices;
+    return `<a class="co" href="/c/${c.id}/"><h2>${esc(c.name)}</h2><div class="ind">${esc(c.industry)} · ${esc(c.city)}</div>
+      <div class="muted">${esc(c.tagline)}</div>
+      <div class="bar">${Object.keys(C).filter(s=>c.by_status[s]).map(s=>`<div style="width:${c.by_status[s]/tot*100}%;background:${C[s]}" title="${s}"></div>`).join("")}</div>
+      <div class="stats"><b>${tot} devices</b>${Object.keys(C).filter(s=>c.by_status[s]).map(s=>`<span><span class="dot" style="background:${C[s]}"></span>${c.by_status[s]} ${s}</span>`).join("")}</div>
+      <div class="stats muted" style="margin-top:6px">${c.active_alerts} active alerts · chaos ${c.chaos}</div>
+      ${c.power_outage? `<div class="out">⚡ Power outage in progress (${c.outage_left_s}s)</div>`:""}</a>`; }).join("");
+}
+load(); setInterval(load, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+id,name,type,category,manufacturer,model,serial,firmware,ip,mac,vlan,building,floor,zone,room,uplink,installed
+KF-RTR-001,Internet edge router,router,Network,Routelight,RL-9000 Edge Router,RO957-162543,4.0.33,10.20.10.11,02:14:bb:6b:b5:fa,10,Office block,0,Server room,Server room,,2025-08-16
+KF-FW-001,Perimeter firewall,firewall,Network,Bastionwall,BW-600 NGFW,BA997-234583,4.12.17,10.20.10.12,02:14:f4:f3:4f:7a,10,Office block,0,Server room,Server room,KF-RTR-001,2020-06-26
+KF-SW-001,Core switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE781-168533,3.2.10,10.20.10.13,02:14:16:2b:8e:d6,10,Office block,0,Server room,Server room,KF-FW-001,2021-08-09
+KF-SW-002,Server room switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE174-673066,3.10.24,10.20.10.14,02:14:20:b4:0c:27,10,Office block,0,Server room,Comms cabinet,KF-SW-001,2022-04-11
+KF-GW-001,Server room IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY106-117677,5.12.26,10.20.10.15,02:14:6a:21:d6:9b,10,Office block,0,Server room,Comms cabinet,KF-SW-002,2021-09-09
+KF-SRV-001,PDM / PLM server,server,Servers,Corelith,Stratus S2 1U,CO622-448757,4.12.10,10.20.20.11,02:14:79:29:4b:02,20,Office block,0,Server room,Rack R1,KF-SW-002,2019-08-01
+KF-SRV-002,CAD license server,server,Servers,Corelith,Stratus S2 1U,CO261-489532,6.0.8,10.20.20.12,02:14:c8:7f:b4:9e,20,Office block,0,Server room,Rack R1,KF-SW-002,2021-11-26
+KF-SRV-003,Git & CI server,server,Servers,Ironvale Systems,IV-R740 2U,IR203-377677,6.2.5,10.20.20.13,02:14:69:b7:cd:61,20,Office block,0,Server room,Rack R1,KF-SW-002,2023-12-29
+KF-SRV-004,MES / ERP server,server,Servers,Corelith,Stratus S2 1U,CO855-358881,6.0.22,10.20.20.14,02:14:e0:13:e0:97,20,Office block,0,Server room,Rack R1,KF-SW-002,2019-03-31
+KF-SRV-005,Simulation cluster node 1,server,Servers,Ironvale Systems,IV-R740 2U,IR585-414052,3.9.30,10.20.20.15,02:14:11:c7:4b:9e,20,Office block,0,Server room,Rack R2,KF-SW-002,2023-11-02
+KF-SRV-006,Simulation cluster node 2,server,Servers,Ironvale Systems,IV-R740 2U,IR243-384637,2.5.24,10.20.20.16,02:14:f0:1a:d8:3c,20,Office block,0,Server room,Rack R2,KF-SW-002,2024-02-18
+KF-SRV-007,Simulation cluster node 3,server,Servers,Corelith,Stratus S2 1U,CO116-460192,6.10.11,10.20.20.17,02:14:a3:b3:5b:d5,20,Office block,0,Server room,Rack R2,KF-SW-002,2023-11-10
+KF-SRV-008,Simulation cluster node 4,server,Servers,Ironvale Systems,IV-R740 2U,IR150-161711,6.3.22,10.20.20.18,02:14:2f:95:f8:77,20,Office block,0,Server room,Rack R2,KF-SW-002,2023-07-07
+KF-NAS-001,Engineering file NAS,nas,Servers,Datavault,DV-1240 RackStation,DA678-417720,2.8.38,10.20.20.19,02:14:cf:36:56:52,20,Office block,0,Server room,Rack R1,KF-SW-002,2020-11-21
+KF-PDU-001,Rack R1 PDU feed A,pdu,Power,Voltreon,VP-24 Metered PDU,VO501-328801,6.12.3,10.20.20.20,02:14:db:44:d8:f9,20,Office block,0,Server room,Rack R1,KF-SW-002,2021-11-22
+KF-PDU-002,Rack R1 PDU feed B,pdu,Power,Voltreon,VP-24 Metered PDU,VO406-196752,6.6.0,10.20.20.21,02:14:f1:0b:cb:c6,20,Office block,0,Server room,Rack R1,KF-SW-002,2020-01-23
+KF-PDU-003,Rack R2 PDU feed A,pdu,Power,Voltreon,VP-24 Metered PDU,VO291-568448,6.11.7,10.20.20.22,02:14:50:0b:fb:e4,20,Office block,0,Server room,Rack R2,KF-SW-002,2026-05-10
+KF-PDU-004,Rack R2 PDU feed B,pdu,Power,Voltreon,VP-24 Metered PDU,VO993-584265,3.8.38,10.20.20.23,02:14:33:d4:15:7d,20,Office block,0,Server room,Rack R2,KF-SW-002,2022-08-05
+KF-UPS-001,Server room UPS,ups,Power,Voltreon,VX-10K Online UPS,VO308-316120,3.2.27,10.20.20.24,02:14:73:89:61:86,20,Office block,0,Server room,Server room,KF-SW-002,2023-09-19
+KF-UPS-002,Production line UPS,ups,Power,Voltreon,VX-10K Online UPS,VO518-481263,2.12.24,10.20.20.25,02:14:25:51:c9:24,20,Office block,0,Server room,Electrical room,KF-SW-002,2020-02-02
+KF-GEN-001,Standby diesel generator,generator,Power,Dieselmark,DM-250 Standby Genset,DI625-911132,2.2.40,10.20.20.26,02:14:b7:aa:9e:5f,20,Office block,0,Server room,Yard,KF-SW-002,2022-03-22
+KF-CRAC-001,Server room cooling unit 1,crac_unit,Climate,Airvana,PrecisionCool PC-60,AI821-116971,2.8.26,10.20.50.11,02:14:8c:12:a2:57,50,Office block,0,Server room,Server room,KF-SW-002,2019-03-09
+KF-CRAC-002,Server room cooling unit 2,crac_unit,Climate,Airvana,PrecisionCool PC-60,AI918-681202,1.0.24,10.20.50.12,02:14:d1:21:d8:fe,50,Office block,0,Server room,Server room,KF-SW-002,2025-01-19
+KF-LEAK-001,Server room leak sensor,water_leak,Safety,Aquaguard,AG-Leak 1,AQ964-158318,5.11.19,10.20.50.13,02:14:50:e9:8a:af,50,Office block,0,Server room,Under raised floor,KF-GW-001,2025-03-31
+KF-DOOR-001,Server room door,door_access,Security,Sentrix,AccessPoint R20 Reader,SE839-639167,6.12.35,10.20.60.11,02:14:6e:f0:a5:62,60,Office block,0,Server room,Server room,KF-SW-002,2019-03-12
+KF-CAM-001,Server room camera,ip_camera,Security,Opticore,OC-4K Dome,OP704-592307,3.12.12,10.20.60.12,02:14:3c:27:34:04,60,Office block,0,Server room,Server room,KF-SW-002,2022-02-12
+KF-SW-003,Engineering office switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE892-860110,2.10.14,10.20.10.16,02:14:de:26:32:73,10,Office block,1,Engineering office,Comms cabinet,KF-SW-001,2023-12-25
+KF-AP-001,Engineering office Wi-Fi AP 1,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE215-309687,2.6.37,10.20.10.17,02:14:f3:5e:0f:b4,10,Office block,1,Engineering office,Ceiling,KF-SW-003,2021-08-09
+KF-AP-002,Engineering office Wi-Fi AP 2,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE478-681587,1.8.25,10.20.10.18,02:14:80:3c:18:28,10,Office block,1,Engineering office,Ceiling,KF-SW-003,2023-04-13
+KF-GW-002,Engineering office IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY161-919631,4.5.23,10.20.10.19,02:14:4b:7e:f7:85,10,Office block,1,Engineering office,Comms cabinet,KF-SW-003,2019-09-16
+KF-WS-001,PC - Laura Grabowska,workstation,Computers,Novabyte,OfficeLine 5500,NO927-608957,4.0.30,10.20.30.11,02:14:d9:37:9d:17,30,Office block,1,Engineering office,Design studio,KF-SW-003,2019-03-04
+KF-WS-002,PC - Joanna Borowiec,workstation,Computers,Corelith,Vertex D7 Desktop,CO364-397389,4.7.17,10.20.30.12,02:14:0f:77:33:da,30,Office block,1,Engineering office,Design studio,KF-SW-003,2026-05-11
+KF-WS-003,PC - Tomasz Kruk,workstation,Computers,Corelith,Vertex D7 Desktop,CO976-970337,4.7.39,10.20.30.13,02:14:dc:f4:b1:d4,30,Office block,1,Engineering office,Design studio,KF-SW-003,2020-05-27
+KF-WS-004,PC - Katarzyna Quinn,workstation,Computers,Novabyte,OfficeLine 5500,NO934-460432,3.10.38,10.20.30.14,02:14:5b:a5:3a:3c,30,Office block,1,Engineering office,Design studio,KF-SW-003,2024-09-22
+KF-WS-005,PC - Joanna Malina,workstation,Computers,Novabyte,OfficeLine 5500,NO413-772200,2.9.33,10.20.30.15,02:14:22:e5:8e:13,30,Office block,1,Engineering office,Design studio,KF-SW-003,2022-06-25
+KF-WS-006,PC - Mia Borowiec,workstation,Computers,Corelith,Vertex D7 Desktop,CO181-699955,4.7.28,10.20.30.16,02:14:65:46:77:93,30,Office block,1,Engineering office,Design studio,KF-SW-003,2025-01-07
+KF-WS-007,PC - Liam Sadowska,workstation,Computers,Corelith,Vertex D7 Desktop,CO463-441598,5.0.20,10.20.30.17,02:14:5f:8e:9b:1f,30,Office block,1,Engineering office,Design studio,KF-SW-003,2020-12-24
+KF-WS-008,PC - Katarzyna Pietrzyk,workstation,Computers,Corelith,Vertex D7 Desktop,CO727-392672,5.7.27,10.20.30.18,02:14:ab:39:65:0a,30,Office block,1,Engineering office,Design studio,KF-SW-003,2026-02-01
+KF-WS-009,PC - Emilia Głowacka,workstation,Computers,Novabyte,OfficeLine 5500,NO855-440232,6.12.40,10.20.30.19,02:14:92:93:b8:42,30,Office block,1,Engineering office,Design studio,KF-SW-003,2019-05-17
+KF-WS-010,PC - Katarzyna Fairley,workstation,Computers,Corelith,Vertex D7 Desktop,CO344-148777,6.6.36,10.20.30.20,02:14:3b:9a:e5:3f,30,Office block,1,Engineering office,Design studio,KF-SW-003,2023-04-15
+KF-WS-011,PC - Katarzyna Sosna,workstation,Computers,Corelith,Vertex D7 Desktop,CO629-525206,3.7.8,10.20.30.21,02:14:c7:4f:de:8d,30,Office block,1,Engineering office,Design studio,KF-SW-003,2020-01-26
+KF-WS-012,PC - Paweł Borowiec,workstation,Computers,Novabyte,OfficeLine 5500,NO684-714995,2.7.5,10.20.30.22,02:14:d4:b7:cf:27,30,Office block,1,Engineering office,Design studio,KF-SW-003,2025-03-02
+KF-WS-013,PC - Ida Sadowska,workstation,Computers,Novabyte,OfficeLine 5500,NO106-535933,4.2.14,10.20.30.23,02:14:0e:da:45:8f,30,Office block,1,Engineering office,Design studio,KF-SW-003,2022-08-30
+KF-WS-014,PC - Dawid Malina,workstation,Computers,Corelith,Vertex D7 Desktop,CO584-789619,4.8.35,10.20.30.24,02:14:b5:32:44:a2,30,Office block,1,Engineering office,Design studio,KF-SW-003,2024-12-04
+KF-LT-001,Laptop - Joanna Jaworska,laptop,Computers,Novabyte,TravelPro X13,NO986-894620,6.0.23,10.20.30.25,02:14:4d:87:f8:20,30,Office block,1,Engineering office,Hot desk,KF-AP-001,2022-09-12
+KF-LT-002,Laptop - Oskar Thorne,laptop,Computers,Corelith,AirBook 14 G3,CO110-311690,3.3.23,10.20.30.26,02:14:35:5f:b8:ba,30,Office block,1,Engineering office,Hot desk,KF-AP-002,2025-03-25
+KF-LT-003,Laptop - Tomasz Sikora,laptop,Computers,Novabyte,TravelPro X13,NO908-372895,2.6.12,10.20.30.27,02:14:8e:73:5a:ba,30,Office block,1,Engineering office,Hot desk,KF-AP-002,2024-02-12
+KF-LT-004,Laptop - Igor Pietrzyk,laptop,Computers,Corelith,AirBook 14 G3,CO529-461884,5.12.18,10.20.30.28,02:14:5a:5f:fb:31,30,Office block,1,Engineering office,Hot desk,KF-AP-001,2023-11-15
+KF-LT-005,Laptop - Ida Kruk,laptop,Computers,Novabyte,TravelPro X13,NO347-548622,1.5.10,10.20.30.29,02:14:2f:32:e1:01,30,Office block,1,Engineering office,Hot desk,KF-AP-001,2024-03-20
+KF-LT-006,Laptop - Elena Quinn,laptop,Computers,Corelith,AirBook 14 G3,CO852-467365,2.10.31,10.20.30.30,02:14:a5:60:f0:8d,30,Office block,1,Engineering office,Hot desk,KF-AP-002,2022-05-23
+KF-LT-007,Laptop - Jakub Borowiec,laptop,Computers,Corelith,AirBook 14 G3,CO380-504000,1.2.7,10.20.30.31,02:14:cd:ba:23:e4,30,Office block,1,Engineering office,Hot desk,KF-AP-001,2021-08-14
+KF-LT-008,Laptop - Anna Zielińska,laptop,Computers,Novabyte,TravelPro X13,NO659-990971,2.9.14,10.20.30.32,02:14:99:9a:47:97,30,Office block,1,Engineering office,Hot desk,KF-AP-002,2021-12-24
+KF-PRN-001,Office printer,printer,Printers,Printora,P-MFC 4520 Color MFP,PR426-295077,6.12.21,10.20.40.11,02:14:22:88:e3:98,40,Office block,1,Engineering office,Print corner,KF-SW-003,2020-12-11
+KF-PRN-002,A0 plotter,printer,Printers,Printora,P-MFC 4520 Color MFP,PR474-480622,5.8.32,10.20.40.12,02:14:93:12:8e:9a,40,Office block,1,Engineering office,Print corner,KF-SW-003,2025-05-24
+KF-RAD-001,Office radiator 1,radiator,Climate,Calderra,SmartValve TRV-2,CA729-140624,4.7.23,10.20.50.14,02:14:85:09:95:81,50,Office block,1,Engineering office,Design studio,KF-GW-002,2019-12-09
+KF-RAD-002,Office radiator 2,radiator,Climate,Calderra,SmartValve TRV-2,CA502-629324,4.2.17,10.20.50.15,02:14:ec:3d:07:a2,50,Office block,1,Engineering office,Design studio,KF-GW-002,2023-03-19
+KF-RAD-003,Office radiator 3,radiator,Climate,Calderra,SmartValve TRV-2,CA562-667914,5.0.25,10.20.50.16,02:14:c8:0d:5c:40,50,Office block,1,Engineering office,Design studio,KF-GW-002,2025-07-31
+KF-RAD-004,Office radiator 4,radiator,Climate,Calderra,SmartValve TRV-2,CA635-474118,5.8.10,10.20.50.17,02:14:fa:82:27:5a,50,Office block,1,Engineering office,Design studio,KF-GW-002,2026-01-21
+KF-RAD-005,Office radiator 5,radiator,Climate,Calderra,SmartValve TRV-2,CA964-589418,2.11.22,10.20.50.18,02:14:55:2f:cb:d2,50,Office block,1,Engineering office,Design studio,KF-GW-002,2020-03-09
+KF-RAD-006,Office radiator 6,radiator,Climate,Calderra,SmartValve TRV-2,CA546-656939,4.2.10,10.20.50.19,02:14:07:36:86:bd,50,Office block,1,Engineering office,Design studio,KF-GW-002,2022-03-31
+KF-RAD-007,Office radiator 7,radiator,Climate,Calderra,SmartValve TRV-2,CA379-235594,6.0.33,10.20.50.20,02:14:ce:9e:ae:65,50,Office block,1,Engineering office,Meeting room,KF-GW-002,2020-10-01
+KF-RAD-008,Office radiator 8,radiator,Climate,Calderra,SmartValve TRV-2,CA262-106077,5.6.27,10.20.50.21,02:14:07:d4:35:1f,50,Office block,1,Engineering office,Meeting room,KF-GW-002,2021-11-24
+KF-LGT-001,Office lights row 1,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU542-919650,5.3.21,10.20.50.22,02:14:4b:11:26:f6,50,Office block,1,Engineering office,Design studio,KF-SW-003,2021-12-29
+KF-LGT-002,Office lights row 2,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU183-638358,2.8.39,10.20.50.23,02:14:0a:36:0b:e2,50,Office block,1,Engineering office,Design studio,KF-SW-003,2021-06-11
+KF-LGT-003,Office lights row 3,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU768-719362,1.7.25,10.20.50.24,02:14:06:ef:1c:86,50,Office block,1,Engineering office,Design studio,KF-SW-003,2022-12-15
+KF-LGT-004,Office lights row 4,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU472-231565,5.0.28,10.20.50.25,02:14:b8:87:3b:5f,50,Office block,1,Engineering office,Design studio,KF-SW-003,2023-06-27
+KF-LGT-005,Office lights row 5,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU307-171297,4.1.30,10.20.50.26,02:14:29:01:26:77,50,Office block,1,Engineering office,Design studio,KF-SW-003,2024-12-30
+KF-LGT-006,Office lights row 6,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU465-900525,1.10.24,10.20.50.27,02:14:5e:97:e2:24,50,Office block,1,Engineering office,Design studio,KF-SW-003,2021-01-08
+KF-MTG-001,Meeting room 'Gear' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI903-796580,1.6.0,10.20.50.28,02:14:f8:fc:d2:36,50,Office block,1,Engineering office,Meeting room Gear,KF-SW-003,2020-01-07
+KF-MTG-002,Meeting room 'Piston' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI697-850259,2.7.26,10.20.50.29,02:14:70:66:b3:0d,50,Office block,1,Engineering office,Meeting room Piston,KF-SW-003,2025-09-16
+KF-MTG-003,Meeting room 'Turbine' display,meeting_display,Amenities,Visiora,RoomView 65 Touch,VI962-475272,6.10.37,10.20.50.30,02:14:a7:6a:bf:a9,50,Office block,1,Engineering office,Meeting room Turbine,KF-SW-003,2019-10-10
+KF-AQ-001,Design studio air quality,air_quality,Sensors,Sentrix,AirSense Q3,SE551-698094,4.9.34,10.20.50.31,02:14:aa:89:be:df,50,Office block,1,Engineering office,Design studio,KF-GW-002,2024-11-24
+KF-COF-001,Office coffee machine,coffee_machine,Amenities,Brewmatic,BaristaPro 900,BR647-930236,6.3.8,10.20.50.32,02:14:0a:15:72:aa,50,Office block,1,Engineering office,Kitchen,KF-SW-003,2024-03-08
+KF-FRG-001,Office kitchen fridge,smart_cooler,Refrigeration,Kryovale,ChillCab KC-300,KR109-299223,2.7.21,10.20.50.33,02:14:17:35:e9:b7,50,Office block,1,Engineering office,Kitchen,KF-SW-003,2025-11-10
+KF-TMP-001,Office kitchen fridge - independent probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE168-853142,5.0.16,10.20.50.34,02:14:f6:00:f9:f0,50,Office block,1,Engineering office,Kitchen,KF-GW-002,2020-10-01
+KF-THS-001,Office zone thermostat,thermostat,Climate,Calderra,Zone Pro T5,CA829-924690,2.3.29,10.20.50.35,02:14:a2:52:b0:43,50,Office block,1,Engineering office,Corridor,KF-SW-003,2019-01-13
+KF-SMK-001,Office smoke detector 1,smoke_detector,Safety,Fumora,FD-200 Optical,FU226-364116,6.3.28,10.20.50.36,02:14:db:a1:ea:52,50,Office block,1,Engineering office,Ceiling,KF-GW-002,2020-11-01
+KF-SMK-002,Office smoke detector 2,smoke_detector,Safety,Fumora,FD-200 Optical,FU623-473072,6.9.38,10.20.50.37,02:14:d5:60:a0:fa,50,Office block,1,Engineering office,Ceiling,KF-GW-002,2020-04-23
+KF-DOOR-002,Office entrance,door_access,Security,Sentrix,AccessPoint R20 Reader,SE740-550591,5.8.13,10.20.60.13,02:14:3c:76:73:c2,60,Office block,1,Engineering office,Reception,KF-SW-003,2021-11-02
+KF-SW-004,Production hall switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE376-337236,2.3.21,10.20.10.20,02:14:29:50:af:dd,10,Production hall,0,Production hall,Comms cabinet,KF-SW-001,2025-05-23
+KF-AP-003,Production hall Wi-Fi AP 1,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE368-841150,3.6.23,10.20.10.21,02:14:8e:06:5e:2c,10,Production hall,0,Production hall,Ceiling,KF-SW-004,2020-07-18
+KF-AP-004,Production hall Wi-Fi AP 2,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE384-552425,3.2.23,10.20.10.22,02:14:ea:81:82:b1,10,Production hall,0,Production hall,Ceiling,KF-SW-004,2019-12-17
+KF-AP-005,Production hall Wi-Fi AP 3,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE416-658846,6.8.35,10.20.10.23,02:14:0b:e4:0d:02,10,Production hall,0,Production hall,Ceiling,KF-SW-004,2024-07-03
+KF-GW-003,Production hall IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY635-942042,5.8.13,10.20.10.24,02:14:62:58:09:ab,10,Production hall,0,Production hall,Comms cabinet,KF-SW-004,2019-10-15
+KF-CNC-001,CNC machining centre 1,cnc_machine,Production,Machtor,VMC-850 5-Axis,MA743-974598,5.6.33,10.20.70.11,02:14:86:d5:c1:77,70,Production hall,0,Production hall,Cell 1,KF-SW-004,2020-03-13
+KF-CNC-002,CNC machining centre 2,cnc_machine,Production,Machtor,VMC-850 5-Axis,MA959-881412,1.7.19,10.20.70.12,02:14:a0:48:52:10,70,Production hall,0,Production hall,Cell 1,KF-SW-004,2022-05-12
+KF-CNC-003,CNC machining centre 3,cnc_machine,Production,Machtor,VMC-850 5-Axis,MA481-718218,2.5.12,10.20.70.13,02:14:e3:b1:93:a1,70,Production hall,0,Production hall,Cell 2,KF-SW-004,2020-03-23
+KF-CNC-004,CNC machining centre 4,cnc_machine,Production,Machtor,VMC-850 5-Axis,MA792-380025,3.2.40,10.20.70.14,02:14:89:64:78:8d,70,Production hall,0,Production hall,Cell 2,KF-SW-004,2025-06-02
+KF-CNC-005,CNC machining centre 5,cnc_machine,Production,Machtor,VMC-850 5-Axis,MA560-163062,3.2.1,10.20.70.15,02:14:58:24:ac:be,70,Production hall,0,Production hall,Cell 3,KF-SW-004,2021-09-11
+KF-CNC-006,CNC machining centre 6,cnc_machine,Production,Machtor,VMC-850 5-Axis,MA774-107009,2.4.0,10.20.70.16,02:14:97:e0:43:14,70,Production hall,0,Production hall,Cell 3,KF-SW-004,2020-12-25
+KF-LSR-001,Fiber laser cutter,laser_cutter,Production,Photonix,PX-3015 Fiber 6 kW,PH477-640982,4.1.28,10.20.70.17,02:14:2b:49:f2:05,70,Production hall,0,Production hall,Sheet metal,KF-SW-004,2020-09-15
+KF-ROB-001,Robot cell 1,robot_arm,Automation,Kinetra,KR-10 Cobot,KI468-695975,4.5.23,10.20.70.18,02:14:75:b5:b4:8b,70,Production hall,0,Production hall,Cell 1,KF-SW-004,2021-10-13
+KF-ROB-002,Robot cell 2,robot_arm,Automation,Kinetra,KR-10 Cobot,KI891-597279,4.3.23,10.20.70.19,02:14:ac:f5:9c:dd,70,Production hall,0,Production hall,Cell 1,KF-SW-004,2021-06-29
+KF-ROB-003,Robot cell 3,robot_arm,Automation,Kinetra,KR-10 Cobot,KI757-270657,5.6.0,10.20.70.20,02:14:41:42:3f:0e,70,Production hall,0,Production hall,Cell 2,KF-SW-004,2022-06-21
+KF-ROB-004,Robot cell 4,robot_arm,Automation,Kinetra,KR-10 Cobot,KI997-668563,4.9.39,10.20.70.21,02:14:07:cb:33:48,70,Production hall,0,Production hall,Cell 2,KF-SW-004,2021-10-31
+KF-PLC-001,Line 1 PLC,plc,Automation,Automax,AX-1500 CPU,AU540-267990,6.7.10,10.20.70.22,02:14:75:81:a3:a1,70,Production hall,0,Production hall,Control cabinet 1,KF-SW-004,2022-08-13
+KF-PLC-002,Line 2 PLC,plc,Automation,Automax,AX-1500 CPU,AU530-768396,5.5.18,10.20.70.23,02:14:b9:43:7d:b2,70,Production hall,0,Production hall,Control cabinet 2,KF-SW-004,2019-05-04
+KF-PLC-003,Line 3 PLC,plc,Automation,Automax,AX-1500 CPU,AU849-284355,2.10.30,10.20.70.24,02:14:f4:5f:2e:48,70,Production hall,0,Production hall,Control cabinet 3,KF-SW-004,2020-11-04
+KF-PLC-004,Line 4 PLC,plc,Automation,Automax,AX-1500 CPU,AU352-467474,1.6.40,10.20.70.25,02:14:63:c8:a1:e4,70,Production hall,0,Production hall,Control cabinet 4,KF-SW-004,2025-03-24
+KF-CMP-001,Air compressor 1,air_compressor,Utilities,Pneumacore,PC-37 VSD,PN749-561902,3.1.25,10.20.70.26,02:14:06:d0:0e:a1,70,Production hall,0,Production hall,Compressor room,KF-SW-004,2021-12-02
+KF-CMP-002,Air compressor 2,air_compressor,Utilities,Pneumacore,PC-37 VSD,PN199-910040,3.2.5,10.20.70.27,02:14:b2:0a:52:2a,70,Production hall,0,Production hall,Compressor room,KF-SW-004,2020-12-01
+KF-LBL-001,Production label printer 1,label_printer,Printers,Tagwave,TL-410 Thermal Label,TA655-162646,4.5.20,10.20.40.13,02:14:df:e9:5b:00,40,Production hall,0,Production hall,Cell 1,KF-SW-004,2020-02-10
+KF-LBL-002,Production label printer 2,label_printer,Printers,Tagwave,TL-410 Thermal Label,TA288-335910,3.0.34,10.20.40.14,02:14:d7:12:9f:71,40,Production hall,0,Production hall,Cell 2,KF-SW-004,2021-03-07
+KF-LBL-003,Production label printer 3,label_printer,Printers,Tagwave,TL-410 Thermal Label,TA578-197879,1.12.1,10.20.40.15,02:14:ca:85:0e:77,40,Production hall,0,Production hall,Cell 3,KF-SW-004,2019-09-11
+KF-TMP-002,Hall temperature sensor 1,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE109-675047,6.11.6,10.20.50.38,02:14:e6:e1:dd:b5,50,Production hall,0,Production hall,Cell 1,KF-GW-003,2019-04-17
+KF-TMP-003,Hall temperature sensor 2,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE112-482820,6.2.11,10.20.50.39,02:14:b6:43:bf:62,50,Production hall,0,Production hall,Cell 2,KF-GW-003,2020-11-12
+KF-TMP-004,Hall temperature sensor 3,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE379-493326,2.1.34,10.20.50.40,02:14:a3:a3:62:ab,50,Production hall,0,Production hall,Cell 3,KF-GW-003,2021-02-28
+KF-TMP-005,Hall temperature sensor 4,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE306-918294,3.5.30,10.20.50.41,02:14:1b:17:d5:78,50,Production hall,0,Production hall,Cell 4,KF-GW-003,2022-07-11
+KF-CAM-002,Production hall camera 1,ip_camera,Security,Opticore,OC-4K Dome,OP385-584668,2.9.24,10.20.60.14,02:14:c3:ca:5e:ed,60,Production hall,0,Production hall,Cell 1,KF-SW-004,2025-09-25
+KF-CAM-003,Production hall camera 2,ip_camera,Security,Opticore,OC-4K Dome,OP456-958564,6.9.3,10.20.60.15,02:14:3f:a7:c0:92,60,Production hall,0,Production hall,Cell 2,KF-SW-004,2020-03-13
+KF-CAM-004,Production hall camera 3,ip_camera,Security,Opticore,OC-4K Dome,OP426-485860,6.6.17,10.20.60.16,02:14:da:cb:50:6e,60,Production hall,0,Production hall,Cell 3,KF-SW-004,2020-01-14
+KF-CAM-005,Production hall camera 4,ip_camera,Security,Opticore,OC-4K Dome,OP357-471804,3.8.21,10.20.60.17,02:14:5e:2b:87:83,60,Production hall,0,Production hall,Cell 1,KF-SW-004,2025-06-29
+KF-CAM-006,Production hall camera 5,ip_camera,Security,Opticore,OC-4K Dome,OP429-695175,3.3.8,10.20.60.18,02:14:55:e3:f5:d4,60,Production hall,0,Production hall,Cell 2,KF-SW-004,2023-08-09
+KF-CAM-007,Production hall camera 6,ip_camera,Security,Opticore,OC-4K Dome,OP404-236071,5.4.18,10.20.60.19,02:14:ef:26:73:a7,60,Production hall,0,Production hall,Cell 3,KF-SW-004,2019-10-16
+KF-SMK-003,Hall smoke detector 1,smoke_detector,Safety,Fumora,FD-200 Optical,FU154-790325,2.2.14,10.20.50.42,02:14:f7:77:cf:a8,50,Production hall,0,Production hall,Cell 1,KF-GW-003,2024-08-05
+KF-SMK-004,Hall smoke detector 2,smoke_detector,Safety,Fumora,FD-200 Optical,FU836-820953,3.11.35,10.20.50.43,02:14:6b:fa:fd:2c,50,Production hall,0,Production hall,Cell 2,KF-GW-003,2025-01-17
+KF-SMK-005,Hall smoke detector 3,smoke_detector,Safety,Fumora,FD-200 Optical,FU333-463509,3.6.12,10.20.50.44,02:14:9d:af:fd:f6,50,Production hall,0,Production hall,Cell 3,KF-GW-003,2025-03-14
+KF-SMK-006,Hall smoke detector 4,smoke_detector,Safety,Fumora,FD-200 Optical,FU761-404079,1.12.15,10.20.50.45,02:14:e6:f8:c4:7a,50,Production hall,0,Production hall,Cell 4,KF-GW-003,2020-09-24
+KF-LGT-007,High-bay lights row 1,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU169-965299,1.8.22,10.20.50.46,02:14:ee:51:94:34,50,Production hall,0,Production hall,Cell 1,KF-SW-004,2020-04-28
+KF-LGT-008,High-bay lights row 2,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU669-906583,4.6.13,10.20.50.47,02:14:4d:d6:6e:66,50,Production hall,0,Production hall,Cell 1,KF-SW-004,2020-10-31
+KF-LGT-009,High-bay lights row 3,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU858-895690,5.5.4,10.20.50.48,02:14:4c:c2:61:96,50,Production hall,0,Production hall,Cell 2,KF-SW-004,2022-09-27
+KF-LGT-010,High-bay lights row 4,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU945-933876,5.3.4,10.20.50.49,02:14:79:55:db:f2,50,Production hall,0,Production hall,Cell 2,KF-SW-004,2021-01-29
+KF-LGT-011,High-bay lights row 5,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU599-552380,3.6.21,10.20.50.50,02:14:aa:5c:b9:18,50,Production hall,0,Production hall,Cell 3,KF-SW-004,2020-08-25
+KF-LGT-012,High-bay lights row 6,smart_light,Lighting,Lumora,LinearLED Pro DALI,LU522-332726,5.12.3,10.20.50.51,02:14:5d:94:7e:3d,50,Production hall,0,Production hall,Cell 3,KF-SW-004,2019-12-28
+KF-AHU-001,Production hall ventilation,hvac_unit,Climate,Airvana,AHU-Compact 6000,AI380-906757,3.7.13,10.20.50.52,02:14:88:7f:3b:87,50,Production hall,0,Production hall,Roof,KF-SW-004,2025-11-12
+KF-EVC-001,Forklift charger 1,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH714-825879,1.0.36,10.20.20.27,02:14:65:c5:68:ad,20,Production hall,0,Production hall,Charging bay,KF-SW-004,2023-07-25
+KF-EVC-002,Forklift charger 2,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH537-818337,3.2.16,10.20.20.28,02:14:b7:11:cc:a4,20,Production hall,0,Production hall,Charging bay,KF-SW-004,2025-02-10
+KF-EVC-003,Forklift charger 3,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH573-955289,4.5.0,10.20.20.29,02:14:f0:7e:36:d4,20,Production hall,0,Production hall,Charging bay,KF-SW-004,2024-03-24
+KF-DOOR-003,Hall loading gate,door_access,Security,Sentrix,AccessPoint R20 Reader,SE281-795436,5.0.30,10.20.60.20,02:14:f0:db:60:91,60,Production hall,0,Production hall,Loading bay,KF-SW-004,2023-01-01
+KF-WS-015,PC - Laura Orzeł,workstation,Computers,Corelith,Vertex D7 Desktop,CO678-384755,1.6.23,10.20.30.33,02:14:9a:75:5a:ba,30,Production hall,0,Production hall,Shift office,KF-SW-004,2025-08-10
+KF-WS-016,PC - Julia Fairley,workstation,Computers,Corelith,Vertex D7 Desktop,CO205-265724,1.8.36,10.20.30.34,02:14:18:5b:f2:50,30,Production hall,0,Production hall,Shift office,KF-SW-004,2023-04-10
+KF-SW-005,Prototype lab switch,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE776-157016,6.11.3,10.20.10.25,02:14:0f:00:21:2a,10,Office block,0,Prototype lab,Comms cabinet,KF-SW-001,2020-09-11
+KF-AP-006,Prototype lab Wi-Fi AP 1,access_point,Network,Netvalt,NV-AX6 Wi-Fi 6 AP,NE867-972552,5.11.12,10.20.10.26,02:14:52:e4:f6:92,10,Office block,0,Prototype lab,Ceiling,KF-SW-005,2026-04-22
+KF-GW-004,Prototype lab IoT gateway,iot_gateway,Network,Zygonet,ZG-Hub 3 Zigbee/LoRa,ZY424-405739,3.3.18,10.20.10.27,02:14:2c:66:fe:e3,10,Office block,0,Prototype lab,Comms cabinet,KF-SW-005,2021-06-14
+KF-P3D-001,3D printer 1,printer_3d,Production,Layerforge,LF-Pro 400,LA867-809115,5.7.12,10.20.70.28,02:14:22:66:7e:72,70,Office block,0,Prototype lab,Print farm,KF-SW-005,2021-01-18
+KF-P3D-002,3D printer 2,printer_3d,Production,Layerforge,LF-Pro 400,LA115-890295,4.0.18,10.20.70.29,02:14:2f:4b:d6:44,70,Office block,0,Prototype lab,Print farm,KF-SW-005,2025-04-01
+KF-P3D-003,3D printer 3,printer_3d,Production,Layerforge,LF-Pro 400,LA128-161880,5.7.18,10.20.70.30,02:14:d5:1f:dd:5d,70,Office block,0,Prototype lab,Print farm,KF-SW-005,2026-04-10
+KF-P3D-004,3D printer 4,printer_3d,Production,Layerforge,LF-Pro 400,LA743-441671,4.7.2,10.20.70.31,02:14:af:e1:ec:e4,70,Office block,0,Prototype lab,Print farm,KF-SW-005,2023-03-24
+KF-P3D-005,3D printer 5,printer_3d,Production,Layerforge,LF-Pro 400,LA916-767144,1.11.30,10.20.70.32,02:14:ce:4e:23:52,70,Office block,0,Prototype lab,Print farm,KF-SW-005,2024-02-20
+KF-P3D-006,3D printer 6,printer_3d,Production,Layerforge,LF-Pro 400,LA570-999619,4.3.8,10.20.70.33,02:14:99:29:74:c8,70,Office block,0,Prototype lab,Print farm,KF-SW-005,2025-06-17
+KF-FRG-002,Adhesive & resin fridge,smart_cooler,Refrigeration,Thermaxis,CoolSense CX-400,TH495-174968,4.5.34,10.20.50.53,02:14:b9:91:92:a8,50,Office block,0,Prototype lab,Materials store,KF-SW-005,2023-04-25
+KF-TMP-006,Adhesive & resin fridge - independent probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE192-286106,2.11.28,10.20.50.54,02:14:5a:a5:72:78,50,Office block,0,Prototype lab,Materials store,KF-GW-004,2022-07-01
+KF-WS-017,PC - Sofia Halden,workstation,Computers,Novabyte,OfficeLine 5500,NO384-575879,1.7.12,10.20.30.35,02:14:d3:11:50:6a,30,Office block,0,Prototype lab,Lab bench,KF-SW-005,2024-03-11
+KF-WS-018,PC - Elena Lis,workstation,Computers,Novabyte,OfficeLine 5500,NO433-443721,4.10.22,10.20.30.36,02:14:4a:ca:38:e5,30,Office block,0,Prototype lab,Lab bench,KF-SW-005,2020-10-18
+KF-AQ-002,Print farm air quality,air_quality,Sensors,Sentrix,AirSense Q3,SE566-738122,1.10.0,10.20.50.55,02:14:d7:46:4e:06,50,Office block,0,Prototype lab,Print farm,KF-GW-004,2020-12-06
+KF-SMK-007,Lab smoke detector,smoke_detector,Safety,Fumora,FD-200 Optical,FU983-124051,4.8.25,10.20.50.56,02:14:9e:97:8d:e5,50,Office block,0,Prototype lab,Print farm,KF-GW-004,2024-05-22
+KF-DOOR-004,Prototype lab door,door_access,Security,Sentrix,AccessPoint R20 Reader,SE264-998065,4.5.24,10.20.60.21,02:14:cc:eb:2e:6b,60,Office block,0,Prototype lab,Lab,KF-SW-005,2020-06-12

@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-003",
+  "name": "Laptop - Anna Marlow",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO149-760342",
+  "firmware": "2.9.40",
+  "mac": "02:0a:79:f7:2a:3e",
+  "ip": "10.10.30.23",
+  "vlan": 30,
+  "uplink": "BO-AP-002",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Hot desk"
+  },
+  "installed": "2021-10-15",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS003",
+    "user": "Anna Marlow",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.79,
+    "leave": 15.89
+  }
+}

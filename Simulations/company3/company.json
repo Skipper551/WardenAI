@@ -1,0 +1,943 @@
+{
+  "name": "St. Aurelia Regional Hospital",
+  "legal_name": "St. Aurelia Regional Hospital (fictional public hospital)",
+  "industry": "Healthcare - hospital",
+  "tagline": "ED, ICU, two wards, radiology, lab, pharmacy - medical devices, cold chain and critical power",
+  "description": "Fictional 40-bed hospital. All patients are fake IDs, all devices are simulated - NOT real medical equipment.",
+  "address": {
+    "street": "ul. Nieistniejąca 1",
+    "city": "Gdańsk",
+    "country": "Poland",
+    "note": "fictional address"
+  },
+  "founded": 1974,
+  "employees": 160,
+  "schedule": "24x7",
+  "indoor_c": 22.0,
+  "server_room_c": 22.0,
+  "network": {
+    "cidr": "10.30.0.0/16",
+    "domain": "st-aurelia.lan",
+    "wan_ip": "198.51.100.30"
+  },
+  "dashboard_port": 8003,
+  "console_port": 2303,
+  "chaos": 3,
+  "telemetry_interval_s": 300,
+  "outage_rate_h": 0.02,
+  "id": "company3",
+  "people": [
+    {
+      "name": "Katarzyna Malina",
+      "badge": "35546",
+      "role": "Nurse"
+    },
+    {
+      "name": "Olga Orzeł",
+      "badge": "77668",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Zofia Kruk",
+      "badge": "71978",
+      "role": "IT admin"
+    },
+    {
+      "name": "Marek Krzak",
+      "badge": "79277",
+      "role": "Administration"
+    },
+    {
+      "name": "Katarzyna Sikora",
+      "badge": "25919",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Ewa Głowacka",
+      "badge": "47998",
+      "role": "Physician"
+    },
+    {
+      "name": "Helena Krzak",
+      "badge": "15040",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Krzysztof Wilk",
+      "badge": "29478",
+      "role": "Nurse"
+    },
+    {
+      "name": "Krzysztof Orzeł",
+      "badge": "48503",
+      "role": "Nurse"
+    },
+    {
+      "name": "Adam Ashby",
+      "badge": "78651",
+      "role": "Security"
+    },
+    {
+      "name": "Olga Pietrzyk",
+      "badge": "42677",
+      "role": "Physician"
+    },
+    {
+      "name": "Bartosz Quinn",
+      "badge": "46086",
+      "role": "Security"
+    },
+    {
+      "name": "Ewa Vance",
+      "badge": "56192",
+      "role": "Nurse"
+    },
+    {
+      "name": "Sofia Lis",
+      "badge": "45444",
+      "role": "Administration"
+    },
+    {
+      "name": "Ewa Quinn",
+      "badge": "26124",
+      "role": "Security"
+    },
+    {
+      "name": "Paweł Głowacka",
+      "badge": "22269",
+      "role": "Nurse"
+    },
+    {
+      "name": "Laura Wrona",
+      "badge": "52279",
+      "role": "IT admin"
+    },
+    {
+      "name": "Adam Fairley",
+      "badge": "31759",
+      "role": "Security"
+    },
+    {
+      "name": "Magdalena Halden",
+      "badge": "66498",
+      "role": "Physician"
+    },
+    {
+      "name": "Agnieszka Wilk",
+      "badge": "27677",
+      "role": "Nurse"
+    },
+    {
+      "name": "Olga Borowiec",
+      "badge": "95548",
+      "role": "Security"
+    },
+    {
+      "name": "Piotr Sikora",
+      "badge": "77337",
+      "role": "Security"
+    },
+    {
+      "name": "Anna Krzak",
+      "badge": "80156",
+      "role": "Physician"
+    },
+    {
+      "name": "Magdalena Krzak",
+      "badge": "35341",
+      "role": "Administration"
+    },
+    {
+      "name": "Paweł Mróz",
+      "badge": "59385",
+      "role": "Physician"
+    },
+    {
+      "name": "Sofia Pietrzyk",
+      "badge": "30184",
+      "role": "IT admin"
+    },
+    {
+      "name": "Paweł Grabowska",
+      "badge": "85738",
+      "role": "Nurse"
+    },
+    {
+      "name": "Magdalena Głowacka",
+      "badge": "63864",
+      "role": "Nurse"
+    },
+    {
+      "name": "Krzysztof Pietrzyk",
+      "badge": "69060",
+      "role": "Security"
+    },
+    {
+      "name": "Ida Pietrzyk",
+      "badge": "65167",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Katarzyna Głowacka",
+      "badge": "96145",
+      "role": "Porter"
+    },
+    {
+      "name": "Helena Nowicki",
+      "badge": "79316",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Igor Kruk",
+      "badge": "20202",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Oskar Fairley",
+      "badge": "76083",
+      "role": "Nurse"
+    },
+    {
+      "name": "Marta Wierzba",
+      "badge": "82924",
+      "role": "Porter"
+    },
+    {
+      "name": "Lucas Grabowska",
+      "badge": "21171",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Michał Sadowska",
+      "badge": "54594",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Filip Grabowska",
+      "badge": "40790",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Oskar Vance",
+      "badge": "44958",
+      "role": "Physician"
+    },
+    {
+      "name": "Olga Malina",
+      "badge": "53800",
+      "role": "Security"
+    },
+    {
+      "name": "Julia Pietrzyk",
+      "badge": "30379",
+      "role": "Administration"
+    },
+    {
+      "name": "Marta Krzak",
+      "badge": "61507",
+      "role": "Administration"
+    },
+    {
+      "name": "Piotr Sadowska",
+      "badge": "12704",
+      "role": "Security"
+    },
+    {
+      "name": "Marek Ashby",
+      "badge": "43595",
+      "role": "Security"
+    },
+    {
+      "name": "Bartosz Sikora",
+      "badge": "13430",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Laura Vance",
+      "badge": "35592",
+      "role": "Physician"
+    },
+    {
+      "name": "Kamil Lis",
+      "badge": "44867",
+      "role": "Administration"
+    },
+    {
+      "name": "Paweł Sosna",
+      "badge": "51619",
+      "role": "Nurse"
+    },
+    {
+      "name": "Zofia Mróz",
+      "badge": "72053",
+      "role": "Security"
+    },
+    {
+      "name": "Bartosz Pietrzyk",
+      "badge": "57523",
+      "role": "Nurse"
+    },
+    {
+      "name": "Dawid Ashby",
+      "badge": "54640",
+      "role": "Administration"
+    },
+    {
+      "name": "Paweł Thorne",
+      "badge": "85004",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Magdalena Nowicki",
+      "badge": "16236",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Sofia Fairley",
+      "badge": "53111",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Elena Brook",
+      "badge": "81852",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Emilia Thorne",
+      "badge": "19879",
+      "role": "Porter"
+    },
+    {
+      "name": "Kamil Thorne",
+      "badge": "49712",
+      "role": "Nurse"
+    },
+    {
+      "name": "Igor Brook",
+      "badge": "70980",
+      "role": "Porter"
+    },
+    {
+      "name": "Noah Quinn",
+      "badge": "27680",
+      "role": "Security"
+    },
+    {
+      "name": "Michał Halden",
+      "badge": "78368",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Anna Halden",
+      "badge": "23262",
+      "role": "Porter"
+    },
+    {
+      "name": "Paweł Kowal",
+      "badge": "24600",
+      "role": "Porter"
+    },
+    {
+      "name": "Szymon Orzeł",
+      "badge": "97462",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Filip Nowicki",
+      "badge": "19867",
+      "role": "Nurse"
+    },
+    {
+      "name": "Bartosz Brzoza",
+      "badge": "26629",
+      "role": "Nurse"
+    },
+    {
+      "name": "Igor Thorne",
+      "badge": "61310",
+      "role": "Security"
+    },
+    {
+      "name": "Marta Nowicki",
+      "badge": "77438",
+      "role": "Security"
+    },
+    {
+      "name": "Emilia Grabowska",
+      "badge": "74203",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Magdalena Sikora",
+      "badge": "12904",
+      "role": "Nurse"
+    },
+    {
+      "name": "Jakub Wilk",
+      "badge": "28597",
+      "role": "Nurse"
+    },
+    {
+      "name": "Michał Mróz",
+      "badge": "91813",
+      "role": "Security"
+    },
+    {
+      "name": "Krzysztof Borowiec",
+      "badge": "22770",
+      "role": "Nurse"
+    },
+    {
+      "name": "Bartosz Krzak",
+      "badge": "91862",
+      "role": "IT admin"
+    },
+    {
+      "name": "Kamil Kruk",
+      "badge": "87859",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Paweł Borowiec",
+      "badge": "56707",
+      "role": "Porter"
+    },
+    {
+      "name": "Laura Thorne",
+      "badge": "93415",
+      "role": "Nurse"
+    },
+    {
+      "name": "Emilia Sosna",
+      "badge": "57648",
+      "role": "IT admin"
+    },
+    {
+      "name": "Ida Borowiec",
+      "badge": "52458",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Ida Brzoza",
+      "badge": "30563",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Noah Grabowska",
+      "badge": "57326",
+      "role": "Security"
+    },
+    {
+      "name": "Ida Fairley",
+      "badge": "60155",
+      "role": "IT admin"
+    },
+    {
+      "name": "Julia Wrona",
+      "badge": "55365",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Lucas Sosna",
+      "badge": "92918",
+      "role": "Nurse"
+    },
+    {
+      "name": "Liam Quinn",
+      "badge": "27330",
+      "role": "Administration"
+    },
+    {
+      "name": "Krzysztof Wrona",
+      "badge": "53427",
+      "role": "Porter"
+    },
+    {
+      "name": "Agnieszka Thorne",
+      "badge": "65463",
+      "role": "Nurse"
+    },
+    {
+      "name": "Kamil Quinn",
+      "badge": "21823",
+      "role": "Nurse"
+    },
+    {
+      "name": "Paweł Sikora",
+      "badge": "99665",
+      "role": "Administration"
+    },
+    {
+      "name": "Tomasz Malina",
+      "badge": "56055",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Julia Sosna",
+      "badge": "23443",
+      "role": "Nurse"
+    },
+    {
+      "name": "Liam Pietrzyk",
+      "badge": "87923",
+      "role": "Nurse"
+    },
+    {
+      "name": "Julia Quinn",
+      "badge": "32746",
+      "role": "IT admin"
+    },
+    {
+      "name": "Oskar Marlow",
+      "badge": "45836",
+      "role": "Security"
+    },
+    {
+      "name": "Marta Marlow",
+      "badge": "60064",
+      "role": "Physician"
+    },
+    {
+      "name": "Oskar Grabowska",
+      "badge": "43976",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Michał Krzak",
+      "badge": "33828",
+      "role": "Physician"
+    },
+    {
+      "name": "Elena Vance",
+      "badge": "10237",
+      "role": "Administration"
+    },
+    {
+      "name": "Dawid Grabowska",
+      "badge": "14874",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Helena Brzoza",
+      "badge": "12368",
+      "role": "Physician"
+    },
+    {
+      "name": "Magdalena Ashby",
+      "badge": "25697",
+      "role": "Physician"
+    },
+    {
+      "name": "Sofia Krzak",
+      "badge": "44815",
+      "role": "Nurse"
+    },
+    {
+      "name": "Marek Nowicki",
+      "badge": "36865",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Elena Brzoza",
+      "badge": "34446",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Noah Wierzba",
+      "badge": "87739",
+      "role": "IT admin"
+    },
+    {
+      "name": "Krzysztof Krzak",
+      "badge": "42015",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Krzysztof Ashby",
+      "badge": "56297",
+      "role": "IT admin"
+    },
+    {
+      "name": "Helena Wierzba",
+      "badge": "98183",
+      "role": "IT admin"
+    },
+    {
+      "name": "Natalia Brook",
+      "badge": "53910",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Piotr Marlow",
+      "badge": "61512",
+      "role": "Porter"
+    },
+    {
+      "name": "Tomasz Jaworska",
+      "badge": "58774",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Mia Krzak",
+      "badge": "47154",
+      "role": "Physician"
+    },
+    {
+      "name": "Anna Zielińska",
+      "badge": "83686",
+      "role": "IT admin"
+    },
+    {
+      "name": "Marek Wierzba",
+      "badge": "53611",
+      "role": "Nurse"
+    },
+    {
+      "name": "Olga Kruk",
+      "badge": "84702",
+      "role": "Security"
+    },
+    {
+      "name": "Lucas Mróz",
+      "badge": "92234",
+      "role": "Administration"
+    },
+    {
+      "name": "Sofia Borowiec",
+      "badge": "34917",
+      "role": "Administration"
+    },
+    {
+      "name": "Julia Marlow",
+      "badge": "77752",
+      "role": "Porter"
+    },
+    {
+      "name": "Anna Brook",
+      "badge": "56327",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Marek Vance",
+      "badge": "48458",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Tomasz Vance",
+      "badge": "57906",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Agnieszka Orzeł",
+      "badge": "45251",
+      "role": "Nurse"
+    },
+    {
+      "name": "Emilia Marlow",
+      "badge": "19318",
+      "role": "IT admin"
+    },
+    {
+      "name": "Mia Vance",
+      "badge": "42395",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Michał Nowicki",
+      "badge": "93404",
+      "role": "Physician"
+    },
+    {
+      "name": "Marek Głowacka",
+      "badge": "86834",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Ewa Fairley",
+      "badge": "48899",
+      "role": "Administration"
+    },
+    {
+      "name": "Laura Lis",
+      "badge": "69453",
+      "role": "Porter"
+    },
+    {
+      "name": "Jakub Sikora",
+      "badge": "50732",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Zofia Kowal",
+      "badge": "78753",
+      "role": "Porter"
+    },
+    {
+      "name": "Agnieszka Zielińska",
+      "badge": "34351",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Tomasz Mróz",
+      "badge": "10107",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Noah Wilk",
+      "badge": "81770",
+      "role": "Pharmacist"
+    },
+    {
+      "name": "Kamil Dąbek",
+      "badge": "89573",
+      "role": "Security"
+    },
+    {
+      "name": "Ewa Krzak",
+      "badge": "53905",
+      "role": "Nurse"
+    },
+    {
+      "name": "Mia Jaworska",
+      "badge": "69277",
+      "role": "Nurse"
+    },
+    {
+      "name": "Elena Fairley",
+      "badge": "21376",
+      "role": "Physician"
+    },
+    {
+      "name": "Adam Malina",
+      "badge": "42809",
+      "role": "Security"
+    },
+    {
+      "name": "Michał Orzeł",
+      "badge": "99225",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Julia Fairley",
+      "badge": "34132",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Paweł Brzoza",
+      "badge": "80578",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Joanna Mróz",
+      "badge": "79494",
+      "role": "Physician"
+    },
+    {
+      "name": "Szymon Lis",
+      "badge": "44886",
+      "role": "Security"
+    },
+    {
+      "name": "Bartosz Halden",
+      "badge": "39260",
+      "role": "IT admin"
+    },
+    {
+      "name": "Helena Dąbek",
+      "badge": "73194",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Anna Nowicki",
+      "badge": "78218",
+      "role": "Security"
+    },
+    {
+      "name": "Bartosz Brook",
+      "badge": "59293",
+      "role": "Nurse"
+    },
+    {
+      "name": "Laura Dąbek",
+      "badge": "49122",
+      "role": "Physician"
+    },
+    {
+      "name": "Adam Vance",
+      "badge": "71124",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Natalia Marlow",
+      "badge": "30415",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Filip Marlow",
+      "badge": "77853",
+      "role": "IT admin"
+    },
+    {
+      "name": "Noah Sikora",
+      "badge": "72540",
+      "role": "Security"
+    },
+    {
+      "name": "Zofia Thorne",
+      "badge": "30852",
+      "role": "Lab technician"
+    },
+    {
+      "name": "Natalia Brzoza",
+      "badge": "25306",
+      "role": "IT admin"
+    },
+    {
+      "name": "Joanna Sadowska",
+      "badge": "31185",
+      "role": "Paramedic"
+    },
+    {
+      "name": "Liam Lis",
+      "badge": "85572",
+      "role": "Porter"
+    },
+    {
+      "name": "Mia Fairley",
+      "badge": "77128",
+      "role": "Nurse"
+    },
+    {
+      "name": "Marta Halden",
+      "badge": "32025",
+      "role": "Radiographer"
+    },
+    {
+      "name": "Filip Kruk",
+      "badge": "96867",
+      "role": "Security"
+    },
+    {
+      "name": "Julia Malina",
+      "badge": "96246",
+      "role": "Nurse"
+    },
+    {
+      "name": "Marek Borowiec",
+      "badge": "52905",
+      "role": "Paramedic"
+    }
+  ],
+  "device_count": 324,
+  "zones": [
+    {
+      "key": "CORE",
+      "name": "Data centre",
+      "building": "Main building",
+      "floor": -1,
+      "switch": "SA-SW-001"
+    },
+    {
+      "key": "DC",
+      "name": "Data centre",
+      "building": "Main building",
+      "floor": -1,
+      "switch": "SA-SW-002",
+      "ap": [],
+      "gw": "SA-GW-001"
+    },
+    {
+      "key": "ED",
+      "name": "Emergency department",
+      "building": "Main building",
+      "floor": 0,
+      "switch": "SA-SW-003",
+      "ap": [
+        "SA-AP-001",
+        "SA-AP-002"
+      ],
+      "gw": "SA-GW-002"
+    },
+    {
+      "key": "ICU",
+      "name": "Intensive care unit",
+      "building": "Main building",
+      "floor": 1,
+      "switch": "SA-SW-004",
+      "ap": [
+        "SA-AP-003",
+        "SA-AP-004"
+      ],
+      "gw": "SA-GW-003"
+    },
+    {
+      "key": "WA",
+      "name": "Ward A - Internal medicine",
+      "building": "Main building",
+      "floor": 2,
+      "switch": "SA-SW-005",
+      "ap": [
+        "SA-AP-005",
+        "SA-AP-006"
+      ],
+      "gw": "SA-GW-004"
+    },
+    {
+      "key": "WB",
+      "name": "Ward B - Surgery",
+      "building": "Main building",
+      "floor": 3,
+      "switch": "SA-SW-006",
+      "ap": [
+        "SA-AP-007",
+        "SA-AP-008"
+      ],
+      "gw": "SA-GW-005"
+    },
+    {
+      "key": "RAD",
+      "name": "Radiology",
+      "building": "Main building",
+      "floor": 0,
+      "switch": "SA-SW-007",
+      "ap": [
+        "SA-AP-009"
+      ],
+      "gw": "SA-GW-006"
+    },
+    {
+      "key": "LAB",
+      "name": "Laboratory",
+      "building": "Main building",
+      "floor": 1,
+      "switch": "SA-SW-008",
+      "ap": [
+        "SA-AP-010"
+      ],
+      "gw": "SA-GW-007"
+    },
+    {
+      "key": "PHA",
+      "name": "Pharmacy & CSSD",
+      "building": "Main building",
+      "floor": -1,
+      "switch": "SA-SW-009",
+      "ap": [
+        "SA-AP-011"
+      ],
+      "gw": "SA-GW-008"
+    },
+    {
+      "key": "ADM",
+      "name": "Administration",
+      "building": "Admin wing",
+      "floor": 1,
+      "switch": "SA-SW-010",
+      "ap": [
+        "SA-AP-012",
+        "SA-AP-013"
+      ],
+      "gw": "SA-GW-009"
+    }
+  ]
+}

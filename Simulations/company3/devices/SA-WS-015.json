@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-015",
+  "name": "PC - Ewa Quinn",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO774-311191",
+  "firmware": "5.2.7",
+  "mac": "02:1e:96:e0:53:17",
+  "ip": "10.30.30.25",
+  "vlan": 30,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "Reporting room"
+  },
+  "installed": "2021-01-03",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-RAD015",
+    "user": "Ewa Quinn",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.42,
+    "leave": 16.98,
+    "always_on": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "SA-LT-003",
+  "name": "Laptop - Ida Pietrzyk",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO547-453397",
+  "firmware": "1.0.34",
+  "mac": "02:1e:74:58:86:eb",
+  "ip": "10.30.30.40",
+  "vlan": 30,
+  "uplink": "SA-AP-013",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2023-05-13",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS003",
+    "user": "Ida Pietrzyk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.05,
+    "leave": 16.84
+  }
+}

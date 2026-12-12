@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-008",
+  "name": "PC - Krzysztof Wilk",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO380-287039",
+  "firmware": "2.0.8",
+  "mac": "02:1e:f3:ad:be:03",
+  "ip": "10.30.30.18",
+  "vlan": 30,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Nurses' station"
+  },
+  "installed": "2025-04-30",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-CLN008",
+    "user": "Krzysztof Wilk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.48,
+    "leave": 18.13,
+    "always_on": true
+  }
+}

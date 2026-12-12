@@ -1,0 +1,30 @@
+{
+  "id": "SA-WS-014",
+  "name": "PC - Sofia Lis",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO365-613659",
+  "firmware": "6.4.3",
+  "mac": "02:1e:b7:95:fa:95",
+  "ip": "10.30.30.24",
+  "vlan": 30,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "Reporting room"
+  },
+  "installed": "2021-08-19",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-RAD014",
+    "user": "Sofia Lis",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.5,
+    "leave": 17.35,
+    "always_on": true
+  }
+}

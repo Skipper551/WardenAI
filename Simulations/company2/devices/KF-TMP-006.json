@@ -1,0 +1,27 @@
+{
+  "id": "KF-TMP-006",
+  "name": "Adhesive & resin fridge - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE192-286106",
+  "firmware": "2.11.28",
+  "mac": "02:14:5a:a5:72:78",
+  "ip": "10.20.50.54",
+  "vlan": 50,
+  "uplink": "KF-GW-004",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Materials store"
+  },
+  "installed": "2022-07-01",
+  "simulated": true,
+  "config": {
+    "follows": "KF-FRG-002",
+    "max_c": 10,
+    "humidity": 60
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-012",
+  "name": "Administration Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE527-632713",
+  "firmware": "1.11.4",
+  "mac": "02:1e:31:65:f4:86",
+  "ip": "10.30.10.42",
+  "vlan": 10,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Ceiling"
+  },
+  "installed": "2025-06-16",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

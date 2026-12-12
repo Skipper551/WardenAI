@@ -1,0 +1,46 @@
+{
+  "id": "KF-SRV-004",
+  "name": "MES / ERP server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO855-358881",
+  "firmware": "6.0.22",
+  "mac": "02:14:e0:13:e0:97",
+  "ip": "10.20.20.14",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R1"
+  },
+  "installed": "2019-03-31",
+  "simulated": true,
+  "config": {
+    "hostname": "kf-mes01",
+    "role": "Manufacturing execution",
+    "os": "Linux (simulated)",
+    "services": [
+      "mes-core",
+      "opc-ua-gateway",
+      "postgresql",
+      "mqtt-broker"
+    ],
+    "base_load": 0.35,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

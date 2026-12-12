@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-008",
+  "name": "Car park camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP836-310322",
+  "firmware": "2.12.36",
+  "mac": "02:1e:ef:38:03:ad",
+  "ip": "10.30.60.25",
+  "vlan": 60,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Car park"
+  },
+  "installed": "2020-09-14",
+  "simulated": true,
+  "config": {}
+}

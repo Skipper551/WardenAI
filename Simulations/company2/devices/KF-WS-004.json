@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-004",
+  "name": "PC - Katarzyna Quinn",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO934-460432",
+  "firmware": "3.10.38",
+  "mac": "02:14:5b:a5:3a:3c",
+  "ip": "10.20.30.14",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2024-09-22",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD004",
+    "user": "Katarzyna Quinn",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 7.85,
+    "leave": 17.12,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

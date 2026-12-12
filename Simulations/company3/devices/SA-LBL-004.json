@@ -1,0 +1,26 @@
+{
+  "id": "SA-LBL-004",
+  "name": "Pharmacy label printer",
+  "type": "label_printer",
+  "category": "Printers",
+  "manufacturer": "Tagwave",
+  "model": "TL-410 Thermal Label",
+  "serial": "TA418-731755",
+  "firmware": "1.9.33",
+  "mac": "02:1e:30:bf:a5:fe",
+  "ip": "10.30.40.19",
+  "vlan": 40,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Dispensary"
+  },
+  "installed": "2021-12-06",
+  "simulated": true,
+  "config": {
+    "media": "Medication label",
+    "labels_per_hour": 40
+  }
+}

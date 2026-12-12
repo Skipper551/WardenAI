@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-002",
+  "name": "EHR application server 2",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO723-806658",
+  "firmware": "3.0.21",
+  "mac": "02:1e:32:a1:5c:32",
+  "ip": "10.30.20.12",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R1"
+  },
+  "installed": "2026-02-11",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-ehr-app02",
+    "role": "Electronic health record",
+    "os": "Linux (simulated)",
+    "services": [
+      "ehr-web",
+      "ehr-api",
+      "hl7-listener"
+    ],
+    "base_load": 0.4,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "SA-SMK-002",
+  "name": "Emergency department smoke detector 2",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU483-640330",
+  "firmware": "2.1.20",
+  "mac": "02:1e:da:88:c9:e4",
+  "ip": "10.30.50.24",
+  "vlan": 50,
+  "uplink": "SA-GW-002",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Room 2"
+  },
+  "installed": "2022-04-23",
+  "simulated": true,
+  "config": {}
+}

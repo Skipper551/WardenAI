@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-015",
+  "name": "PC - Laura Orzeł",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO678-384755",
+  "firmware": "1.6.23",
+  "mac": "02:14:9a:75:5a:ba",
+  "ip": "10.20.30.33",
+  "vlan": 30,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Shift office"
+  },
+  "installed": "2025-08-10",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-SHF015",
+    "user": "Laura Orzeł",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.43,
+    "leave": 17.3,
+    "always_on": true
+  }
+}

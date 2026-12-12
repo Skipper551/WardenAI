@@ -1,0 +1,26 @@
+{
+  "id": "KF-CMP-001",
+  "name": "Air compressor 1",
+  "type": "air_compressor",
+  "category": "Utilities",
+  "manufacturer": "Pneumacore",
+  "model": "PC-37 VSD",
+  "serial": "PN749-561902",
+  "firmware": "3.1.25",
+  "mac": "02:14:06:d0:0e:a1",
+  "ip": "10.20.70.26",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Compressor room"
+  },
+  "installed": "2021-12-02",
+  "simulated": true,
+  "config": {
+    "rated_kw": 37,
+    "target_bar": 7.5
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SA-PRN-002",
+  "name": "Intensive care unit printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Inkwell Dynamics",
+  "model": "IW-Laser 710",
+  "serial": "IN341-387952",
+  "firmware": "2.7.0",
+  "mac": "02:1e:23:78:81:0f",
+  "ip": "10.30.40.13",
+  "vlan": 40,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Nurses' station"
+  },
+  "installed": "2021-12-21",
+  "simulated": true,
+  "config": {
+    "color": false,
+    "jobs_per_hour": 12
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SA-MTG-001",
+  "name": "Board room display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI548-747334",
+  "firmware": "4.6.15",
+  "mac": "02:1e:3b:72:b3:87",
+  "ip": "10.30.50.90",
+  "vlan": 50,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Board room"
+  },
+  "installed": "2023-06-12",
+  "simulated": true,
+  "config": {
+    "room": "Board room",
+    "seats": 14
+  }
+}

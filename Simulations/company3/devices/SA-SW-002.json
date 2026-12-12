@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-002",
+  "name": "Data centre switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE186-552726",
+  "firmware": "2.12.3",
+  "mac": "02:1e:77:b0:9c:82",
+  "ip": "10.30.10.14",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Comms cabinet"
+  },
+  "installed": "2021-08-20",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-dc"
+  }
+}

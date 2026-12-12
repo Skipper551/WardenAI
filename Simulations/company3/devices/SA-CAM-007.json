@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-007",
+  "name": "Main entrance camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP560-888917",
+  "firmware": "6.0.28",
+  "mac": "02:1e:aa:80:1a:32",
+  "ip": "10.30.60.24",
+  "vlan": 60,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Main entrance"
+  },
+  "installed": "2025-01-16",
+  "simulated": true,
+  "config": {}
+}

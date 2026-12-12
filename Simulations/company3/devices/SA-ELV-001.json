@@ -1,0 +1,25 @@
+{
+  "id": "SA-ELV-001",
+  "name": "Bed elevator 1",
+  "type": "elevator",
+  "category": "Building",
+  "manufacturer": "Liftronic",
+  "model": "LX-1600 MRL",
+  "serial": "LI689-546281",
+  "firmware": "3.4.26",
+  "mac": "02:1e:51:80:c6:88",
+  "ip": "10.30.50.94",
+  "vlan": 50,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Elevator core"
+  },
+  "installed": "2019-05-12",
+  "simulated": true,
+  "config": {
+    "floors": 5
+  }
+}

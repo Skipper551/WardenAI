@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-005",
+  "name": "Ward B - Surgery IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY780-347400",
+  "firmware": "3.12.40",
+  "mac": "02:1e:b3:e4:ad:7c",
+  "ip": "10.30.10.31",
+  "vlan": 10,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Comms cabinet"
+  },
+  "installed": "2025-05-31",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

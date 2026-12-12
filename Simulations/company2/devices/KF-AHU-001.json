@@ -1,0 +1,26 @@
+{
+  "id": "KF-AHU-001",
+  "name": "Production hall ventilation",
+  "type": "hvac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "AHU-Compact 6000",
+  "serial": "AI380-906757",
+  "firmware": "3.7.13",
+  "mac": "02:14:88:7f:3b:87",
+  "ip": "10.20.50.52",
+  "vlan": 50,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Roof"
+  },
+  "installed": "2025-11-12",
+  "simulated": true,
+  "config": {
+    "fan_kw": 22,
+    "min_fan": 25
+  }
+}

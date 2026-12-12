@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-010",
+  "name": "PC - Jakub Grabowska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO847-508963",
+  "firmware": "2.6.11",
+  "mac": "02:0a:42:63:f7:2b",
+  "ip": "10.10.30.20",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Corner office"
+  },
+  "installed": "2023-04-07",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS010",
+    "user": "Jakub Grabowska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.81,
+    "leave": 18.29
+  }
+}

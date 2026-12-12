@@ -1,0 +1,26 @@
+{
+  "id": "SA-GEN-001",
+  "name": "Emergency generator 1",
+  "type": "generator",
+  "category": "Power",
+  "manufacturer": "Dieselmark",
+  "model": "DM-250 Standby Genset",
+  "serial": "DI988-935647",
+  "firmware": "4.1.2",
+  "mac": "02:1e:31:4d:4d:83",
+  "ip": "10.30.20.28",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Generator house"
+  },
+  "installed": "2023-09-22",
+  "simulated": true,
+  "config": {
+    "rated_kw": 800,
+    "tank_l": 8000
+  }
+}

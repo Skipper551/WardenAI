@@ -1,0 +1,25 @@
+{
+  "id": "SA-MON-016",
+  "name": "Intensive care unit monitor ICU-08",
+  "type": "patient_monitor",
+  "category": "Medical",
+  "manufacturer": "Vitanexa Medical",
+  "model": "VX-12 Bedside Monitor",
+  "serial": "VI836-206899",
+  "firmware": "5.2.27",
+  "mac": "02:1e:ec:a6:08:41",
+  "ip": "10.30.80.58",
+  "vlan": 80,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Room 4"
+  },
+  "installed": "2026-05-12",
+  "simulated": true,
+  "config": {
+    "bed": "ICU-08"
+  }
+}

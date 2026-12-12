@@ -1,0 +1,28 @@
+{
+  "id": "SA-RTR-001",
+  "name": "Internet edge router",
+  "type": "router",
+  "category": "Network",
+  "manufacturer": "Routelight",
+  "model": "RL-9000 Edge Router",
+  "serial": "RO524-957799",
+  "firmware": "4.10.13",
+  "mac": "02:1e:4f:90:f9:a6",
+  "ip": "10.30.10.11",
+  "vlan": 10,
+  "uplink": null,
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Server room"
+  },
+  "installed": "2022-11-26",
+  "simulated": true,
+  "config": {
+    "wan_ip": "198.51.100.30",
+    "isp": "Baltic Health Net (fictional ISP)",
+    "wan_mbps": 1000,
+    "hostname": "sa-rtr01"
+  }
+}

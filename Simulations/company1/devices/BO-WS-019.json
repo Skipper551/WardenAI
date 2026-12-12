@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-019",
+  "name": "PC - Ewa Zielińska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO892-187636",
+  "firmware": "4.12.9",
+  "mac": "02:0a:b0:f7:1f:e0",
+  "ip": "10.10.30.35",
+  "vlan": 30,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Focus room"
+  },
+  "installed": "2021-09-09",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS019",
+    "user": "Ewa Zielińska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.99,
+    "leave": 17.68
+  }
+}

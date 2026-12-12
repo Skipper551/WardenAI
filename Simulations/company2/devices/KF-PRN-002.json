@@ -1,0 +1,28 @@
+{
+  "id": "KF-PRN-002",
+  "name": "A0 plotter",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Printora",
+  "model": "P-MFC 4520 Color MFP",
+  "serial": "PR474-480622",
+  "firmware": "5.8.32",
+  "mac": "02:14:93:12:8e:9a",
+  "ip": "10.20.40.12",
+  "vlan": 40,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Print corner"
+  },
+  "installed": "2025-05-24",
+  "simulated": true,
+  "config": {
+    "color": true,
+    "jobs_per_hour": 4,
+    "ppm": 2,
+    "tray_capacity": 60
+  }
+}

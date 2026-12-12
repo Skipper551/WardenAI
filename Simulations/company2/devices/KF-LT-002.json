@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-002",
+  "name": "Laptop - Oskar Thorne",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO110-311690",
+  "firmware": "3.3.23",
+  "mac": "02:14:35:5f:b8:ba",
+  "ip": "10.20.30.26",
+  "vlan": 30,
+  "uplink": "KF-AP-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2025-03-25",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS002",
+    "user": "Oskar Thorne",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.09,
+    "leave": 17.93
+  }
+}

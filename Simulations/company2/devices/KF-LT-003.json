@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-003",
+  "name": "Laptop - Tomasz Sikora",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO908-372895",
+  "firmware": "2.6.12",
+  "mac": "02:14:8e:73:5a:ba",
+  "ip": "10.20.30.27",
+  "vlan": 30,
+  "uplink": "KF-AP-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2024-02-12",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS003",
+    "user": "Tomasz Sikora",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.78,
+    "leave": 17.28
+  }
+}

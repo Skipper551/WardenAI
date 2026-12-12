@@ -1,0 +1,26 @@
+{
+  "id": "BO-SW-004",
+  "name": "Floor 2 switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE297-537376",
+  "firmware": "1.6.40",
+  "mac": "02:0a:f9:85:65:f7",
+  "ip": "10.10.10.20",
+  "vlan": 10,
+  "uplink": "BO-SW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Comms cabinet"
+  },
+  "installed": "2019-10-16",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-f2"
+  }
+}

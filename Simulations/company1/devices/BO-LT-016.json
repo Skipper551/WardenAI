@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-016",
+  "name": "Laptop - Adam Quinn",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO342-202943",
+  "firmware": "2.11.14",
+  "mac": "02:0a:3b:45:99:ec",
+  "ip": "10.10.30.56",
+  "vlan": 30,
+  "uplink": "BO-AP-006",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Hot desk"
+  },
+  "installed": "2024-04-29",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS016",
+    "user": "Adam Quinn",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.27,
+    "leave": 17.75
+  }
+}

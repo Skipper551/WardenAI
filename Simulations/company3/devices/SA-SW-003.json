@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-003",
+  "name": "Emergency department switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE981-750591",
+  "firmware": "3.6.18",
+  "mac": "02:1e:3b:c0:ec:a9",
+  "ip": "10.30.10.16",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Comms cabinet"
+  },
+  "installed": "2025-08-02",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-ed"
+  }
+}

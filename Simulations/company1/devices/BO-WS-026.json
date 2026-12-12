@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-026",
+  "name": "PC - Ida Mróz",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO369-238918",
+  "firmware": "4.5.37",
+  "mac": "02:0a:d9:cf:44:01",
+  "ip": "10.10.30.48",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Open space"
+  },
+  "installed": "2021-09-09",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS026",
+    "user": "Ida Mróz",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.83,
+    "leave": 15.84
+  }
+}

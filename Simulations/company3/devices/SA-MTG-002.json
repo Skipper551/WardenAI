@@ -1,0 +1,26 @@
+{
+  "id": "SA-MTG-002",
+  "name": "Teaching room display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI313-897080",
+  "firmware": "6.12.1",
+  "mac": "02:1e:0c:42:89:0d",
+  "ip": "10.30.50.91",
+  "vlan": 50,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Teaching room"
+  },
+  "installed": "2025-11-11",
+  "simulated": true,
+  "config": {
+    "room": "Teaching room",
+    "seats": 14
+  }
+}

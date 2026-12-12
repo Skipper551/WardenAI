@@ -1,0 +1,26 @@
+{
+  "id": "BO-MTG-002",
+  "name": "Meeting room 'Wawel' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI160-107715",
+  "firmware": "6.12.14",
+  "mac": "02:0a:f6:71:a6:65",
+  "ip": "10.10.50.32",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Meeting room Wawel"
+  },
+  "installed": "2019-08-26",
+  "simulated": true,
+  "config": {
+    "room": "Wawel",
+    "seats": 8
+  }
+}

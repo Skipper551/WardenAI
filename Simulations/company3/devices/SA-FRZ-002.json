@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRZ-002",
+  "name": "Ultra-low freezer (-80°C)",
+  "type": "freezer",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "DeepFreeze KF-700",
+  "serial": "KR621-508207",
+  "firmware": "1.11.25",
+  "mac": "02:1e:51:35:15:cf",
+  "ip": "10.30.50.71",
+  "vlan": 50,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Biobank"
+  },
+  "installed": "2020-02-19",
+  "simulated": true,
+  "config": {
+    "setpoint_c": -80,
+    "contents": "samples",
+    "alarm_delta_c": 8
+  }
+}

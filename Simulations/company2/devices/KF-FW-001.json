@@ -1,0 +1,26 @@
+{
+  "id": "KF-FW-001",
+  "name": "Perimeter firewall",
+  "type": "firewall",
+  "category": "Network",
+  "manufacturer": "Bastionwall",
+  "model": "BW-600 NGFW",
+  "serial": "BA997-234583",
+  "firmware": "4.12.17",
+  "mac": "02:14:f4:f3:4f:7a",
+  "ip": "10.20.10.12",
+  "vlan": 10,
+  "uplink": "KF-RTR-001",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2020-06-26",
+  "simulated": true,
+  "config": {
+    "vpn_tunnels": 3,
+    "hostname": "kf-fw01"
+  }
+}

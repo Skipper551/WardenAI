@@ -1,0 +1,47 @@
+{
+  "id": "BO-SRV-003",
+  "name": "CRM & ERP app server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR830-842391",
+  "firmware": "1.12.31",
+  "mac": "02:0a:d7:17:1b:36",
+  "ip": "10.10.20.13",
+  "vlan": 20,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack A1"
+  },
+  "installed": "2022-03-17",
+  "simulated": true,
+  "config": {
+    "hostname": "bo-app01",
+    "role": "CRM / ERP",
+    "os": "Linux (simulated)",
+    "services": [
+      "nginx",
+      "crm-api",
+      "erp-core",
+      "postgresql",
+      "redis"
+    ],
+    "base_load": 0.35,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "A1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

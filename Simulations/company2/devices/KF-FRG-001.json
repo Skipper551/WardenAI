@@ -1,0 +1,27 @@
+{
+  "id": "KF-FRG-001",
+  "name": "Office kitchen fridge",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR109-299223",
+  "firmware": "2.7.21",
+  "mac": "02:14:17:35:e9:b7",
+  "ip": "10.20.50.33",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Kitchen"
+  },
+  "installed": "2025-11-10",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 5,
+    "contents": "food",
+    "alarm_delta_c": 3
+  }
+}

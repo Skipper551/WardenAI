@@ -1,0 +1,26 @@
+{
+  "id": "KF-SW-004",
+  "name": "Production hall switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE376-337236",
+  "firmware": "2.3.21",
+  "mac": "02:14:29:50:af:dd",
+  "ip": "10.20.10.20",
+  "vlan": 10,
+  "uplink": "KF-SW-001",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Comms cabinet"
+  },
+  "installed": "2025-05-23",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-hall"
+  }
+}

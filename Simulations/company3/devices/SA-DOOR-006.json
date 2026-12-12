@@ -1,0 +1,26 @@
+{
+  "id": "SA-DOOR-006",
+  "name": "Ward B - Surgery entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE485-449607",
+  "firmware": "6.12.10",
+  "mac": "02:1e:e6:bb:a7:47",
+  "ip": "10.30.60.22",
+  "vlan": 60,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Ward entrance"
+  },
+  "installed": "2023-01-11",
+  "simulated": true,
+  "config": {
+    "door": "Ward B - Surgery entrance",
+    "swipes_per_hour": 30
+  }
+}

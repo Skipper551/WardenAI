@@ -1,0 +1,26 @@
+{
+  "id": "KF-DOOR-001",
+  "name": "Server room door",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE839-639167",
+  "firmware": "6.12.35",
+  "mac": "02:14:6e:f0:a5:62",
+  "ip": "10.20.60.11",
+  "vlan": 60,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2019-03-12",
+  "simulated": true,
+  "config": {
+    "door": "Server room",
+    "swipes_per_hour": 2
+  }
+}

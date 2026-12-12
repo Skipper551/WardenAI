@@ -1,0 +1,23 @@
+{
+  "id": "KF-SMK-002",
+  "name": "Office smoke detector 2",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU623-473072",
+  "firmware": "6.9.38",
+  "mac": "02:14:d5:60:a0:fa",
+  "ip": "10.20.50.37",
+  "vlan": 50,
+  "uplink": "KF-GW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Ceiling"
+  },
+  "installed": "2020-04-23",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "BO-PRN-002",
+  "name": "Floor 2 printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Inkwell Dynamics",
+  "model": "IW-Laser 710",
+  "serial": "IN603-362004",
+  "firmware": "2.5.33",
+  "mac": "02:0a:78:cd:f5:13",
+  "ip": "10.10.40.12",
+  "vlan": 40,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Print corner"
+  },
+  "installed": "2023-11-03",
+  "simulated": true,
+  "config": {
+    "color": false,
+    "jobs_per_hour": 20,
+    "ppm": 35
+  }
+}

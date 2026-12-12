@@ -1,0 +1,25 @@
+{
+  "id": "KF-AP-001",
+  "name": "Engineering office Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE215-309687",
+  "firmware": "2.6.37",
+  "mac": "02:14:f3:5e:0f:b4",
+  "ip": "10.20.10.17",
+  "vlan": 10,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Ceiling"
+  },
+  "installed": "2021-08-09",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

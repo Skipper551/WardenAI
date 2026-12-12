@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-005",
+  "name": "Ward A - Internal medicine corridor camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP992-153050",
+  "firmware": "4.10.30",
+  "mac": "02:1e:89:fa:14:1c",
+  "ip": "10.30.60.19",
+  "vlan": 60,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Corridor"
+  },
+  "installed": "2024-05-13",
+  "simulated": true,
+  "config": {}
+}

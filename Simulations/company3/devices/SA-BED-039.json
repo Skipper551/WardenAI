@@ -1,0 +1,25 @@
+{
+  "id": "SA-BED-039",
+  "name": "Ward B - Surgery bed WB-11",
+  "type": "smart_bed",
+  "category": "Medical",
+  "manufacturer": "Restwell Medical",
+  "model": "RW-Care Bed",
+  "serial": "RE370-183410",
+  "firmware": "1.8.25",
+  "mac": "02:1e:44:7e:24:1d",
+  "ip": "10.30.80.113",
+  "vlan": 80,
+  "uplink": "SA-GW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Room 6"
+  },
+  "installed": "2023-04-11",
+  "simulated": true,
+  "config": {
+    "bed": "WB-11"
+  }
+}

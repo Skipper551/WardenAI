@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-017",
+  "name": "Laptop - Oskar Jaworska",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO491-474166",
+  "firmware": "6.6.4",
+  "mac": "02:0a:a5:60:d7:f7",
+  "ip": "10.10.30.57",
+  "vlan": 30,
+  "uplink": "BO-AP-006",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Hot desk"
+  },
+  "installed": "2019-02-16",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS017",
+    "user": "Oskar Jaworska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.23,
+    "leave": 16.82
+  }
+}

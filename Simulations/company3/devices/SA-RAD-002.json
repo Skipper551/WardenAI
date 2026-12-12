@@ -1,0 +1,26 @@
+{
+  "id": "SA-RAD-002",
+  "name": "Emergency department radiator 2",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA351-188534",
+  "firmware": "6.12.4",
+  "mac": "02:1e:41:77:fb:49",
+  "ip": "10.30.50.17",
+  "vlan": 50,
+  "uplink": "SA-GW-002",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Room 2"
+  },
+  "installed": "2025-04-16",
+  "simulated": true,
+  "config": {
+    "always_occupied": true,
+    "comfort_c": 22.5
+  }
+}

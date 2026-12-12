@@ -1,0 +1,29 @@
+{
+  "id": "SA-LT-002",
+  "name": "Laptop - Krzysztof Pietrzyk",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO444-606738",
+  "firmware": "6.4.9",
+  "mac": "02:1e:2d:2b:5a:d8",
+  "ip": "10.30.30.39",
+  "vlan": 30,
+  "uplink": "SA-AP-012",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2026-04-20",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS002",
+    "user": "Krzysztof Pietrzyk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.57,
+    "leave": 17.93
+  }
+}

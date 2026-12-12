@@ -1,0 +1,23 @@
+{
+  "id": "SA-SMK-009",
+  "name": "Ward A - Internal medicine smoke detector 3",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU251-684172",
+  "firmware": "2.7.28",
+  "mac": "02:1e:c3:2e:98:98",
+  "ip": "10.30.50.49",
+  "vlan": 50,
+  "uplink": "SA-GW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Room 3"
+  },
+  "installed": "2023-03-20",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "KF-LGT-005",
+  "name": "Office lights row 5",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU307-171297",
+  "firmware": "4.1.30",
+  "mac": "02:14:29:01:26:77",
+  "ip": "10.20.50.26",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2024-12-30",
+  "simulated": true,
+  "config": {
+    "fixtures": 6
+  }
+}

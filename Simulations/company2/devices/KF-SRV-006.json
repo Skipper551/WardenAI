@@ -1,0 +1,45 @@
+{
+  "id": "KF-SRV-006",
+  "name": "Simulation cluster node 2",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR243-384637",
+  "firmware": "2.5.24",
+  "mac": "02:14:f0:1a:d8:3c",
+  "ip": "10.20.20.16",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R2"
+  },
+  "installed": "2024-02-18",
+  "simulated": true,
+  "config": {
+    "hostname": "kf-hpc02",
+    "role": "HPC / FEA / CFD compute",
+    "os": "Linux (simulated)",
+    "services": [
+      "slurm-node",
+      "mpi",
+      "fea-solver"
+    ],
+    "base_load": 0.75,
+    "pattern": "compute",
+    "cores": 96,
+    "ram_gb": 512,
+    "disks": {
+      "/": 480,
+      "/scratch": 7600
+    },
+    "rack": "R2",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.15
+  }
+}

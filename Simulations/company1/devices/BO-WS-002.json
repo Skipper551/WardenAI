@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-002",
+  "name": "PC - Oskar Wrona",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO827-251143",
+  "firmware": "3.11.39",
+  "mac": "02:0a:45:92:89:34",
+  "ip": "10.10.30.12",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Open space"
+  },
+  "installed": "2019-04-25",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS002",
+    "user": "Oskar Wrona",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.69,
+    "leave": 16.15
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-007",
+  "name": "Laboratory IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY439-610729",
+  "firmware": "1.4.8",
+  "mac": "02:1e:c2:c9:32:b1",
+  "ip": "10.30.10.37",
+  "vlan": 10,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Comms cabinet"
+  },
+  "installed": "2025-08-21",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

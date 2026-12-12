@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-004",
+  "name": "Laptop - Lucas Kowal",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO282-153461",
+  "firmware": "5.12.28",
+  "mac": "02:0a:21:7c:a2:96",
+  "ip": "10.10.30.24",
+  "vlan": 30,
+  "uplink": "BO-AP-002",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Hot desk"
+  },
+  "installed": "2021-01-09",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS004",
+    "user": "Lucas Kowal",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.24,
+    "leave": 17.17
+  }
+}

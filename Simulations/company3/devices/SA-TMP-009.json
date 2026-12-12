@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-009",
+  "name": "Ultra-low freezer (-80°C) - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE485-311923",
+  "firmware": "6.7.38",
+  "mac": "02:1e:1a:53:ef:9b",
+  "ip": "10.30.50.72",
+  "vlan": 50,
+  "uplink": "SA-GW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Biobank"
+  },
+  "installed": "2022-07-05",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRZ-002",
+    "max_c": -71,
+    "humidity": 60
+  }
+}

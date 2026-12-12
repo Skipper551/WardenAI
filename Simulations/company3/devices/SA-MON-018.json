@@ -1,0 +1,25 @@
+{
+  "id": "SA-MON-018",
+  "name": "Ward A - Internal medicine monitor WA-02",
+  "type": "patient_monitor",
+  "category": "Medical",
+  "manufacturer": "Vitanexa Medical",
+  "model": "VX-12 Bedside Monitor",
+  "serial": "VI741-214929",
+  "firmware": "1.1.22",
+  "mac": "02:1e:86:a5:cc:1d",
+  "ip": "10.30.80.79",
+  "vlan": 80,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Room 1"
+  },
+  "installed": "2019-08-25",
+  "simulated": true,
+  "config": {
+    "bed": "WA-02"
+  }
+}

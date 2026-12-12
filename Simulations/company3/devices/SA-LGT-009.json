@@ -1,0 +1,26 @@
+{
+  "id": "SA-LGT-009",
+  "name": "Ward A - Internal medicine corridor lights 3",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU355-479590",
+  "firmware": "5.0.31",
+  "mac": "02:1e:ef:43:b7:55",
+  "ip": "10.30.50.46",
+  "vlan": 50,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Corridor"
+  },
+  "installed": "2019-06-16",
+  "simulated": true,
+  "config": {
+    "night_light": true,
+    "always_on": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "KF-UPS-002",
+  "name": "Production line UPS",
+  "type": "ups",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VX-10K Online UPS",
+  "serial": "VO518-481263",
+  "firmware": "2.12.24",
+  "mac": "02:14:25:51:c9:24",
+  "ip": "10.20.20.25",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Electrical room"
+  },
+  "installed": "2020-02-02",
+  "simulated": true,
+  "config": {
+    "capacity_va": 10000
+  }
+}

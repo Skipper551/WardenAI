@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-005",
+  "name": "Laptop - Szymon Halden",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "AirBook 14 G3",
+  "serial": "CO742-850958",
+  "firmware": "6.9.25",
+  "mac": "02:0a:3d:22:25:47",
+  "ip": "10.10.30.25",
+  "vlan": 30,
+  "uplink": "BO-AP-001",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Hot desk"
+  },
+  "installed": "2022-03-13",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS005",
+    "user": "Szymon Halden",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.34,
+    "leave": 17.3
+  }
+}

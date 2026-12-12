@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-029",
+  "name": "PC - Jakub Sadowska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO694-492368",
+  "firmware": "3.12.31",
+  "mac": "02:0a:f7:0f:73:11",
+  "ip": "10.10.30.51",
+  "vlan": 30,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Focus room"
+  },
+  "installed": "2021-02-15",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS029",
+    "user": "Jakub Sadowska",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.17,
+    "leave": 17.07
+  }
+}

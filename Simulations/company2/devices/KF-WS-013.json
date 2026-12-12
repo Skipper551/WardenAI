@@ -1,0 +1,30 @@
+{
+  "id": "KF-WS-013",
+  "name": "PC - Ida Sadowska",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO106-535933",
+  "firmware": "4.2.14",
+  "mac": "02:14:0e:da:45:8f",
+  "ip": "10.20.30.23",
+  "vlan": 30,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2022-08-30",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-CAD013",
+    "user": "Ida Sadowska",
+    "os": "Windows 11 Pro for Workstations (simulated)",
+    "arrive": 9.05,
+    "leave": 17.37,
+    "gpu": "Fictional RTX-class 24 GB"
+  }
+}

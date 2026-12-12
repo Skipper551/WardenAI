@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-004",
+  "name": "Intensive care unit corridor camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP200-919741",
+  "firmware": "2.10.22",
+  "mac": "02:1e:64:eb:68:1a",
+  "ip": "10.30.60.17",
+  "vlan": 60,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Corridor"
+  },
+  "installed": "2020-02-03",
+  "simulated": true,
+  "config": {}
+}

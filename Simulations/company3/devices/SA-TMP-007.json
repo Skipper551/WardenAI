@@ -1,0 +1,27 @@
+{
+  "id": "SA-TMP-007",
+  "name": "Blood bank refrigerator - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE491-141933",
+  "firmware": "1.10.2",
+  "mac": "02:1e:48:fd:74:0b",
+  "ip": "10.30.50.68",
+  "vlan": 50,
+  "uplink": "SA-GW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Blood bank"
+  },
+  "installed": "2023-03-25",
+  "simulated": true,
+  "config": {
+    "follows": "SA-FRG-007",
+    "max_c": 7,
+    "humidity": 60
+  }
+}

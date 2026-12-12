@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-013",
+  "name": "Laptop - Szymon Pietrzyk",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO508-961469",
+  "firmware": "3.3.12",
+  "mac": "02:0a:50:48:c1:28",
+  "ip": "10.10.30.53",
+  "vlan": 30,
+  "uplink": "BO-AP-006",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Hot desk"
+  },
+  "installed": "2022-01-23",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS013",
+    "user": "Szymon Pietrzyk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.38,
+    "leave": 15.93
+  }
+}

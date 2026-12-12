@@ -1,0 +1,23 @@
+{
+  "id": "BO-LEAK-001",
+  "name": "Server room floor leak sensor",
+  "type": "water_leak",
+  "category": "Safety",
+  "manufacturer": "Aquaguard",
+  "model": "AG-Leak 1",
+  "serial": "AQ672-296829",
+  "firmware": "4.1.38",
+  "mac": "02:0a:2c:62:47:1a",
+  "ip": "10.10.50.12",
+  "vlan": 50,
+  "uplink": "BO-GW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Under raised floor"
+  },
+  "installed": "2020-08-26",
+  "simulated": true,
+  "config": {}
+}

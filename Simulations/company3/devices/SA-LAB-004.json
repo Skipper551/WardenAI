@@ -1,0 +1,26 @@
+{
+  "id": "SA-LAB-004",
+  "name": "Coagulation analyzer",
+  "type": "lab_analyzer",
+  "category": "Laboratory",
+  "manufacturer": "Labcore",
+  "model": "LC-Series Analyzer",
+  "serial": "LA587-602946",
+  "firmware": "5.5.17",
+  "mac": "02:1e:0c:63:6a:85",
+  "ip": "10.30.80.128",
+  "vlan": 80,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2025-04-23",
+  "simulated": true,
+  "config": {
+    "analyzer": "Coagulation",
+    "tph": 240
+  }
+}

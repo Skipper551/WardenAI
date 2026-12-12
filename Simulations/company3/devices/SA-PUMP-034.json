@@ -1,0 +1,25 @@
+{
+  "id": "SA-PUMP-034",
+  "name": "Ward B - Surgery infusion pump 4",
+  "type": "infusion_pump",
+  "category": "Medical",
+  "manufacturer": "Medifuse",
+  "model": "MF-Volumetric 3",
+  "serial": "ME245-289106",
+  "firmware": "6.12.14",
+  "mac": "02:1e:fd:fe:d0:52",
+  "ip": "10.30.80.118",
+  "vlan": 80,
+  "uplink": "SA-AP-008",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Room 2"
+  },
+  "installed": "2021-01-12",
+  "simulated": true,
+  "config": {
+    "bed": "WB-04"
+  }
+}

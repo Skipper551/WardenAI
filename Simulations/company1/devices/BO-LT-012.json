@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-012",
+  "name": "Laptop - Agnieszka Krzak",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO914-982123",
+  "firmware": "6.12.15",
+  "mac": "02:0a:b1:b6:89:ff",
+  "ip": "10.10.30.42",
+  "vlan": 30,
+  "uplink": "BO-AP-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Hot desk"
+  },
+  "installed": "2025-06-12",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS012",
+    "user": "Agnieszka Krzak",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.1,
+    "leave": 18.07
+  }
+}

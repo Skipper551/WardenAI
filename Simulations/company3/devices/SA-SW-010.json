@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-010",
+  "name": "Administration switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE951-943793",
+  "firmware": "3.12.29",
+  "mac": "02:1e:be:cf:07:61",
+  "ip": "10.30.10.41",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Comms cabinet"
+  },
+  "installed": "2024-06-13",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-adm"
+  }
+}

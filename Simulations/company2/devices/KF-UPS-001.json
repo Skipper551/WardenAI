@@ -1,0 +1,25 @@
+{
+  "id": "KF-UPS-001",
+  "name": "Server room UPS",
+  "type": "ups",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VX-10K Online UPS",
+  "serial": "VO308-316120",
+  "firmware": "3.2.27",
+  "mac": "02:14:73:89:61:86",
+  "ip": "10.20.20.24",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2023-09-19",
+  "simulated": true,
+  "config": {
+    "capacity_va": 20000
+  }
+}

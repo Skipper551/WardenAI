@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-003",
+  "name": "PC - Natalia Fairley",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "OfficeLine 5500",
+  "serial": "NO525-804242",
+  "firmware": "5.8.14",
+  "mac": "02:0a:90:bf:ac:4a",
+  "ip": "10.10.30.13",
+  "vlan": 30,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Open space"
+  },
+  "installed": "2023-11-15",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS003",
+    "user": "Natalia Fairley",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.33,
+    "leave": 17.33
+  }
+}

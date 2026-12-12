@@ -1,0 +1,25 @@
+{
+  "id": "KF-GW-003",
+  "name": "Production hall IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY635-942042",
+  "firmware": "5.8.13",
+  "mac": "02:14:62:58:09:ab",
+  "ip": "10.20.10.24",
+  "vlan": 10,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Comms cabinet"
+  },
+  "installed": "2019-10-15",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "KF-LSR-001",
+  "name": "Fiber laser cutter",
+  "type": "laser_cutter",
+  "category": "Production",
+  "manufacturer": "Photonix",
+  "model": "PX-3015 Fiber 6 kW",
+  "serial": "PH477-640982",
+  "firmware": "4.1.28",
+  "mac": "02:14:2b:49:f2:05",
+  "ip": "10.20.70.17",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Sheet metal"
+  },
+  "installed": "2020-09-15",
+  "simulated": true,
+  "config": {
+    "source_kw": 6
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "KF-SMK-005",
+  "name": "Hall smoke detector 3",
+  "type": "smoke_detector",
+  "category": "Safety",
+  "manufacturer": "Fumora",
+  "model": "FD-200 Optical",
+  "serial": "FU333-463509",
+  "firmware": "3.6.12",
+  "mac": "02:14:9d:af:fd:f6",
+  "ip": "10.20.50.44",
+  "vlan": 50,
+  "uplink": "KF-GW-003",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 3"
+  },
+  "installed": "2025-03-14",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-001",
+  "name": "Emergency department Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE833-938294",
+  "firmware": "6.11.4",
+  "mac": "02:1e:19:1f:b5:44",
+  "ip": "10.30.10.17",
+  "vlan": 10,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Ceiling"
+  },
+  "installed": "2022-10-13",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

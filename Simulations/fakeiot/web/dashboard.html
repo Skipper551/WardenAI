@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FakeIoT - dashboard</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--panel2:#1c2430;--line:#2a3441;--text:#d7dee8;--muted:#8693a4;--accent:#4f9dff;
+--ok:#3fb950;--warn:#d29922;--crit:#f85149;--off:#6e7681;--unr:#a371f7;--stby:#58a6ff;--reb:#39c5cf}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:13px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .tag{color:var(--muted);font-size:12px}
+.sim{font-size:10px;letter-spacing:.08em;background:#30363d;color:#e3b341;padding:2px 6px;border-radius:4px;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:3px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;user-select:none;font-size:12px}
+.chip.on{border-color:var(--accent);background:#1f3350}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.s-online{background:var(--ok)}.s-warning{background:var(--warn)}.s-critical{background:var(--crit)}.s-offline{background:var(--off)}
+.s-unreachable{background:var(--unr)}.s-standby{background:var(--stby)}.s-rebooting{background:var(--reb)}
+.controls{margin-left:auto;display:flex;gap:10px;align-items:center}
+button,select,input,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.danger{border-color:#6b2a2a}button.danger:hover{border-color:var(--crit)}
+button.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+main{flex:1;display:grid;grid-template-columns:200px 1fr 330px;min-height:0}
+nav{border-right:1px solid var(--line);overflow:auto;padding:10px}
+nav .cat{display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;cursor:pointer;color:var(--muted)}
+nav .cat:hover{background:var(--panel2)}nav .cat.on{background:#1f3350;color:var(--text)}
+nav .cat .bad{color:var(--crit);font-weight:600;margin-right:4px}
+nav input{width:100%;margin-bottom:10px}
+#grid{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;border-left:3px solid var(--ok)}
+.card:hover{border-color:var(--accent)}
+.card.warning{border-left-color:var(--warn)}.card.critical{border-left-color:var(--crit)}.card.offline{border-left-color:var(--off);opacity:.75}
+.card.unreachable{border-left-color:var(--unr);opacity:.75}.card.standby{border-left-color:var(--stby)}.card.rebooting{border-left-color:var(--reb)}
+.card .top{display:flex;gap:7px;align-items:flex-start}
+.card .ico{font-size:20px;line-height:1}
+.card .nm{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .id{color:var(--muted);font-size:11px;font-family:Consolas,monospace}
+.card .kv{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin-top:6px;font-size:11.5px}
+.card .kv span:nth-child(odd){color:var(--muted)}.card .kv span:nth-child(even){text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .al{margin-top:6px;font-size:11px;color:var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.critical .al{color:var(--crit)}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside h3{margin:0;padding:10px 12px;font-size:13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#events{overflow:auto;flex:1;padding:4px 0}
+.ev{padding:5px 12px;border-bottom:1px solid #1b222c;font-size:11.5px;cursor:pointer}
+.ev:hover{background:var(--panel2)}
+.ev .t{color:var(--muted);font-family:Consolas,monospace;font-size:10.5px}
+.ev.warning .m{color:var(--warn)}.ev.critical .m{color:var(--crit)}
+#drawer{position:fixed;top:0;right:0;width:min(640px,100%);height:100%;background:var(--panel);border-left:1px solid var(--line);
+transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column;z-index:10;box-shadow:-10px 0 30px #0008}
+#drawer.open{transform:none}
+#drawer .hd{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+#drawer .hd .ico{font-size:28px}
+#drawer .tabs{display:flex;border-bottom:1px solid var(--line);padding:0 10px}
+#drawer .tabs div{padding:8px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+#drawer .tabs div.on{color:var(--text);border-bottom-color:var(--accent)}
+#drawer .body{flex:1;overflow:auto;padding:14px 16px}
+table.spec{width:100%;border-collapse:collapse;font-size:12px}
+table.spec td{padding:4px 6px;border-bottom:1px solid #222b36;vertical-align:top}
+table.spec td:first-child{color:var(--muted);width:38%}
+.alert{border:1px solid var(--line);border-radius:6px;padding:7px 9px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.alert.critical{border-color:#6b2a2a;background:#2a1215}.alert.warning{border-color:#5c4813;background:#231c0b}.alert.offline{background:#1c1f24}
+.alert .fx{margin-left:auto;display:flex;gap:6px;align-items:center;color:var(--muted);font-size:11px}
+.cmd{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #222b36;flex-wrap:wrap}
+.cmd button{min-width:200px;text-align:left}
+pre{background:#0a0e14;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;font:12px/1.45 Consolas,monospace;margin:6px 0;white-space:pre-wrap}
+#term{height:100%;display:flex;flex-direction:column}
+#termout{flex:1;margin:0;min-height:300px;color:#b9f6ca}
+#termin{display:flex;gap:6px;margin-top:6px}#termin input{flex:1;font-family:Consolas,monospace}
+textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:12px}
+.muted{color:var(--muted)}.sec{margin:14px 0 6px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1f2937;border:1px solid var(--line);padding:8px 14px;border-radius:8px;display:none;z-index:20;max-width:80%}
+.banner{background:#3d1d00;color:#ffb366;padding:6px 16px;font-weight:600;display:none}
+@media (max-width:1100px){main{grid-template-columns:170px 1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" title="All companies">◀</a>
+  <div>
+    <h1 id="cname">Loading…</h1>
+    <div class="tag" id="ctag"></div>
+  </div>
+  <span class="sim">SIMULATION</span>
+  <div class="chips" id="statusChips"></div>
+  <div class="controls">
+    <label class="muted" title="How often random faults happen">Chaos <input id="chaos" type="range" min="0" max="20" step="1" style="width:90px;vertical-align:middle"> <b id="chaosv"></b></label>
+    <button class="danger" id="outageBtn" title="Simulate a utility power failure">⚡ Power outage</button>
+  </div>
+</header>
+<div class="banner" id="outage">⚡ UTILITY POWER FAILURE - site running on UPS / generator</div>
+<main>
+  <nav>
+    <input id="search" placeholder="Search name, id, IP, type…">
+    <div id="cats"></div>
+    <div class="sec">API</div>
+    <div class="muted" style="font-size:11px">GET <a id="apiLink" target="_blank">/api/__CID__/devices</a><br>Console: <span id="conport"></span></div>
+  </nav>
+  <section id="grid"></section>
+  <aside>
+    <h3>Live events <span class="muted" id="evcount"></span></h3>
+    <div id="events"></div>
+  </aside>
+</main>
+
+<div id="drawer">
+  <div class="hd">
+    <span class="ico" id="dIco"></span>
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:600;font-size:15px" id="dName"></div>
+      <div class="muted" id="dSub" style="font-family:Consolas,monospace;font-size:11.5px"></div>
+    </div>
+    <span id="dStatus"></span>
+    <button onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <div data-t="overview" class="on">Overview</div><div data-t="actions">Actions</div>
+    <div data-t="data">Send / receive data</div><div data-t="terminal">Terminal</div><div data-t="state">Raw state</div>
+  </div>
+  <div class="body" id="dBody"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const CID = "__CID__";
+const API = `/api/${CID}`;
+let devices = [], filterCat = null, filterStatus = null, current = null, tab = "overview", detail = null;
+const STATUSES = ["online","standby","warning","critical","offline","unreachable","rebooting"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtUp = s => { const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60); return d? `${d}d ${h}h` : h? `${h}h ${m}m` : `${m}m ${s%60}s`; };
+function toast(msg, bad){ const t=$("#toast"); t.textContent=msg; t.style.display="block"; t.style.borderColor=bad?"var(--crit)":"var(--line)"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",4000); }
+async function api(path, body){
+  const r = await fetch(API+path, body===undefined? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body: typeof body==="string"? body : JSON.stringify(body)});
+  const j = await r.json().catch(()=>({error:"bad response"}));
+  if(!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+// ---------------------------------------------------------------- overview
+async function loadCompany(){
+  const c = await api("");
+  document.title = `${c.name} - FakeIoT`;
+  $("#cname").textContent = c.name;
+  $("#ctag").textContent = `${c.industry} · ${c.profile.address.city} · ${c.devices} devices · ${c.profile.network.cidr}`;
+  $("#chaos").value = c.chaos; $("#chaosv").textContent = c.chaos;
+  $("#apiLink").href = `${API}/devices`; $("#conport").textContent = c.console_port ? `127.0.0.1:${c.console_port}` : "off";
+  $("#outage").style.display = c.power_outage ? "block" : "none";
+  if (c.power_outage) $("#outage").textContent = `⚡ UTILITY POWER FAILURE - site on UPS / generator (${c.outage_left_s}s left)`;
+}
+async function loadDevices(){
+  try { devices = await api("/devices"); } catch(e){ return; }
+  renderChips(); renderCats(); renderGrid();
+  loadCompany().catch(()=>{});
+}
+function renderChips(){
+  const cnt = {}; devices.forEach(d => cnt[d.status]=(cnt[d.status]||0)+1);
+  $("#statusChips").innerHTML = STATUSES.filter(s=>cnt[s]).map(s =>
+    `<span class="chip ${filterStatus===s?"on":""}" data-s="${s}"><span class="dot s-${s}"></span>${cnt[s]} ${s}</span>`).join("");
+}
+function renderCats(){
+  const cats = {}; devices.forEach(d => { const c = cats[d.category] ||= {n:0,bad:0}; c.n++; if(["warning","critical","offline","unreachable"].includes(d.status)) c.bad++; });
+  const all = `<div class="cat ${!filterCat?"on":""}" data-c=""><span>All devices</span><span>${devices.length}</span></div>`;
+  $("#cats").innerHTML = all + Object.keys(cats).sort().map(k =>
+    `<div class="cat ${filterCat===k?"on":""}" data-c="${esc(k)}"><span>${esc(k)}</span><span>${cats[k].bad?`<span class="bad">${cats[k].bad}</span>/`:""}${cats[k].n}</span></div>`).join("");
+}
+function visible(){
+  const q = $("#search").value.toLowerCase().trim();
+  return devices.filter(d => (!filterCat || d.category===filterCat) && (!filterStatus || d.status===filterStatus) &&
+    (!q || `${d.name} ${d.id} ${d.ip} ${d.type} ${d.model} ${d.location?.room} ${d.location?.zone}`.toLowerCase().includes(q)));
+}
+function renderGrid(){
+  const sel = window.getSelection(); if (sel && sel.toString()) return;  // don't disturb text selection
+  $("#grid").innerHTML = visible().map(d => {
+    const al = d.alerts.sort((a,b)=>(b.severity==="critical")-(a.severity==="critical"))[0];
+    return `<div class="card ${d.status}" data-id="${d.id}">
+      <div class="top"><span class="ico">${d.icon}</span><div style="min-width:0;flex:1"><div class="nm" title="${esc(d.name)}">${esc(d.name)}</div>
+      <div class="id">${d.id} · ${d.ip}</div></div><span class="dot s-${d.status}" title="${d.status}"></span></div>
+      <div class="kv">${d.display.slice(0,5).map(([k,v])=>`<span>${esc(k)}</span><span title="${esc(v)}">${esc(v)}</span>`).join("")}</div>
+      ${al? `<div class="al">⚠ ${esc(al.message)}</div>` : d.status==="unreachable"? `<div class="al">Upstream device down (${esc(d.uplink)})</div>`:""}
+    </div>`; }).join("") || `<div class="muted">No devices match.</div>`;
+}
+
+// ---------------------------------------------------------------- events
+function addEvent(e, top=true){
+  const div = document.createElement("div");
+  div.className = `ev ${e.severity}`; div.dataset.id = e.device_id || "";
+  div.innerHTML = `<div class="t">${e.time.slice(11)} · ${esc(e.device_id||"SITE")}</div><div class="m">${esc(e.device_name)}: ${esc(e.message)}</div>`;
+  const box = $("#events"); top ? box.prepend(div) : box.append(div);
+  while (box.children.length > 300) box.lastChild.remove();
+  $("#evcount").textContent = box.children.length;
+}
+async function startEvents(){
+  (await api("/events?limit=80")).forEach(e => addEvent(e,false));
+  const es = new EventSource(`${API}/events/stream`);
+  es.onmessage = m => { const e = JSON.parse(m.data); addEvent(e); if (current && e.device_id===current) refreshDetail(); };
+}
+
+// ---------------------------------------------------------------- drawer
+async function openDevice(id){ current = id; $("#drawer").classList.add("open"); termHist = []; await refreshDetail(true); }
+function closeDrawer(){ current = null; detail = null; $("#drawer").classList.remove("open"); }
+async function refreshDetail(force){
+  if (!current) return;
+  try { detail = await api(`/devices/${current}`); } catch(e){ return; }
+  const d = detail;
+  $("#dIco").textContent = d.icon; $("#dName").textContent = d.name;
+  $("#dSub").textContent = `${d.id} · ${d.ip} · ${d.manufacturer} ${d.model} · up ${fmtUp(d.uptime_s)}`;
+  $("#dStatus").innerHTML = `<span class="chip"><span class="dot s-${d.status}"></span>${d.status}</span>`;
+  if (force || ["overview","state"].includes(tab)) renderTab();
+}
+function renderTab(){
+  const d = detail; if (!d) return;
+  document.querySelectorAll("#tabs div").forEach(x => x.classList.toggle("on", x.dataset.t===tab));
+  const b = $("#dBody");
+  if (tab==="overview"){
+    const loc = d.location || {};
+    b.innerHTML = `
+      ${d.alerts.length ? d.alerts.map(a => `<div class="alert ${a.severity}"><span class="dot s-${a.severity==="offline"?"offline":a.severity}"></span>
+        <div><b>${esc(a.message)}</b><div class="muted" style="font-size:11px">${a.source==="fault"? "Fault · "+esc(a.fix||"") : "Threshold alarm"}</div></div>
+        ${a.source==="fault"? `<div class="fx"><button onclick="fixFault('${a.key}')">🔧 Fix (technician)</button></div>`:""}</div>`).join("")
+        : `<div class="alert"><span class="dot s-online"></span>No active alerts</div>`}
+      <div class="sec">Live readings</div>
+      <table class="spec">${d.display.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
+      <div class="sec">Identity</div>
+      <table class="spec">
+        <tr><td>Type</td><td>${d.type} (${d.category})</td></tr>
+        <tr><td>Manufacturer / model</td><td>${esc(d.manufacturer)} ${esc(d.model)}</td></tr>
+        <tr><td>Serial / firmware</td><td>${esc(d.spec.serial)} / ${esc(d.spec.firmware)}</td></tr>
+        <tr><td>IP / MAC / VLAN</td><td>${d.ip} / ${d.mac} / ${d.spec.vlan}</td></tr>
+        <tr><td>Location</td><td>${esc(loc.building)} · floor ${loc.floor} · ${esc(loc.zone)} · ${esc(loc.room)}</td></tr>
+        <tr><td>Connected to</td><td>${d.uplink? `<a href="#" onclick="openDevice('${d.uplink}');return false">${d.uplink}</a>`:"(internet edge)"}</td></tr>
+        <tr><td>Installed</td><td>${d.spec.installed}</td></tr>
+        ${Object.entries(d.spec.config||{}).filter(([k])=>!["follows"].includes(k)).map(([k,v])=>`<tr><td>config.${esc(k)}</td><td>${esc(typeof v==="object"?JSON.stringify(v):v)}</td></tr>`).join("")}
+      </table>
+      <div class="sec">Break it (testing)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><select id="faultSel">${Object.entries(d.faults_available).map(([k,f])=>`<option value="${k}">${k} - ${esc(f.message)}</option>`).join("")}</select>
+      <button class="danger" onclick="injectFault()">Inject fault</button></div>`;
+  } else if (tab==="actions"){
+    b.innerHTML = Object.entries(d.commands).map(([name,c]) => {
+      const ps = Object.entries(c.params||{}).map(([p,def]) => def.type==="select"
+        ? `<select data-p="${p}">${def.options.map(o=>`<option ${o==def.default?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+        : `<input data-p="${p}" value="${esc(def.default??"")}" style="width:${def.type==="number"?"80px":"180px"}" ${def.type==="number"?'type="number"':""}> <span class="muted">${esc(def.unit||"")}</span>`).join(" ");
+      return `<div class="cmd" data-cmd="${name}"><button onclick="runCmd(this)">${esc(c.label)}</button>${ps}</div>`; }).join("")
+      + `<pre id="cmdOut" class="muted">Command results appear here.</pre>`;
+  } else if (tab==="data"){
+    b.innerHTML = `<div class="muted">Send a payload to this device (JSON or plain text). Devices react to it - printers print it,
+      displays show it, pumps take an order, CNCs load a program… Others store it in their inbox.</div>
+      <div class="sec">Send</div><textarea id="payload">${esc(d.data_hint)}</textarea>
+      <div style="margin-top:6px;display:flex;gap:8px"><button class="primary" onclick="sendData()">Send to ${d.id}</button>
+      <span class="muted" style="align-self:center">POST ${API}/devices/${d.id}/data</span></div>
+      <pre id="dataOut" class="muted">Response appears here.</pre>
+      <div class="sec">Inbox (last payloads received)</div>
+      <pre>${d.inbox.length? d.inbox.map(m=>`[${new Date(m.ts*1000).toLocaleTimeString()}] ${esc(JSON.stringify(m.data))}`).join("\n") : "(empty)"}</pre>
+      <div class="sec">Receive - live data stream</div>
+      <div class="muted">GET ${API}/devices/${d.id}/stream (Server-Sent Events, 1/s)</div>
+      <pre id="streamOut" style="max-height:220px">connecting…</pre>`;
+    startStream();
+  } else if (tab==="terminal"){
+    b.innerHTML = `<div id="term"><pre id="termout"></pre><form id="termin" onsubmit="termSend(event)"><span id="tprompt" style="font-family:Consolas,monospace;align-self:center"></span><input id="tline" autocomplete="off" placeholder="help"><button>Run</button></form></div>`;
+    $("#termout").textContent = termHist.join("\n") || `Connected to ${d.name} (${d.ip}). Type 'help'.\n`;
+    $("#tprompt").textContent = (d.spec.config.hostname || d.id).toLowerCase()+">";
+    $("#tline").focus();
+  } else if (tab==="state"){
+    b.innerHTML = `<pre>${esc(JSON.stringify(d.state, null, 2))}</pre>`;
+  }
+  if (tab!=="data") stopStream();
+}
+let stream=null;
+function startStream(){ stopStream(); stream = new EventSource(`${API}/devices/${current}/stream`);
+  stream.onmessage = m => { const o=$("#streamOut"); if(!o) return stopStream(); const j=JSON.parse(m.data);
+    o.textContent = `${new Date().toLocaleTimeString()}  status=${j.status}\n` + JSON.stringify(j.state,null,1); }; }
+function stopStream(){ if(stream){ stream.close(); stream=null; } }
+async function runCmd(btn){
+  const row = btn.closest(".cmd"), params = {};
+  row.querySelectorAll("[data-p]").forEach(i => params[i.dataset.p] = i.value);
+  try { const r = await api(`/devices/${current}/command`, {action: row.dataset.cmd, params});
+    $("#cmdOut").textContent = JSON.stringify(r.result, null, 2); toast(`✔ ${btn.textContent}`); }
+  catch(e){ $("#cmdOut").textContent = "Error: "+e.message; toast(e.message, true); }
+  refreshDetail(); loadDevices();
+}
+async function sendData(){
+  let raw = $("#payload").value;
+  try { JSON.parse(raw); } catch { raw = JSON.stringify(raw); }
+  try { const r = await api(`/devices/${current}/data`, raw); $("#dataOut").textContent = JSON.stringify(r.result, null, 2); toast("Payload delivered"); }
+  catch(e){ $("#dataOut").textContent = "Error: "+e.message; toast(e.message, true); }
+}
+let termHist = [];
+async function termSend(ev){
+  ev.preventDefault(); const inp=$("#tline"), line=inp.value; inp.value="";
+  if (line==="clear"){ termHist=[]; $("#termout").textContent=""; return; }
+  const r = await api(`/devices/${current}/shell`, {line}).catch(e=>({prompt:"", output:"% "+e.message}));
+  termHist.push(`${r.prompt}${line}`, r.output); termHist = termHist.slice(-200);
+  const o=$("#termout"); o.textContent = termHist.join("\n"); o.scrollTop = o.scrollHeight; inp.focus();
+}
+async function fixFault(name){ await api(`/devices/${current}/fault`, {clear:name}).catch(e=>toast(e.message,true)); refreshDetail(true); loadDevices(); }
+async function injectFault(){ const n=$("#faultSel").value; try{ await api(`/devices/${current}/fault`, {inject:n}); toast(`Injected ${n}`);}catch(e){toast(e.message,true)} refreshDetail(true); loadDevices(); }
+
+// ---------------------------------------------------------------- wiring
+document.addEventListener("click", e => {
+  const card = e.target.closest(".card"); if (card) return openDevice(card.dataset.id);
+  const ev = e.target.closest(".ev"); if (ev && ev.dataset.id) return openDevice(ev.dataset.id);
+  const cat = e.target.closest(".cat"); if (cat){ filterCat = cat.dataset.c || null; renderCats(); renderGrid(); return; }
+  const chip = e.target.closest("#statusChips .chip"); if (chip){ filterStatus = filterStatus===chip.dataset.s? null : chip.dataset.s; renderChips(); renderGrid(); return; }
+  const t = e.target.closest("#tabs div"); if (t){ tab = t.dataset.t; renderTab(); }
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape") closeDrawer(); });
+$("#search").addEventListener("input", renderGrid);
+$("#chaos").addEventListener("input", e => $("#chaosv").textContent = e.target.value);
+$("#chaos").addEventListener("change", e => api("/chaos", {level:+e.target.value}).then(()=>toast(`Chaos level ${e.target.value}`)));
+$("#outageBtn").addEventListener("click", () => api("/outage", {seconds:90}).then(()=>{toast("Power outage started (90 s)"); loadCompany();}));
+loadCompany(); loadDevices(); startEvents();
+setInterval(loadDevices, 2000);
+setInterval(() => refreshDetail(false), 1500);
+</script>
+</body>
+</html>

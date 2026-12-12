@@ -1,0 +1,25 @@
+{
+  "id": "KF-AP-004",
+  "name": "Production hall Wi-Fi AP 2",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE384-552425",
+  "firmware": "3.2.23",
+  "mac": "02:14:ea:81:82:b1",
+  "ip": "10.20.10.22",
+  "vlan": 10,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Ceiling"
+  },
+  "installed": "2019-12-17",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

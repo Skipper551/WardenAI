@@ -1,0 +1,27 @@
+{
+  "id": "SA-NC-004",
+  "name": "Ward B - Surgery nurse call station",
+  "type": "nurse_call",
+  "category": "Medical",
+  "manufacturer": "Carelink",
+  "model": "CL-Ward Station",
+  "serial": "CA177-762000",
+  "firmware": "5.3.8",
+  "mac": "02:1e:54:d2:d7:91",
+  "ip": "10.30.80.98",
+  "vlan": 80,
+  "uplink": "SA-SW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 3,
+    "zone": "Ward B - Surgery",
+    "room": "Nurses' station"
+  },
+  "installed": "2020-12-17",
+  "simulated": true,
+  "config": {
+    "ward": "Ward B - Surgery",
+    "rooms": 6,
+    "calls_per_hour": 12
+  }
+}

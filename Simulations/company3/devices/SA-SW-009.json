@@ -1,0 +1,26 @@
+{
+  "id": "SA-SW-009",
+  "name": "Pharmacy & CSSD switch",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE239-860289",
+  "firmware": "3.4.11",
+  "mac": "02:1e:e1:6f:42:c2",
+  "ip": "10.30.10.38",
+  "vlan": 10,
+  "uplink": "SA-SW-001",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Comms cabinet"
+  },
+  "installed": "2021-08-08",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "sw-pha"
+  }
+}

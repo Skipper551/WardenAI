@@ -1,0 +1,27 @@
+{
+  "id": "BO-PRN-003",
+  "name": "Floor 3 printer",
+  "type": "printer",
+  "category": "Printers",
+  "manufacturer": "Inkwell Dynamics",
+  "model": "IW-Laser 710",
+  "serial": "IN998-219915",
+  "firmware": "4.10.35",
+  "mac": "02:0a:b5:4d:3b:44",
+  "ip": "10.10.40.13",
+  "vlan": 40,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Print corner"
+  },
+  "installed": "2023-10-20",
+  "simulated": true,
+  "config": {
+    "color": true,
+    "jobs_per_hour": 20,
+    "ppm": 35
+  }
+}

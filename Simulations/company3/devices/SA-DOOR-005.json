@@ -1,0 +1,26 @@
+{
+  "id": "SA-DOOR-005",
+  "name": "Ward A - Internal medicine entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE996-708900",
+  "firmware": "4.2.11",
+  "mac": "02:1e:ed:cf:2f:46",
+  "ip": "10.30.60.20",
+  "vlan": 60,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Ward entrance"
+  },
+  "installed": "2025-02-26",
+  "simulated": true,
+  "config": {
+    "door": "Ward A - Internal medicine entrance",
+    "swipes_per_hour": 30
+  }
+}

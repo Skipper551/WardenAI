@@ -1,0 +1,23 @@
+{
+  "id": "KF-RAD-001",
+  "name": "Office radiator 1",
+  "type": "radiator",
+  "category": "Climate",
+  "manufacturer": "Calderra",
+  "model": "SmartValve TRV-2",
+  "serial": "CA729-140624",
+  "firmware": "4.7.23",
+  "mac": "02:14:85:09:95:81",
+  "ip": "10.20.50.14",
+  "vlan": 50,
+  "uplink": "KF-GW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Design studio"
+  },
+  "installed": "2019-12-09",
+  "simulated": true,
+  "config": {}
+}

@@ -1,0 +1,26 @@
+{
+  "id": "KF-GEN-001",
+  "name": "Standby diesel generator",
+  "type": "generator",
+  "category": "Power",
+  "manufacturer": "Dieselmark",
+  "model": "DM-250 Standby Genset",
+  "serial": "DI625-911132",
+  "firmware": "2.2.40",
+  "mac": "02:14:b7:aa:9e:5f",
+  "ip": "10.20.20.26",
+  "vlan": 20,
+  "uplink": "KF-SW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Yard"
+  },
+  "installed": "2022-03-22",
+  "simulated": true,
+  "config": {
+    "rated_kw": 400,
+    "tank_l": 3000
+  }
+}

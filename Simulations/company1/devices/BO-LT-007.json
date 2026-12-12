@@ -1,0 +1,29 @@
+{
+  "id": "BO-LT-007",
+  "name": "Laptop - Elena Wierzba",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO809-424683",
+  "firmware": "4.10.40",
+  "mac": "02:0a:a7:a4:09:9b",
+  "ip": "10.10.30.37",
+  "vlan": 30,
+  "uplink": "BO-AP-003",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Hot desk"
+  },
+  "installed": "2020-07-17",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS007",
+    "user": "Elena Wierzba",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.67,
+    "leave": 18.21
+  }
+}

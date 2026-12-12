@@ -1,0 +1,27 @@
+{
+  "id": "KF-TMP-001",
+  "name": "Office kitchen fridge - independent probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE168-853142",
+  "firmware": "5.0.16",
+  "mac": "02:14:f6:00:f9:f0",
+  "ip": "10.20.50.34",
+  "vlan": 50,
+  "uplink": "KF-GW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Kitchen"
+  },
+  "installed": "2020-10-01",
+  "simulated": true,
+  "config": {
+    "follows": "KF-FRG-001",
+    "max_c": 9,
+    "humidity": 60
+  }
+}

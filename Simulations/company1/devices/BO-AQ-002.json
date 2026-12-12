@@ -1,0 +1,23 @@
+{
+  "id": "BO-AQ-002",
+  "name": "Floor 2 air quality",
+  "type": "air_quality",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "AirSense Q3",
+  "serial": "SE595-996127",
+  "firmware": "2.7.17",
+  "mac": "02:0a:f0:42:7b:8d",
+  "ip": "10.10.50.48",
+  "vlan": 50,
+  "uplink": "BO-GW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Open space"
+  },
+  "installed": "2025-07-10",
+  "simulated": true,
+  "config": {}
+}

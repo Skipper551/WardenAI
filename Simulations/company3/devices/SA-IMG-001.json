@@ -1,0 +1,25 @@
+{
+  "id": "SA-IMG-001",
+  "name": "CT scanner - CT room",
+  "type": "imaging_scanner",
+  "category": "Imaging",
+  "manufacturer": "Radionyx",
+  "model": "RX-CT 128 Slice",
+  "serial": "RA769-618971",
+  "firmware": "4.4.15",
+  "mac": "02:1e:ba:a0:04:c4",
+  "ip": "10.30.80.121",
+  "vlan": 80,
+  "uplink": "SA-SW-007",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "CT room"
+  },
+  "installed": "2023-10-02",
+  "simulated": true,
+  "config": {
+    "modality": "CT"
+  }
+}

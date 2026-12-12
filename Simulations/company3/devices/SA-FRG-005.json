@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-005",
+  "name": "Reagent refrigerator 1",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Thermaxis",
+  "model": "CoolSense CX-400",
+  "serial": "TH372-969464",
+  "firmware": "2.5.4",
+  "mac": "02:1e:52:90:ad:ae",
+  "ip": "10.30.50.63",
+  "vlan": 50,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Core lab"
+  },
+  "installed": "2024-05-24",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 4,
+    "contents": "reagents",
+    "alarm_delta_c": 2
+  }
+}

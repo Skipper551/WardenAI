@@ -1,0 +1,23 @@
+{
+  "id": "SA-CAM-003",
+  "name": "Ambulance bay camera",
+  "type": "ip_camera",
+  "category": "Security",
+  "manufacturer": "Opticore",
+  "model": "OC-4K Dome",
+  "serial": "OP952-358911",
+  "firmware": "2.8.7",
+  "mac": "02:1e:27:60:81:5b",
+  "ip": "10.30.60.15",
+  "vlan": 60,
+  "uplink": "SA-SW-003",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Ambulance bay"
+  },
+  "installed": "2024-02-12",
+  "simulated": true,
+  "config": {}
+}

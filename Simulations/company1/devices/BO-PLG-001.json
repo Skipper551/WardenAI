@@ -1,0 +1,28 @@
+{
+  "id": "BO-PLG-001",
+  "name": "Kitchen smart plug - Kettle",
+  "type": "smart_plug",
+  "category": "Power",
+  "manufacturer": "Lumora",
+  "model": "PlugIQ 16A",
+  "serial": "LU824-271674",
+  "firmware": "2.5.2",
+  "mac": "02:0a:69:a8:cd:d5",
+  "ip": "10.10.20.17",
+  "vlan": 20,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2021-08-01",
+  "simulated": true,
+  "config": {
+    "load": "Kettle",
+    "load_w": 2000,
+    "duty": 0.05,
+    "schedule": "office"
+  }
+}

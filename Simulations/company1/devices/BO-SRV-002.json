@@ -1,0 +1,45 @@
+{
+  "id": "BO-SRV-002",
+  "name": "File server",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Corelith",
+  "model": "Stratus S2 1U",
+  "serial": "CO241-894679",
+  "firmware": "2.8.31",
+  "mac": "02:0a:bc:6d:91:cb",
+  "ip": "10.10.20.12",
+  "vlan": 20,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack A1"
+  },
+  "installed": "2022-05-02",
+  "simulated": true,
+  "config": {
+    "hostname": "bo-fs01",
+    "role": "Windows file server",
+    "os": "Windows Server (simulated)",
+    "services": [
+      "smb",
+      "dfs",
+      "shadow-copy"
+    ],
+    "base_load": 0.2,
+    "pattern": "web",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "C:": 200,
+      "D:": 8000
+    },
+    "rack": "A1",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.08
+  }
+}

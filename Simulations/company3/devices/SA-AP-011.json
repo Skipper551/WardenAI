@@ -1,0 +1,25 @@
+{
+  "id": "SA-AP-011",
+  "name": "Pharmacy & CSSD Wi-Fi AP 1",
+  "type": "access_point",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-AX6 Wi-Fi 6 AP",
+  "serial": "NE475-457398",
+  "firmware": "3.7.6",
+  "mac": "02:1e:17:7d:49:c3",
+  "ip": "10.30.10.39",
+  "vlan": 10,
+  "uplink": "SA-SW-009",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Pharmacy & CSSD",
+    "room": "Ceiling"
+  },
+  "installed": "2023-04-24",
+  "simulated": true,
+  "config": {
+    "capacity": 30
+  }
+}

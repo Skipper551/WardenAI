@@ -1,0 +1,27 @@
+{
+  "id": "SA-NC-003",
+  "name": "Ward A - Internal medicine nurse call station",
+  "type": "nurse_call",
+  "category": "Medical",
+  "manufacturer": "Carelink",
+  "model": "CL-Ward Station",
+  "serial": "CA382-920389",
+  "firmware": "2.8.8",
+  "mac": "02:1e:78:47:1c:41",
+  "ip": "10.30.80.75",
+  "vlan": 80,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Nurses' station"
+  },
+  "installed": "2025-09-10",
+  "simulated": true,
+  "config": {
+    "ward": "Ward A - Internal medicine",
+    "rooms": 6,
+    "calls_per_hour": 12
+  }
+}

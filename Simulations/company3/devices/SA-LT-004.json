@@ -1,0 +1,29 @@
+{
+  "id": "SA-LT-004",
+  "name": "Laptop - Katarzyna Głowacka",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO636-807776",
+  "firmware": "1.1.9",
+  "mac": "02:1e:e2:f3:45:d4",
+  "ip": "10.30.30.41",
+  "vlan": 30,
+  "uplink": "SA-AP-012",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2019-08-09",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS004",
+    "user": "Katarzyna Głowacka",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 9.44,
+    "leave": 17.47
+  }
+}

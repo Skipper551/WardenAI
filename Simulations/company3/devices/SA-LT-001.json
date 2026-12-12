@@ -1,0 +1,29 @@
+{
+  "id": "SA-LT-001",
+  "name": "Laptop - Magdalena Głowacka",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO779-858180",
+  "firmware": "1.7.23",
+  "mac": "02:1e:ef:17:78:0b",
+  "ip": "10.30.30.38",
+  "vlan": 30,
+  "uplink": "SA-AP-012",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Offices"
+  },
+  "installed": "2022-02-13",
+  "simulated": true,
+  "config": {
+    "hostname": "SA-WS001",
+    "user": "Magdalena Głowacka",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.58,
+    "leave": 16.66
+  }
+}

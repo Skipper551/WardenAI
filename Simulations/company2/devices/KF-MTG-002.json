@@ -1,0 +1,26 @@
+{
+  "id": "KF-MTG-002",
+  "name": "Meeting room 'Piston' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI697-850259",
+  "firmware": "2.7.26",
+  "mac": "02:14:70:66:b3:0d",
+  "ip": "10.20.50.29",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Meeting room Piston"
+  },
+  "installed": "2025-09-16",
+  "simulated": true,
+  "config": {
+    "room": "Piston",
+    "seats": 8
+  }
+}

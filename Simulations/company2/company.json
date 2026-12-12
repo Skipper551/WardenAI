@@ -1,0 +1,536 @@
+{
+  "name": "Kestrel Forge Engineering",
+  "legal_name": "Kestrel Forge Engineering S.A. (fictional)",
+  "industry": "Engineering & precision manufacturing",
+  "tagline": "Design office + CNC/robot production hall + 3D-printing prototype lab + HPC cluster",
+  "description": "Fictional engineering company designing and machining custom mechanical parts.",
+  "address": {
+    "street": "ul. Wymyślona 7",
+    "city": "Wrocław",
+    "country": "Poland",
+    "note": "fictional address"
+  },
+  "founded": 2004,
+  "employees": 90,
+  "schedule": "shifts",
+  "indoor_c": 19.0,
+  "server_room_c": 22.0,
+  "network": {
+    "cidr": "10.20.0.0/16",
+    "domain": "kestrelforge.lan",
+    "wan_ip": "203.0.113.20"
+  },
+  "dashboard_port": 8002,
+  "console_port": 2302,
+  "chaos": 3,
+  "telemetry_interval_s": 300,
+  "outage_rate_h": 0.03,
+  "id": "company2",
+  "people": [
+    {
+      "name": "Laura Grabowska",
+      "badge": "71464",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Joanna Borowiec",
+      "badge": "98696",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Tomasz Kruk",
+      "badge": "68020",
+      "role": "Logistics"
+    },
+    {
+      "name": "Katarzyna Quinn",
+      "badge": "79177",
+      "role": "Production planner"
+    },
+    {
+      "name": "Joanna Malina",
+      "badge": "74784",
+      "role": "Shift lead"
+    },
+    {
+      "name": "Mia Borowiec",
+      "badge": "62726",
+      "role": "Production planner"
+    },
+    {
+      "name": "Liam Sadowska",
+      "badge": "65799",
+      "role": "Logistics"
+    },
+    {
+      "name": "Katarzyna Pietrzyk",
+      "badge": "42580",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Emilia Głowacka",
+      "badge": "74527",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Katarzyna Fairley",
+      "badge": "33229",
+      "role": "Design engineer"
+    },
+    {
+      "name": "Katarzyna Sosna",
+      "badge": "44171",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Paweł Borowiec",
+      "badge": "36433",
+      "role": "Design engineer"
+    },
+    {
+      "name": "Ida Sadowska",
+      "badge": "38920",
+      "role": "Technician"
+    },
+    {
+      "name": "Dawid Malina",
+      "badge": "50390",
+      "role": "Production planner"
+    },
+    {
+      "name": "Joanna Jaworska",
+      "badge": "48280",
+      "role": "Production planner"
+    },
+    {
+      "name": "Oskar Thorne",
+      "badge": "41765",
+      "role": "Production planner"
+    },
+    {
+      "name": "Tomasz Sikora",
+      "badge": "35506",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Igor Pietrzyk",
+      "badge": "85081",
+      "role": "Production planner"
+    },
+    {
+      "name": "Ida Kruk",
+      "badge": "30715",
+      "role": "Technician"
+    },
+    {
+      "name": "Elena Quinn",
+      "badge": "55733",
+      "role": "Production planner"
+    },
+    {
+      "name": "Jakub Borowiec",
+      "badge": "86973",
+      "role": "Production planner"
+    },
+    {
+      "name": "Anna Zielińska",
+      "badge": "97282",
+      "role": "IT admin"
+    },
+    {
+      "name": "Laura Orzeł",
+      "badge": "51830",
+      "role": "Design engineer"
+    },
+    {
+      "name": "Julia Fairley",
+      "badge": "32133",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Sofia Halden",
+      "badge": "49620",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Elena Lis",
+      "badge": "97047",
+      "role": "IT admin"
+    },
+    {
+      "name": "Oskar Sadowska",
+      "badge": "67633",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Anna Lis",
+      "badge": "55476",
+      "role": "Logistics"
+    },
+    {
+      "name": "Oskar Brook",
+      "badge": "89184",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Piotr Głowacka",
+      "badge": "23270",
+      "role": "Technician"
+    },
+    {
+      "name": "Zofia Grabowska",
+      "badge": "11680",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Marek Głowacka",
+      "badge": "60292",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Szymon Borowiec",
+      "badge": "78474",
+      "role": "Design engineer"
+    },
+    {
+      "name": "Krzysztof Kruk",
+      "badge": "71274",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Lucas Krzak",
+      "badge": "66028",
+      "role": "Logistics"
+    },
+    {
+      "name": "Adam Vance",
+      "badge": "95252",
+      "role": "Technician"
+    },
+    {
+      "name": "Liam Sikora",
+      "badge": "32647",
+      "role": "Design engineer"
+    },
+    {
+      "name": "Natalia Brzoza",
+      "badge": "71573",
+      "role": "Shift lead"
+    },
+    {
+      "name": "Natalia Zielińska",
+      "badge": "82605",
+      "role": "Technician"
+    },
+    {
+      "name": "Piotr Wrona",
+      "badge": "64782",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Marta Pietrzyk",
+      "badge": "92260",
+      "role": "Shift lead"
+    },
+    {
+      "name": "Noah Grabowska",
+      "badge": "59177",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Sofia Dąbek",
+      "badge": "50713",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Adam Borowiec",
+      "badge": "23118",
+      "role": "Shift lead"
+    },
+    {
+      "name": "Elena Wierzba",
+      "badge": "83592",
+      "role": "Logistics"
+    },
+    {
+      "name": "Sofia Sosna",
+      "badge": "80645",
+      "role": "IT admin"
+    },
+    {
+      "name": "Jakub Krzak",
+      "badge": "42197",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Sofia Wierzba",
+      "badge": "25739",
+      "role": "Shift lead"
+    },
+    {
+      "name": "Bartosz Vance",
+      "badge": "38907",
+      "role": "Production planner"
+    },
+    {
+      "name": "Helena Sikora",
+      "badge": "70961",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Tomasz Orzeł",
+      "badge": "82387",
+      "role": "Technician"
+    },
+    {
+      "name": "Liam Wilk",
+      "badge": "54778",
+      "role": "Technician"
+    },
+    {
+      "name": "Krzysztof Malina",
+      "badge": "20816",
+      "role": "Production planner"
+    },
+    {
+      "name": "Olga Grabowska",
+      "badge": "35395",
+      "role": "Technician"
+    },
+    {
+      "name": "Kamil Borowiec",
+      "badge": "30663",
+      "role": "Logistics"
+    },
+    {
+      "name": "Piotr Halden",
+      "badge": "15920",
+      "role": "Production planner"
+    },
+    {
+      "name": "Julia Wilk",
+      "badge": "36460",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Michał Brook",
+      "badge": "61919",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Kamil Marlow",
+      "badge": "63129",
+      "role": "Production planner"
+    },
+    {
+      "name": "Ewa Orzeł",
+      "badge": "20173",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Tomasz Mróz",
+      "badge": "84954",
+      "role": "Logistics"
+    },
+    {
+      "name": "Szymon Mróz",
+      "badge": "26490",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Olga Wierzba",
+      "badge": "65898",
+      "role": "Production planner"
+    },
+    {
+      "name": "Paweł Halden",
+      "badge": "34636",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Ida Brzoza",
+      "badge": "92628",
+      "role": "Technician"
+    },
+    {
+      "name": "Julia Borowiec",
+      "badge": "12839",
+      "role": "IT admin"
+    },
+    {
+      "name": "Emilia Halden",
+      "badge": "38274",
+      "role": "Technician"
+    },
+    {
+      "name": "Lucas Nowicki",
+      "badge": "55154",
+      "role": "Production planner"
+    },
+    {
+      "name": "Krzysztof Fairley",
+      "badge": "18400",
+      "role": "IT admin"
+    },
+    {
+      "name": "Adam Wilk",
+      "badge": "50608",
+      "role": "Technician"
+    },
+    {
+      "name": "Szymon Sikora",
+      "badge": "47858",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Emilia Orzeł",
+      "badge": "59929",
+      "role": "Production planner"
+    },
+    {
+      "name": "Dawid Ashby",
+      "badge": "60098",
+      "role": "Shift lead"
+    },
+    {
+      "name": "Bartosz Wierzba",
+      "badge": "80036",
+      "role": "Technician"
+    },
+    {
+      "name": "Magdalena Brook",
+      "badge": "21507",
+      "role": "Production planner"
+    },
+    {
+      "name": "Natalia Halden",
+      "badge": "38946",
+      "role": "CNC operator"
+    },
+    {
+      "name": "Katarzyna Brook",
+      "badge": "42480",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Olga Głowacka",
+      "badge": "41703",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Magdalena Ashby",
+      "badge": "22020",
+      "role": "Logistics"
+    },
+    {
+      "name": "Magdalena Vance",
+      "badge": "16795",
+      "role": "Production planner"
+    },
+    {
+      "name": "Laura Wilk",
+      "badge": "77970",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Krzysztof Quinn",
+      "badge": "44430",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Szymon Quinn",
+      "badge": "41081",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Joanna Wilk",
+      "badge": "81534",
+      "role": "Electrical engineer"
+    },
+    {
+      "name": "Noah Wilk",
+      "badge": "30318",
+      "role": "Technician"
+    },
+    {
+      "name": "Szymon Grabowska",
+      "badge": "94899",
+      "role": "Logistics"
+    },
+    {
+      "name": "Piotr Pietrzyk",
+      "badge": "29878",
+      "role": "Mechanical engineer"
+    },
+    {
+      "name": "Jakub Sadowska",
+      "badge": "90812",
+      "role": "Technician"
+    },
+    {
+      "name": "Olga Mróz",
+      "badge": "57896",
+      "role": "Quality inspector"
+    },
+    {
+      "name": "Sofia Krzak",
+      "badge": "27679",
+      "role": "Mechanical engineer"
+    }
+  ],
+  "device_count": 147,
+  "zones": [
+    {
+      "key": "CORE",
+      "name": "Server room",
+      "building": "Office block",
+      "floor": 0,
+      "switch": "KF-SW-001"
+    },
+    {
+      "key": "DC",
+      "name": "Server room",
+      "building": "Office block",
+      "floor": 0,
+      "switch": "KF-SW-002",
+      "ap": [],
+      "gw": "KF-GW-001"
+    },
+    {
+      "key": "ENG",
+      "name": "Engineering office",
+      "building": "Office block",
+      "floor": 1,
+      "switch": "KF-SW-003",
+      "ap": [
+        "KF-AP-001",
+        "KF-AP-002"
+      ],
+      "gw": "KF-GW-002"
+    },
+    {
+      "key": "HALL",
+      "name": "Production hall",
+      "building": "Production hall",
+      "floor": 0,
+      "switch": "KF-SW-004",
+      "ap": [
+        "KF-AP-003",
+        "KF-AP-004",
+        "KF-AP-005"
+      ],
+      "gw": "KF-GW-003"
+    },
+    {
+      "key": "LAB",
+      "name": "Prototype lab",
+      "building": "Office block",
+      "floor": 0,
+      "switch": "KF-SW-005",
+      "ap": [
+        "KF-AP-006"
+      ],
+      "gw": "KF-GW-004"
+    }
+  ]
+}

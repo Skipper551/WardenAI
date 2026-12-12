@@ -1,0 +1,26 @@
+{
+  "id": "KF-MTG-001",
+  "name": "Meeting room 'Gear' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI903-796580",
+  "firmware": "1.6.0",
+  "mac": "02:14:f8:fc:d2:36",
+  "ip": "10.20.50.28",
+  "vlan": 50,
+  "uplink": "KF-SW-003",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Meeting room Gear"
+  },
+  "installed": "2020-01-07",
+  "simulated": true,
+  "config": {
+    "room": "Gear",
+    "seats": 8
+  }
+}

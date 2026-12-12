@@ -1,0 +1,26 @@
+{
+  "id": "SA-DOOR-001",
+  "name": "Data centre door",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE143-902158",
+  "firmware": "2.1.24",
+  "mac": "02:1e:13:fa:92:90",
+  "ip": "10.30.60.11",
+  "vlan": 60,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Data centre"
+  },
+  "installed": "2020-03-06",
+  "simulated": true,
+  "config": {
+    "door": "Data centre",
+    "swipes_per_hour": 1
+  }
+}

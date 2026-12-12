@@ -1,0 +1,26 @@
+{
+  "id": "SA-DOOR-008",
+  "name": "Main entrance",
+  "type": "door_access",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "AccessPoint R20 Reader",
+  "serial": "SE510-943704",
+  "firmware": "1.1.1",
+  "mac": "02:1e:d9:db:95:11",
+  "ip": "10.30.60.26",
+  "vlan": 60,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Main entrance"
+  },
+  "installed": "2019-02-21",
+  "simulated": true,
+  "config": {
+    "door": "Main entrance",
+    "swipes_per_hour": 80
+  }
+}

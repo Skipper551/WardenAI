@@ -1,0 +1,28 @@
+{
+  "id": "BO-PLG-002",
+  "name": "Kitchen smart plug - Microwave",
+  "type": "smart_plug",
+  "category": "Power",
+  "manufacturer": "Lumora",
+  "model": "PlugIQ 16A",
+  "serial": "LU151-764220",
+  "firmware": "3.3.33",
+  "mac": "02:0a:36:c8:d5:dc",
+  "ip": "10.10.20.18",
+  "vlan": 20,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2019-02-12",
+  "simulated": true,
+  "config": {
+    "load": "Microwave",
+    "load_w": 1100,
+    "duty": 0.05,
+    "schedule": "office"
+  }
+}

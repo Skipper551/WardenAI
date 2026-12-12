@@ -1,0 +1,26 @@
+{
+  "id": "KF-PLC-001",
+  "name": "Line 1 PLC",
+  "type": "plc",
+  "category": "Automation",
+  "manufacturer": "Automax",
+  "model": "AX-1500 CPU",
+  "serial": "AU540-267990",
+  "firmware": "6.7.10",
+  "mac": "02:14:75:81:a3:a1",
+  "ip": "10.20.70.22",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Control cabinet 1"
+  },
+  "installed": "2022-08-13",
+  "simulated": true,
+  "config": {
+    "program": "LINE1_CTRL_v3.0",
+    "io_points": 128
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-002",
+  "name": "Intensive care unit medication fridge",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR446-723390",
+  "firmware": "4.7.8",
+  "mac": "02:1e:69:9b:53:0d",
+  "ip": "10.30.50.26",
+  "vlan": 50,
+  "uplink": "SA-SW-004",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Intensive care unit",
+    "room": "Medication room"
+  },
+  "installed": "2020-12-27",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 5,
+    "contents": "medicines 2-8°C",
+    "alarm_delta_c": 2
+  }
+}

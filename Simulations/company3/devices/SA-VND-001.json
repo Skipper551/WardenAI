@@ -1,0 +1,25 @@
+{
+  "id": "SA-VND-001",
+  "name": "Main lobby vending machine",
+  "type": "vending_machine",
+  "category": "Amenities",
+  "manufacturer": "Vendico",
+  "model": "SnackTower V8",
+  "serial": "VE745-173726",
+  "firmware": "4.6.1",
+  "mac": "02:1e:c2:57:40:14",
+  "ip": "10.30.50.88",
+  "vlan": 50,
+  "uplink": "SA-SW-010",
+  "location": {
+    "building": "Admin wing",
+    "floor": 1,
+    "zone": "Administration",
+    "room": "Main lobby"
+  },
+  "installed": "2025-08-08",
+  "simulated": true,
+  "config": {
+    "sales_per_hour": 20
+  }
+}

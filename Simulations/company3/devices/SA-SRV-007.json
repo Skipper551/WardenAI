@@ -1,0 +1,45 @@
+{
+  "id": "SA-SRV-007",
+  "name": "Domain controller",
+  "type": "server",
+  "category": "Servers",
+  "manufacturer": "Ironvale Systems",
+  "model": "IV-R740 2U",
+  "serial": "IR729-360999",
+  "firmware": "6.1.3",
+  "mac": "02:1e:21:76:f6:05",
+  "ip": "10.30.20.17",
+  "vlan": 20,
+  "uplink": "SA-SW-002",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R2"
+  },
+  "installed": "2024-08-24",
+  "simulated": true,
+  "config": {
+    "hostname": "sa-dc01",
+    "role": "Windows AD / DNS",
+    "os": "Windows Server (simulated)",
+    "services": [
+      "adds",
+      "dns",
+      "ntp"
+    ],
+    "base_load": 0.12,
+    "pattern": "steady",
+    "cores": 32,
+    "ram_gb": 128,
+    "disks": {
+      "/": 240,
+      "/data": 4000
+    },
+    "rack": "R2",
+    "idle_w": 140,
+    "w_per_pct": 3.0,
+    "net_mbps": 400,
+    "disk_growth_pct_h": 0.05
+  }
+}

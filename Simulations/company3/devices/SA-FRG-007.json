@@ -1,0 +1,27 @@
+{
+  "id": "SA-FRG-007",
+  "name": "Blood bank refrigerator",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR156-236491",
+  "firmware": "5.1.11",
+  "mac": "02:1e:1b:43:1d:aa",
+  "ip": "10.30.50.67",
+  "vlan": 50,
+  "uplink": "SA-SW-008",
+  "location": {
+    "building": "Main building",
+    "floor": 1,
+    "zone": "Laboratory",
+    "room": "Blood bank"
+  },
+  "installed": "2021-11-04",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 4,
+    "contents": "red cell units",
+    "alarm_delta_c": 2
+  }
+}

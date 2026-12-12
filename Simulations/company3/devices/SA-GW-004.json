@@ -1,0 +1,25 @@
+{
+  "id": "SA-GW-004",
+  "name": "Ward A - Internal medicine IoT gateway",
+  "type": "iot_gateway",
+  "category": "Network",
+  "manufacturer": "Zygonet",
+  "model": "ZG-Hub 3 Zigbee/LoRa",
+  "serial": "ZY234-762300",
+  "firmware": "1.11.18",
+  "mac": "02:1e:b8:dd:bf:ed",
+  "ip": "10.30.10.27",
+  "vlan": 10,
+  "uplink": "SA-SW-005",
+  "location": {
+    "building": "Main building",
+    "floor": 2,
+    "zone": "Ward A - Internal medicine",
+    "room": "Comms cabinet"
+  },
+  "installed": "2024-07-29",
+  "simulated": true,
+  "config": {
+    "protocol": "Zigbee 3.0"
+  }
+}

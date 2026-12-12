@@ -1,0 +1,25 @@
+{
+  "id": "BO-LGT-013",
+  "name": "Floor 3 lights - Open space 3",
+  "type": "smart_light",
+  "category": "Lighting",
+  "manufacturer": "Lumora",
+  "model": "LinearLED Pro DALI",
+  "serial": "LU972-230705",
+  "firmware": "1.6.21",
+  "mac": "02:0a:6f:b0:ba:5c",
+  "ip": "10.10.50.65",
+  "vlan": 50,
+  "uplink": "BO-SW-005",
+  "location": {
+    "building": "HQ",
+    "floor": 3,
+    "zone": "Floor 3",
+    "room": "Open space"
+  },
+  "installed": "2020-09-17",
+  "simulated": true,
+  "config": {
+    "fixtures": 8
+  }
+}

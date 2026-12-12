@@ -1,0 +1,27 @@
+{
+  "id": "BO-FRG-001",
+  "name": "Kitchen fridge (F1)",
+  "type": "smart_cooler",
+  "category": "Refrigeration",
+  "manufacturer": "Kryovale",
+  "model": "ChillCab KC-300",
+  "serial": "KR914-991721",
+  "firmware": "2.11.30",
+  "mac": "02:0a:c6:21:ca:0f",
+  "ip": "10.10.50.78",
+  "vlan": 50,
+  "uplink": "BO-SW-003",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Kitchen"
+  },
+  "installed": "2019-05-28",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 5,
+    "contents": "food & milk",
+    "alarm_delta_c": 3
+  }
+}

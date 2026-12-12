@@ -1,0 +1,26 @@
+{
+  "id": "BO-MTG-003",
+  "name": "Meeting room 'Tatra' display",
+  "type": "meeting_display",
+  "category": "Amenities",
+  "manufacturer": "Visiora",
+  "model": "RoomView 65 Touch",
+  "serial": "VI470-403756",
+  "firmware": "5.8.3",
+  "mac": "02:0a:6e:8a:30:76",
+  "ip": "10.10.50.50",
+  "vlan": 50,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Meeting room Tatra"
+  },
+  "installed": "2020-12-12",
+  "simulated": true,
+  "config": {
+    "room": "Tatra",
+    "seats": 6
+  }
+}

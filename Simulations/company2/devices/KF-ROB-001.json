@@ -1,0 +1,26 @@
+{
+  "id": "KF-ROB-001",
+  "name": "Robot cell 1",
+  "type": "robot_arm",
+  "category": "Automation",
+  "manufacturer": "Kinetra",
+  "model": "KR-10 Cobot",
+  "serial": "KI468-695975",
+  "firmware": "4.5.23",
+  "mac": "02:14:75:b5:b4:8b",
+  "ip": "10.20.70.18",
+  "vlan": 70,
+  "uplink": "KF-SW-004",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Cell 1"
+  },
+  "installed": "2021-10-13",
+  "simulated": true,
+  "config": {
+    "task": "Machine tending CNC",
+    "cycle_s": 18
+  }
+}

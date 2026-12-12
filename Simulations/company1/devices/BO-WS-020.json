@@ -1,0 +1,29 @@
+{
+  "id": "BO-WS-020",
+  "name": "PC - Filip Sosna",
+  "type": "workstation",
+  "category": "Computers",
+  "manufacturer": "Corelith",
+  "model": "Vertex D7 Desktop",
+  "serial": "CO423-442509",
+  "firmware": "5.9.0",
+  "mac": "02:0a:b2:62:c2:39",
+  "ip": "10.10.30.36",
+  "vlan": 30,
+  "uplink": "BO-SW-004",
+  "location": {
+    "building": "HQ",
+    "floor": 2,
+    "zone": "Floor 2",
+    "room": "Corner office"
+  },
+  "installed": "2022-12-09",
+  "simulated": true,
+  "config": {
+    "hostname": "BO-WS020",
+    "user": "Filip Sosna",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 7.01,
+    "leave": 16.38
+  }
+}

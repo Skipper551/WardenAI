@@ -1,0 +1,29 @@
+{
+  "id": "KF-LT-005",
+  "name": "Laptop - Ida Kruk",
+  "type": "laptop",
+  "category": "Computers",
+  "manufacturer": "Novabyte",
+  "model": "TravelPro X13",
+  "serial": "NO347-548622",
+  "firmware": "1.5.10",
+  "mac": "02:14:2f:32:e1:01",
+  "ip": "10.20.30.29",
+  "vlan": 30,
+  "uplink": "KF-AP-001",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Hot desk"
+  },
+  "installed": "2024-03-20",
+  "simulated": true,
+  "config": {
+    "hostname": "KF-WS005",
+    "user": "Ida Kruk",
+    "os": "Windows 11 Pro (simulated)",
+    "arrive": 8.74,
+    "leave": 18.11
+  }
+}
