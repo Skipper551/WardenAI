@@ -1,0 +1,29 @@
+{
+  "total_evaluations": 10000,
+  "true_positives": 7500,
+  "true_negatives": 2500,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "sensitivity": 1.0,
+  "specificity": 1.0,
+  "f1_score": 1.0,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0,
+  "balanced_accuracy": 1.0,
+  "negative_predictive_value": 1.0,
+  "confusion_matrix": [
+    [
+      2500,
+      0
+    ],
+    [
+      0,
+      7500
+    ]
+  ],
+  "unique_cases": 100,
+  "scope": "Synthetic deterministic policy evaluation"
+}
