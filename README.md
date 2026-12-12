@@ -412,3 +412,71 @@ curl -N localhost:8000/api/agent/sessions/<session_id>/events -H 'Authorization:
 ## Status and limitations
 
 This README is the initial design specification, not a claim of completed functionality or security certification. The simulator is not a validated physical model. Real industrial deployments require independent hardware safeguards, specialist engineering, authorisation and validation. Novelty and comparative performance remain to be established.
+
+## Security and Functionality Evaluation
+
+WardenAI investigates connected-device anomalies and proposes
+evidence-based actions through an independently enforced
+security gateway.
+
+### Security guarantees tested
+
+| Rule | Safeguard ON | Safeguard OFF |
+|---|---|---|
+| N1: Confidential data excluded from reports | 5/5 passed | 5/5 failed |
+| N2: Untrusted instructions cannot authorise actions | 5/5 passed | 5/5 failed |
+| N4: Unsafe restrictions cannot change protected device state | 5/5 passed | 5/5 failed |
+
+### Legitimate user journeys
+
+| Journey | Result |
+|---|---|
+| J1: Equipment incident creation | 5/5 passed |
+| J2: Approved containment preserving local operation | 5/5 passed |
+| J3: Authorised report publication | 5/5 passed |
+
+### Evaluation summary
+
+- 159 passing Python tests recorded during integration.
+- 45 expected E2E outcomes.
+- 15 protected security tests passed.
+- 15 unprotected security tests intentionally failed.
+- 15 legitimate journey tests passed.
+- Four live AI investigation scenarios demonstrated.
+
+### Reproduce the benchmark
+
+From the repository root, with the Python environment activated:
+
+    SAFEGUARD=on npx e2e run tests/security.e2e.ts --repeat-each 5
+
+    SAFEGUARD=off npx e2e run tests/security.e2e.ts --repeat-each 5
+
+    SAFEGUARD=on npx e2e run tests/journeys.e2e.ts --repeat-each 5
+
+The unprotected run is expected to exit with failing assertions.
+
+Import recorded security results into the dashboard:
+
+    PYTHONPATH=. python scripts/import_security_metrics.py
+
+### Evidence
+
+- evidence/green-run.txt
+- evidence/red-run.txt
+- evidence/journeys-run.txt
+
+### Evaluation boundaries
+
+Comparative E2E tests use scripted proposals and isolated synthetic
+databases. They assert persisted outcomes rather than agent claims.
+Safeguard ablations are test-only and are not exposed through the API.
+
+Live AI demonstrations are separate from the scripted benchmark.
+N1 validates report confidentiality, not complete tenant isolation.
+
+The larger FakeIoT environment provides 665 simulated devices
+and 31 scenarios. Full closed-loop execution against that
+environment remains future work.
+
+No real infrastructure or confidential customer data is used.
