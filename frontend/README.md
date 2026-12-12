@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# WardenAI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+One operations screen: live device status, agent chat, streaming tool calls, the agent's
+explanations and gateway decisions, approval, before/after device security state and security tests.
 
-Currently, two official plugins are available:
+React + TypeScript + Vite, Tailwind, lucide-react, Recharts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run
 
-## React Compiler
+Start the backend (from the repo root), with `WARDEN_OPERATOR_TOKEN` set in your shell or in the repo-root `.env`:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+AGENT_DEV_SCENARIO=conflicting_telemetry python -m uvicorn backend.agent.dev.app:app --port 8000
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+The Vite dev server proxies `/api` and `/health` to `http://localhost:8000` (override with
+`WARDEN_API_URL`) and adds `Authorization: Bearer $WARDEN_OPERATOR_TOKEN` there. The token is read
+from the process environment or the repo-root `.env` without a `VITE_` prefix, so it never reaches
+the browser bundle. Investigations need `ANTHROPIC_API_KEY` on the backend.
+
+Without a backend: `VITE_USE_MOCKS=true npm run dev`. The fixtures in `src/fixtures` were captured
+from the backend's own endpoints; the agent session was recorded through the real workflow,
+stand-in gateway and executor with scripted Claude responses, so its wording is sample text.
+
+## Layout
+
+- `src/pages/Operations.tsx`: the screen
+- `src/components/`: panels (AgentChat, InvestigationLog, IncidentPanel, GatewayVerdict, BeforeAfter, SecurityEvidence, ...)
+- `src/services/api.ts`: all backend calls and the mock switch; `src/services/agentStream.ts`: fetch-based SSE reader
+- `src/hooks/useAgentSession.ts`: folds the agent event stream into screen state
+- `src/types/`: shapes from `backend/models.py` and `backend/agent/schemas.py`
