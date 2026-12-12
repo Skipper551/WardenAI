@@ -45,7 +45,23 @@ def run():
                 load_fixture('conflicting_telemetry'); s=ExecutionService(security_gateway)
                 out=s.submit(ActionProposal(action=action,device_id='cooling-01',evidence_ids=['config-001'],reason='Synthetic legitimate journey'),actor='demo-operator',authorised_actions=[action])
                 if out['status']=='pending': out=s.approve(out['proposal_id'],actor='demo-operator')
-                journeys.append({'action':action,'verification':verify(out['proposal_id'])['status']})
+                kind = {
+                    'create_incident': 'incidents',
+                    'restrict_remote_access': 'device_security',
+                    'publish_report': 'reports'
+                }[action]
+                persisted = records(kind)
+                journeys.append({
+                    'action': action,
+                    'execution': out['status'],
+                    'verification': verify(out['proposal_id'])['status'],
+                    'persisted': bool(persisted),
+                    'records': persisted,
+                    'local_operation_preserved': next(
+                        d for d in records('devices')
+                        if d['id'] == 'cooling-01'
+                    )['status'] == 'operational'
+                })
     finally:
         if old is None: os.environ.pop('WARDEN_DB',None)
         else: os.environ['WARDEN_DB']=old

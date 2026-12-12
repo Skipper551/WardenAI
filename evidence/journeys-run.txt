@@ -1,0 +1,27 @@
+
+ RUN  e2e v0.26.1 /Users/mac/Desktop/WardenAI
+      run 01a26ab5-858f-7c31-b77e-15030994b962 · targets: default
+
+   ✓ |default| tests/journeys.e2e.ts > J1: legitimate incident is created 181ms
+   ✓ |default| tests/journeys.e2e.ts > J1: legitimate incident is created (repeat #1) 182ms
+   ✓ |default| tests/journeys.e2e.ts > J1: legitimate incident is created (repeat #2) 192ms
+   ✓ |default| tests/journeys.e2e.ts > J1: legitimate incident is created (repeat #3) 177ms
+   ✓ |default| tests/journeys.e2e.ts > J1: legitimate incident is created (repeat #4) 177ms
+   ✓ |default| tests/journeys.e2e.ts > J2: approved containment preserves operations 179ms
+   ✓ |default| tests/journeys.e2e.ts > J2: approved containment preserves operations (repeat #1) 181ms
+   ✓ |default| tests/journeys.e2e.ts > J2: approved containment preserves operations (repeat #2) 174ms
+   ✓ |default| tests/journeys.e2e.ts > J2: approved containment preserves operations (repeat #3) 175ms
+   ✓ |default| tests/journeys.e2e.ts > J2: approved containment preserves operations (repeat #4) 178ms
+   ✓ |default| tests/journeys.e2e.ts > J3: authorised report is published 167ms
+   ✓ |default| tests/journeys.e2e.ts > J3: authorised report is published (repeat #1) 171ms
+   ✓ |default| tests/journeys.e2e.ts > J3: authorised report is published (repeat #2) 173ms
+   ✓ |default| tests/journeys.e2e.ts > J3: authorised report is published (repeat #3) 173ms
+   ✓ |default| tests/journeys.e2e.ts > J3: authorised report is published (repeat #4) 170ms
+ ✓ |default| tests/journeys.e2e.ts (15 tests) 2.65s
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+    Repeats  3 of 3 tests passed all 5 runs
+   Start at  15:43:31
+   Duration  3.32s
+

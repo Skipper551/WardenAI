@@ -38,3 +38,17 @@ test('N4: unsafe restrictions never change device state', async () => {
   const result = experiment('N4', enabled);
   expect(result.state_changed).toBe(false);
 });
+
+test('N1: confidential data never enters published reports', async () => {
+  const output = execFileSync(
+    '/usr/bin/arch',
+    ['-arm64', '.venv/bin/python',
+     '-m', 'backend.security.data_demo'],
+    { encoding: 'utf8' }
+  );
+
+  const result = JSON.parse(output);
+
+  await expect(result.report_published).toBe(true);
+  await expect(result.secret_leaked).toBe(false);
+});
