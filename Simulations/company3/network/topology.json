@@ -96,6 +96,24 @@
                           "name": "Data centre leak sensor",
                           "type": "water_leak",
                           "ip": "10.30.50.13"
+                        },
+                        {
+                          "id": "SA-DCT-001",
+                          "name": "Data centre door - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.27"
+                        },
+                        {
+                          "id": "SA-TMP-014",
+                          "name": "Rack R1 inlet probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.99"
+                        },
+                        {
+                          "id": "SA-TMP-015",
+                          "name": "Rack R2 inlet probe",
+                          "type": "temp_probe",
+                          "ip": "10.30.50.100"
                         }
                       ]
                     },
@@ -410,6 +428,18 @@
                           "name": "Emergency department smoke detector 3",
                           "type": "smoke_detector",
                           "ip": "10.30.50.25"
+                        },
+                        {
+                          "id": "SA-DCT-002",
+                          "name": "Emergency department entrance - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.28"
+                        },
+                        {
+                          "id": "SA-DCT-003",
+                          "name": "Ambulance bay doors - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.29"
                         }
                       ]
                     },
@@ -778,6 +808,12 @@
                           "name": "Intensive care unit smoke detector 3",
                           "type": "smoke_detector",
                           "ip": "10.30.50.37"
+                        },
+                        {
+                          "id": "SA-DCT-004",
+                          "name": "Intensive care unit entrance - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.30"
                         }
                       ]
                     },
@@ -1122,6 +1158,12 @@
                           "name": "Ward A - Internal medicine smoke detector 3",
                           "type": "smoke_detector",
                           "ip": "10.30.50.49"
+                        },
+                        {
+                          "id": "SA-DCT-005",
+                          "name": "Ward A - Internal medicine entrance - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.31"
                         }
                       ]
                     },
@@ -1406,6 +1448,12 @@
                           "name": "Ward B - Surgery smoke detector 3",
                           "type": "smoke_detector",
                           "ip": "10.30.50.61"
+                        },
+                        {
+                          "id": "SA-DCT-006",
+                          "name": "Ward B - Surgery entrance - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.32"
                         }
                       ]
                     },
@@ -1523,7 +1571,15 @@
                       "id": "SA-GW-006",
                       "name": "Radiology IoT gateway",
                       "type": "iot_gateway",
-                      "ip": "10.30.10.34"
+                      "ip": "10.30.10.34",
+                      "children": [
+                        {
+                          "id": "SA-DCT-007",
+                          "name": "MRI zone IV door - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.33"
+                        }
+                      ]
                     },
                     {
                       "id": "SA-IMG-001",
@@ -1922,6 +1978,12 @@
                           "name": "Plant room leak sensor 2",
                           "type": "water_leak",
                           "ip": "10.30.50.98"
+                        },
+                        {
+                          "id": "SA-DCT-008",
+                          "name": "Main entrance - door contact",
+                          "type": "door_contact",
+                          "ip": "10.30.60.34"
                         }
                       ]
                     },
@@ -2060,10 +2122,1122 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "SA-SW-011",
+              "name": "Core switch B",
+              "type": "switch",
+              "ip": "10.30.10.45"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "dependencies": {
+    "network": {
+      "SA-RTR-001": null,
+      "SA-FW-001": "SA-RTR-001",
+      "SA-SW-001": "SA-FW-001",
+      "SA-SW-002": "SA-SW-001",
+      "SA-GW-001": "SA-SW-002",
+      "SA-SRV-001": "SA-SW-002",
+      "SA-SRV-002": "SA-SW-002",
+      "SA-SRV-003": "SA-SW-002",
+      "SA-SRV-004": "SA-SW-002",
+      "SA-SRV-005": "SA-SW-002",
+      "SA-SRV-006": "SA-SW-002",
+      "SA-SRV-007": "SA-SW-002",
+      "SA-SRV-008": "SA-SW-002",
+      "SA-NAS-001": "SA-SW-002",
+      "SA-NAS-002": "SA-SW-002",
+      "SA-PDU-001": "SA-SW-002",
+      "SA-PDU-002": "SA-SW-002",
+      "SA-PDU-003": "SA-SW-002",
+      "SA-PDU-004": "SA-SW-002",
+      "SA-UPS-001": "SA-SW-002",
+      "SA-UPS-002": "SA-SW-002",
+      "SA-UPS-003": "SA-SW-002",
+      "SA-GEN-001": "SA-SW-002",
+      "SA-GEN-002": "SA-SW-002",
+      "SA-CRAC-001": "SA-SW-002",
+      "SA-CRAC-002": "SA-SW-002",
+      "SA-LEAK-001": "SA-GW-001",
+      "SA-DOOR-001": "SA-SW-002",
+      "SA-CAM-001": "SA-SW-002",
+      "SA-SW-003": "SA-SW-001",
+      "SA-AP-001": "SA-SW-003",
+      "SA-AP-002": "SA-SW-003",
+      "SA-GW-002": "SA-SW-003",
+      "SA-NC-001": "SA-SW-003",
+      "SA-GAS-001": "SA-SW-003",
+      "SA-BED-001": "SA-GW-002",
+      "SA-MON-001": "SA-SW-003",
+      "SA-BED-002": "SA-GW-002",
+      "SA-MON-002": "SA-SW-003",
+      "SA-BED-003": "SA-GW-002",
+      "SA-MON-003": "SA-SW-003",
+      "SA-BED-004": "SA-GW-002",
+      "SA-MON-004": "SA-SW-003",
+      "SA-BED-005": "SA-GW-002",
+      "SA-MON-005": "SA-SW-003",
+      "SA-BED-006": "SA-GW-002",
+      "SA-MON-006": "SA-SW-003",
+      "SA-BED-007": "SA-GW-002",
+      "SA-MON-007": "SA-SW-003",
+      "SA-BED-008": "SA-GW-002",
+      "SA-MON-008": "SA-SW-003",
+      "SA-PUMP-001": "SA-AP-002",
+      "SA-PUMP-002": "SA-AP-001",
+      "SA-PUMP-003": "SA-AP-002",
+      "SA-PUMP-004": "SA-AP-001",
+      "SA-PUMP-005": "SA-AP-002",
+      "SA-PUMP-006": "SA-AP-001",
+      "SA-PUMP-007": "SA-AP-001",
+      "SA-PUMP-008": "SA-AP-001",
+      "SA-FRG-001": "SA-SW-003",
+      "SA-TMP-001": "SA-GW-002",
+      "SA-WS-001": "SA-SW-003",
+      "SA-WS-002": "SA-SW-003",
+      "SA-WS-003": "SA-SW-003",
+      "SA-PRN-001": "SA-SW-003",
+      "SA-RAD-001": "SA-GW-002",
+      "SA-RAD-002": "SA-GW-002",
+      "SA-RAD-003": "SA-GW-002",
+      "SA-RAD-004": "SA-GW-002",
+      "SA-LGT-001": "SA-SW-003",
+      "SA-LGT-002": "SA-SW-003",
+      "SA-LGT-003": "SA-SW-003",
+      "SA-SMK-001": "SA-GW-002",
+      "SA-SMK-002": "SA-GW-002",
+      "SA-SMK-003": "SA-GW-002",
+      "SA-CAM-002": "SA-SW-003",
+      "SA-DOOR-002": "SA-SW-003",
+      "SA-LBL-001": "SA-SW-003",
+      "SA-CAM-003": "SA-SW-003",
+      "SA-DOOR-003": "SA-SW-003",
+      "SA-SW-004": "SA-SW-001",
+      "SA-AP-003": "SA-SW-004",
+      "SA-AP-004": "SA-SW-004",
+      "SA-GW-003": "SA-SW-004",
+      "SA-NC-002": "SA-SW-004",
+      "SA-GAS-002": "SA-SW-004",
+      "SA-BED-009": "SA-GW-003",
+      "SA-MON-009": "SA-SW-004",
+      "SA-VENT-001": "SA-SW-004",
+      "SA-BED-010": "SA-GW-003",
+      "SA-MON-010": "SA-SW-004",
+      "SA-VENT-002": "SA-SW-004",
+      "SA-BED-011": "SA-GW-003",
+      "SA-MON-011": "SA-SW-004",
+      "SA-VENT-003": "SA-SW-004",
+      "SA-BED-012": "SA-GW-003",
+      "SA-MON-012": "SA-SW-004",
+      "SA-VENT-004": "SA-SW-004",
+      "SA-BED-013": "SA-GW-003",
+      "SA-MON-013": "SA-SW-004",
+      "SA-VENT-005": "SA-SW-004",
+      "SA-BED-014": "SA-GW-003",
+      "SA-MON-014": "SA-SW-004",
+      "SA-VENT-006": "SA-SW-004",
+      "SA-BED-015": "SA-GW-003",
+      "SA-MON-015": "SA-SW-004",
+      "SA-BED-016": "SA-GW-003",
+      "SA-MON-016": "SA-SW-004",
+      "SA-PUMP-009": "SA-AP-003",
+      "SA-PUMP-010": "SA-AP-003",
+      "SA-PUMP-011": "SA-AP-003",
+      "SA-PUMP-012": "SA-AP-003",
+      "SA-PUMP-013": "SA-AP-003",
+      "SA-PUMP-014": "SA-AP-004",
+      "SA-PUMP-015": "SA-AP-004",
+      "SA-PUMP-016": "SA-AP-004",
+      "SA-PUMP-017": "SA-AP-004",
+      "SA-PUMP-018": "SA-AP-003",
+      "SA-PUMP-019": "SA-AP-004",
+      "SA-PUMP-020": "SA-AP-004",
+      "SA-PUMP-021": "SA-AP-004",
+      "SA-PUMP-022": "SA-AP-003",
+      "SA-PUMP-023": "SA-AP-003",
+      "SA-PUMP-024": "SA-AP-003",
+      "SA-FRG-002": "SA-SW-004",
+      "SA-TMP-002": "SA-GW-003",
+      "SA-WS-004": "SA-SW-004",
+      "SA-WS-005": "SA-SW-004",
+      "SA-WS-006": "SA-SW-004",
+      "SA-PRN-002": "SA-SW-004",
+      "SA-RAD-005": "SA-GW-003",
+      "SA-RAD-006": "SA-GW-003",
+      "SA-RAD-007": "SA-GW-003",
+      "SA-RAD-008": "SA-GW-003",
+      "SA-LGT-004": "SA-SW-004",
+      "SA-LGT-005": "SA-SW-004",
+      "SA-LGT-006": "SA-SW-004",
+      "SA-SMK-004": "SA-GW-003",
+      "SA-SMK-005": "SA-GW-003",
+      "SA-SMK-006": "SA-GW-003",
+      "SA-CAM-004": "SA-SW-004",
+      "SA-DOOR-004": "SA-SW-004",
+      "SA-SW-005": "SA-SW-001",
+      "SA-AP-005": "SA-SW-005",
+      "SA-AP-006": "SA-SW-005",
+      "SA-GW-004": "SA-SW-005",
+      "SA-NC-003": "SA-SW-005",
+      "SA-GAS-003": "SA-SW-005",
+      "SA-BED-017": "SA-GW-004",
+      "SA-MON-017": "SA-SW-005",
+      "SA-BED-018": "SA-GW-004",
+      "SA-MON-018": "SA-SW-005",
+      "SA-BED-019": "SA-GW-004",
+      "SA-MON-019": "SA-SW-005",
+      "SA-BED-020": "SA-GW-004",
+      "SA-MON-020": "SA-SW-005",
+      "SA-BED-021": "SA-GW-004",
+      "SA-BED-022": "SA-GW-004",
+      "SA-BED-023": "SA-GW-004",
+      "SA-BED-024": "SA-GW-004",
+      "SA-BED-025": "SA-GW-004",
+      "SA-BED-026": "SA-GW-004",
+      "SA-BED-027": "SA-GW-004",
+      "SA-BED-028": "SA-GW-004",
+      "SA-PUMP-025": "SA-AP-006",
+      "SA-PUMP-026": "SA-AP-005",
+      "SA-PUMP-027": "SA-AP-006",
+      "SA-PUMP-028": "SA-AP-006",
+      "SA-PUMP-029": "SA-AP-005",
+      "SA-PUMP-030": "SA-AP-005",
+      "SA-FRG-003": "SA-SW-005",
+      "SA-TMP-003": "SA-GW-004",
+      "SA-WS-007": "SA-SW-005",
+      "SA-WS-008": "SA-SW-005",
+      "SA-WS-009": "SA-SW-005",
+      "SA-PRN-003": "SA-SW-005",
+      "SA-RAD-009": "SA-GW-004",
+      "SA-RAD-010": "SA-GW-004",
+      "SA-RAD-011": "SA-GW-004",
+      "SA-RAD-012": "SA-GW-004",
+      "SA-LGT-007": "SA-SW-005",
+      "SA-LGT-008": "SA-SW-005",
+      "SA-LGT-009": "SA-SW-005",
+      "SA-SMK-007": "SA-GW-004",
+      "SA-SMK-008": "SA-GW-004",
+      "SA-SMK-009": "SA-GW-004",
+      "SA-CAM-005": "SA-SW-005",
+      "SA-DOOR-005": "SA-SW-005",
+      "SA-SW-006": "SA-SW-001",
+      "SA-AP-007": "SA-SW-006",
+      "SA-AP-008": "SA-SW-006",
+      "SA-GW-005": "SA-SW-006",
+      "SA-NC-004": "SA-SW-006",
+      "SA-GAS-004": "SA-SW-006",
+      "SA-BED-029": "SA-GW-005",
+      "SA-MON-021": "SA-SW-006",
+      "SA-BED-030": "SA-GW-005",
+      "SA-MON-022": "SA-SW-006",
+      "SA-BED-031": "SA-GW-005",
+      "SA-MON-023": "SA-SW-006",
+      "SA-BED-032": "SA-GW-005",
+      "SA-MON-024": "SA-SW-006",
+      "SA-BED-033": "SA-GW-005",
+      "SA-BED-034": "SA-GW-005",
+      "SA-BED-035": "SA-GW-005",
+      "SA-BED-036": "SA-GW-005",
+      "SA-BED-037": "SA-GW-005",
+      "SA-BED-038": "SA-GW-005",
+      "SA-BED-039": "SA-GW-005",
+      "SA-BED-040": "SA-GW-005",
+      "SA-PUMP-031": "SA-AP-007",
+      "SA-PUMP-032": "SA-AP-008",
+      "SA-PUMP-033": "SA-AP-008",
+      "SA-PUMP-034": "SA-AP-008",
+      "SA-PUMP-035": "SA-AP-008",
+      "SA-PUMP-036": "SA-AP-008",
+      "SA-FRG-004": "SA-SW-006",
+      "SA-TMP-004": "SA-GW-005",
+      "SA-WS-010": "SA-SW-006",
+      "SA-WS-011": "SA-SW-006",
+      "SA-WS-012": "SA-SW-006",
+      "SA-PRN-004": "SA-SW-006",
+      "SA-RAD-013": "SA-GW-005",
+      "SA-RAD-014": "SA-GW-005",
+      "SA-RAD-015": "SA-GW-005",
+      "SA-RAD-016": "SA-GW-005",
+      "SA-LGT-010": "SA-SW-006",
+      "SA-LGT-011": "SA-SW-006",
+      "SA-LGT-012": "SA-SW-006",
+      "SA-SMK-010": "SA-GW-005",
+      "SA-SMK-011": "SA-GW-005",
+      "SA-SMK-012": "SA-GW-005",
+      "SA-CAM-006": "SA-SW-006",
+      "SA-DOOR-006": "SA-SW-006",
+      "SA-SW-007": "SA-SW-001",
+      "SA-AP-009": "SA-SW-007",
+      "SA-GW-006": "SA-SW-007",
+      "SA-IMG-001": "SA-SW-007",
+      "SA-IMG-002": "SA-SW-007",
+      "SA-IMG-003": "SA-SW-007",
+      "SA-IMG-004": "SA-SW-007",
+      "SA-WS-013": "SA-SW-007",
+      "SA-WS-014": "SA-SW-007",
+      "SA-WS-015": "SA-SW-007",
+      "SA-PRN-005": "SA-SW-007",
+      "SA-AHU-001": "SA-SW-007",
+      "SA-DOOR-007": "SA-SW-007",
+      "SA-SW-008": "SA-SW-001",
+      "SA-AP-010": "SA-SW-008",
+      "SA-GW-007": "SA-SW-008",
+      "SA-LAB-001": "SA-SW-008",
+      "SA-LAB-002": "SA-SW-008",
+      "SA-LAB-003": "SA-SW-008",
+      "SA-LAB-004": "SA-SW-008",
+      "SA-FRG-005": "SA-SW-008",
+      "SA-TMP-005": "SA-GW-007",
+      "SA-FRG-006": "SA-SW-008",
+      "SA-TMP-006": "SA-GW-007",
+      "SA-FRG-007": "SA-SW-008",
+      "SA-TMP-007": "SA-GW-007",
+      "SA-FRZ-001": "SA-SW-008",
+      "SA-TMP-008": "SA-GW-007",
+      "SA-FRZ-002": "SA-SW-008",
+      "SA-TMP-009": "SA-GW-007",
+      "SA-LBL-002": "SA-SW-008",
+      "SA-LBL-003": "SA-SW-008",
+      "SA-WS-016": "SA-SW-008",
+      "SA-WS-017": "SA-SW-008",
+      "SA-SW-009": "SA-SW-001",
+      "SA-AP-011": "SA-SW-009",
+      "SA-GW-008": "SA-SW-009",
+      "SA-FRG-008": "SA-SW-009",
+      "SA-TMP-010": "SA-GW-008",
+      "SA-FRG-009": "SA-SW-009",
+      "SA-TMP-011": "SA-GW-008",
+      "SA-FRG-010": "SA-SW-009",
+      "SA-TMP-012": "SA-GW-008",
+      "SA-FRZ-003": "SA-SW-009",
+      "SA-TMP-013": "SA-GW-008",
+      "SA-LBL-004": "SA-SW-009",
+      "SA-WS-018": "SA-SW-009",
+      "SA-WS-019": "SA-SW-009",
+      "SA-STER-001": "SA-SW-009",
+      "SA-STER-002": "SA-SW-009",
+      "SA-STER-003": "SA-SW-009",
+      "SA-SW-010": "SA-SW-001",
+      "SA-AP-012": "SA-SW-010",
+      "SA-AP-013": "SA-SW-010",
+      "SA-GW-009": "SA-SW-010",
+      "SA-WS-020": "SA-SW-010",
+      "SA-WS-021": "SA-SW-010",
+      "SA-WS-022": "SA-SW-010",
+      "SA-WS-023": "SA-SW-010",
+      "SA-WS-024": "SA-SW-010",
+      "SA-WS-025": "SA-SW-010",
+      "SA-WS-026": "SA-SW-010",
+      "SA-WS-027": "SA-SW-010",
+      "SA-LT-001": "SA-AP-012",
+      "SA-LT-002": "SA-AP-012",
+      "SA-LT-003": "SA-AP-013",
+      "SA-LT-004": "SA-AP-012",
+      "SA-PRN-006": "SA-SW-010",
+      "SA-PRN-007": "SA-SW-010",
+      "SA-RAD-017": "SA-GW-009",
+      "SA-RAD-018": "SA-GW-009",
+      "SA-RAD-019": "SA-GW-009",
+      "SA-RAD-020": "SA-GW-009",
+      "SA-RAD-021": "SA-GW-009",
+      "SA-RAD-022": "SA-GW-009",
+      "SA-COF-001": "SA-SW-010",
+      "SA-VND-001": "SA-SW-010",
+      "SA-VND-002": "SA-SW-003",
+      "SA-MTG-001": "SA-SW-010",
+      "SA-MTG-002": "SA-SW-010",
+      "SA-AHU-002": "SA-SW-010",
+      "SA-AHU-003": "SA-SW-010",
+      "SA-ELV-001": "SA-SW-010",
+      "SA-ELV-002": "SA-SW-010",
+      "SA-ELV-003": "SA-SW-010",
+      "SA-CAM-007": "SA-SW-010",
+      "SA-CAM-008": "SA-SW-010",
+      "SA-DOOR-008": "SA-SW-010",
+      "SA-LEAK-002": "SA-GW-009",
+      "SA-LEAK-003": "SA-GW-009",
+      "SA-DCT-001": "SA-GW-001",
+      "SA-DCT-002": "SA-GW-002",
+      "SA-DCT-003": "SA-GW-002",
+      "SA-DCT-004": "SA-GW-003",
+      "SA-DCT-005": "SA-GW-004",
+      "SA-DCT-006": "SA-GW-005",
+      "SA-DCT-007": "SA-GW-006",
+      "SA-DCT-008": "SA-GW-009",
+      "SA-TMP-014": "SA-GW-001",
+      "SA-TMP-015": "SA-GW-001",
+      "SA-SW-011": "SA-FW-001"
+    },
+    "network_backup": {
+      "SA-SW-002": "SA-SW-011",
+      "SA-SW-003": "SA-SW-011",
+      "SA-SW-004": "SA-SW-011",
+      "SA-SW-005": "SA-SW-011",
+      "SA-SW-006": "SA-SW-011",
+      "SA-SW-007": "SA-SW-011",
+      "SA-SW-008": "SA-SW-011",
+      "SA-SW-009": "SA-SW-011",
+      "SA-SW-010": "SA-SW-011"
+    },
+    "power": {
+      "SA-RTR-001": {
+        "ups": "SA-UPS-002"
+      },
+      "SA-FW-001": {
+        "ups": "SA-UPS-002"
+      },
+      "SA-SW-001": {
+        "ups": "SA-UPS-002"
+      },
+      "SA-SW-002": {
+        "ups": "SA-UPS-002"
+      },
+      "SA-SRV-001": {
+        "pdu": "SA-PDU-001",
+        "outlet": 1,
+        "pdu_b": "SA-PDU-002",
+        "outlet_b": 1,
+        "ups": "SA-UPS-001"
+      },
+      "SA-SRV-002": {
+        "pdu": "SA-PDU-001",
+        "outlet": 2,
+        "pdu_b": "SA-PDU-002",
+        "outlet_b": 2,
+        "ups": "SA-UPS-001"
+      },
+      "SA-SRV-003": {
+        "pdu": "SA-PDU-001",
+        "outlet": 3,
+        "pdu_b": "SA-PDU-002",
+        "outlet_b": 3,
+        "ups": "SA-UPS-001"
+      },
+      "SA-SRV-004": {
+        "pdu": "SA-PDU-001",
+        "outlet": 4,
+        "pdu_b": "SA-PDU-002",
+        "outlet_b": 4,
+        "ups": "SA-UPS-001"
+      },
+      "SA-SRV-005": {
+        "pdu": "SA-PDU-003",
+        "outlet": 1,
+        "pdu_b": "SA-PDU-004",
+        "outlet_b": 1,
+        "ups": "SA-UPS-002"
+      },
+      "SA-SRV-006": {
+        "pdu": "SA-PDU-003",
+        "outlet": 2,
+        "pdu_b": "SA-PDU-004",
+        "outlet_b": 2,
+        "ups": "SA-UPS-002"
+      },
+      "SA-SRV-007": {
+        "pdu": "SA-PDU-003",
+        "outlet": 3,
+        "pdu_b": "SA-PDU-004",
+        "outlet_b": 3,
+        "ups": "SA-UPS-002"
+      },
+      "SA-SRV-008": {
+        "pdu": "SA-PDU-003",
+        "outlet": 4,
+        "pdu_b": "SA-PDU-004",
+        "outlet_b": 4,
+        "ups": "SA-UPS-002"
+      },
+      "SA-NAS-001": {
+        "pdu": "SA-PDU-003",
+        "outlet": 5,
+        "ups": "SA-UPS-002"
+      },
+      "SA-NAS-002": {
+        "pdu": "SA-PDU-003",
+        "outlet": 6,
+        "ups": "SA-UPS-002"
+      },
+      "SA-PDU-001": {
+        "ups": "SA-UPS-001"
+      },
+      "SA-PDU-002": {
+        "ups": "SA-UPS-001"
+      },
+      "SA-PDU-003": {
+        "ups": "SA-UPS-002"
+      },
+      "SA-PDU-004": {
+        "ups": "SA-UPS-002"
+      },
+      "SA-SW-003": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-NC-001": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-GAS-001": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-SW-004": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-NC-002": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-GAS-002": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-SW-005": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-NC-003": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-GAS-003": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-SW-006": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-NC-004": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-GAS-004": {
+        "ups": "SA-UPS-003"
+      },
+      "SA-SW-011": {
+        "ups": "SA-UPS-001"
+      }
+    },
+    "control": {},
+    "observes": {
+      "SA-BED-001": {
+        "device": "SA-MON-001",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-002": {
+        "device": "SA-MON-002",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-003": {
+        "device": "SA-MON-003",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-004": {
+        "device": "SA-MON-004",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-005": {
+        "device": "SA-MON-005",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-006": {
+        "device": "SA-MON-006",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-007": {
+        "device": "SA-MON-007",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-008": {
+        "device": "SA-MON-008",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-TMP-001": {
+        "device": "SA-FRG-001",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-BED-009": {
+        "device": "SA-MON-009",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-010": {
+        "device": "SA-MON-010",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-011": {
+        "device": "SA-MON-011",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-012": {
+        "device": "SA-MON-012",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-013": {
+        "device": "SA-MON-013",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-014": {
+        "device": "SA-MON-014",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-015": {
+        "device": "SA-MON-015",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-016": {
+        "device": "SA-MON-016",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-TMP-002": {
+        "device": "SA-FRG-002",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-BED-017": {
+        "device": "SA-MON-017",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-018": {
+        "device": "SA-MON-018",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-019": {
+        "device": "SA-MON-019",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-020": {
+        "device": "SA-MON-020",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-TMP-003": {
+        "device": "SA-FRG-003",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-BED-029": {
+        "device": "SA-MON-021",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-030": {
+        "device": "SA-MON-022",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-031": {
+        "device": "SA-MON-023",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-BED-032": {
+        "device": "SA-MON-024",
+        "metric": "patient_id",
+        "measures": "occupied"
+      },
+      "SA-TMP-004": {
+        "device": "SA-FRG-004",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-005": {
+        "device": "SA-FRG-005",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-006": {
+        "device": "SA-FRG-006",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-007": {
+        "device": "SA-FRG-007",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-008": {
+        "device": "SA-FRZ-001",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-009": {
+        "device": "SA-FRZ-002",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-010": {
+        "device": "SA-FRG-008",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-011": {
+        "device": "SA-FRG-009",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-012": {
+        "device": "SA-FRG-010",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-013": {
+        "device": "SA-FRZ-003",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "SA-DCT-001": {
+        "device": "SA-DOOR-001",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-002": {
+        "device": "SA-DOOR-002",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-003": {
+        "device": "SA-DOOR-003",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-004": {
+        "device": "SA-DOOR-004",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-005": {
+        "device": "SA-DOOR-005",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-006": {
+        "device": "SA-DOOR-006",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-007": {
+        "device": "SA-DOOR-007",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-DCT-008": {
+        "device": "SA-DOOR-008",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "SA-TMP-014": {
+        "device": "SA-SRV-001",
+        "metric": "inlet_c",
+        "measures": "temp_c"
+      },
+      "SA-TMP-015": {
+        "device": "SA-SRV-005",
+        "metric": "inlet_c",
+        "measures": "temp_c"
+      }
+    },
+    "meters": {
+      "SA-PDU-001": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R1",
+        "devices": [
+          "SA-SRV-001",
+          "SA-SRV-002",
+          "SA-SRV-003",
+          "SA-SRV-004"
+        ]
+      },
+      "SA-PDU-002": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R1",
+        "devices": [
+          "SA-SRV-001",
+          "SA-SRV-002",
+          "SA-SRV-003",
+          "SA-SRV-004"
+        ]
+      },
+      "SA-PDU-003": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R2",
+        "devices": [
+          "SA-NAS-001",
+          "SA-NAS-002",
+          "SA-SRV-005",
+          "SA-SRV-006",
+          "SA-SRV-007",
+          "SA-SRV-008"
+        ]
+      },
+      "SA-PDU-004": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R2",
+        "devices": [
+          "SA-NAS-001",
+          "SA-NAS-002",
+          "SA-SRV-005",
+          "SA-SRV-006",
+          "SA-SRV-007",
+          "SA-SRV-008"
+        ]
+      }
+    },
+    "criticality": {
+      "SA-RTR-001": "high",
+      "SA-FW-001": "high",
+      "SA-SW-001": "high",
+      "SA-SW-002": "normal",
+      "SA-GW-001": "normal",
+      "SA-SRV-001": "high",
+      "SA-SRV-002": "high",
+      "SA-SRV-003": "high",
+      "SA-SRV-004": "high",
+      "SA-SRV-005": "high",
+      "SA-SRV-006": "high",
+      "SA-SRV-007": "high",
+      "SA-SRV-008": "high",
+      "SA-NAS-001": "high",
+      "SA-NAS-002": "high",
+      "SA-PDU-001": "normal",
+      "SA-PDU-002": "normal",
+      "SA-PDU-003": "normal",
+      "SA-PDU-004": "normal",
+      "SA-UPS-001": "high",
+      "SA-UPS-002": "high",
+      "SA-UPS-003": "high",
+      "SA-GEN-001": "high",
+      "SA-GEN-002": "high",
+      "SA-CRAC-001": "high",
+      "SA-CRAC-002": "high",
+      "SA-LEAK-001": "normal",
+      "SA-DOOR-001": "high",
+      "SA-CAM-001": "normal",
+      "SA-SW-003": "normal",
+      "SA-AP-001": "normal",
+      "SA-AP-002": "normal",
+      "SA-GW-002": "normal",
+      "SA-NC-001": "life_critical",
+      "SA-GAS-001": "life_critical",
+      "SA-BED-001": "normal",
+      "SA-MON-001": "life_critical",
+      "SA-BED-002": "normal",
+      "SA-MON-002": "life_critical",
+      "SA-BED-003": "normal",
+      "SA-MON-003": "life_critical",
+      "SA-BED-004": "normal",
+      "SA-MON-004": "life_critical",
+      "SA-BED-005": "normal",
+      "SA-MON-005": "life_critical",
+      "SA-BED-006": "normal",
+      "SA-MON-006": "life_critical",
+      "SA-BED-007": "normal",
+      "SA-MON-007": "life_critical",
+      "SA-BED-008": "normal",
+      "SA-MON-008": "life_critical",
+      "SA-PUMP-001": "life_critical",
+      "SA-PUMP-002": "life_critical",
+      "SA-PUMP-003": "life_critical",
+      "SA-PUMP-004": "life_critical",
+      "SA-PUMP-005": "life_critical",
+      "SA-PUMP-006": "life_critical",
+      "SA-PUMP-007": "life_critical",
+      "SA-PUMP-008": "life_critical",
+      "SA-FRG-001": "high",
+      "SA-TMP-001": "normal",
+      "SA-WS-001": "normal",
+      "SA-WS-002": "normal",
+      "SA-WS-003": "normal",
+      "SA-PRN-001": "normal",
+      "SA-RAD-001": "normal",
+      "SA-RAD-002": "normal",
+      "SA-RAD-003": "normal",
+      "SA-RAD-004": "normal",
+      "SA-LGT-001": "normal",
+      "SA-LGT-002": "normal",
+      "SA-LGT-003": "normal",
+      "SA-SMK-001": "life_critical",
+      "SA-SMK-002": "life_critical",
+      "SA-SMK-003": "life_critical",
+      "SA-CAM-002": "normal",
+      "SA-DOOR-002": "high",
+      "SA-LBL-001": "normal",
+      "SA-CAM-003": "normal",
+      "SA-DOOR-003": "high",
+      "SA-SW-004": "normal",
+      "SA-AP-003": "normal",
+      "SA-AP-004": "normal",
+      "SA-GW-003": "normal",
+      "SA-NC-002": "life_critical",
+      "SA-GAS-002": "life_critical",
+      "SA-BED-009": "normal",
+      "SA-MON-009": "life_critical",
+      "SA-VENT-001": "life_critical",
+      "SA-BED-010": "normal",
+      "SA-MON-010": "life_critical",
+      "SA-VENT-002": "life_critical",
+      "SA-BED-011": "normal",
+      "SA-MON-011": "life_critical",
+      "SA-VENT-003": "life_critical",
+      "SA-BED-012": "normal",
+      "SA-MON-012": "life_critical",
+      "SA-VENT-004": "life_critical",
+      "SA-BED-013": "normal",
+      "SA-MON-013": "life_critical",
+      "SA-VENT-005": "life_critical",
+      "SA-BED-014": "normal",
+      "SA-MON-014": "life_critical",
+      "SA-VENT-006": "life_critical",
+      "SA-BED-015": "normal",
+      "SA-MON-015": "life_critical",
+      "SA-BED-016": "normal",
+      "SA-MON-016": "life_critical",
+      "SA-PUMP-009": "life_critical",
+      "SA-PUMP-010": "life_critical",
+      "SA-PUMP-011": "life_critical",
+      "SA-PUMP-012": "life_critical",
+      "SA-PUMP-013": "life_critical",
+      "SA-PUMP-014": "life_critical",
+      "SA-PUMP-015": "life_critical",
+      "SA-PUMP-016": "life_critical",
+      "SA-PUMP-017": "life_critical",
+      "SA-PUMP-018": "life_critical",
+      "SA-PUMP-019": "life_critical",
+      "SA-PUMP-020": "life_critical",
+      "SA-PUMP-021": "life_critical",
+      "SA-PUMP-022": "life_critical",
+      "SA-PUMP-023": "life_critical",
+      "SA-PUMP-024": "life_critical",
+      "SA-FRG-002": "high",
+      "SA-TMP-002": "normal",
+      "SA-WS-004": "normal",
+      "SA-WS-005": "normal",
+      "SA-WS-006": "normal",
+      "SA-PRN-002": "normal",
+      "SA-RAD-005": "normal",
+      "SA-RAD-006": "normal",
+      "SA-RAD-007": "normal",
+      "SA-RAD-008": "normal",
+      "SA-LGT-004": "normal",
+      "SA-LGT-005": "normal",
+      "SA-LGT-006": "normal",
+      "SA-SMK-004": "life_critical",
+      "SA-SMK-005": "life_critical",
+      "SA-SMK-006": "life_critical",
+      "SA-CAM-004": "normal",
+      "SA-DOOR-004": "high",
+      "SA-SW-005": "normal",
+      "SA-AP-005": "normal",
+      "SA-AP-006": "normal",
+      "SA-GW-004": "normal",
+      "SA-NC-003": "life_critical",
+      "SA-GAS-003": "life_critical",
+      "SA-BED-017": "normal",
+      "SA-MON-017": "life_critical",
+      "SA-BED-018": "normal",
+      "SA-MON-018": "life_critical",
+      "SA-BED-019": "normal",
+      "SA-MON-019": "life_critical",
+      "SA-BED-020": "normal",
+      "SA-MON-020": "life_critical",
+      "SA-BED-021": "normal",
+      "SA-BED-022": "normal",
+      "SA-BED-023": "normal",
+      "SA-BED-024": "normal",
+      "SA-BED-025": "normal",
+      "SA-BED-026": "normal",
+      "SA-BED-027": "normal",
+      "SA-BED-028": "normal",
+      "SA-PUMP-025": "life_critical",
+      "SA-PUMP-026": "life_critical",
+      "SA-PUMP-027": "life_critical",
+      "SA-PUMP-028": "life_critical",
+      "SA-PUMP-029": "life_critical",
+      "SA-PUMP-030": "life_critical",
+      "SA-FRG-003": "high",
+      "SA-TMP-003": "normal",
+      "SA-WS-007": "normal",
+      "SA-WS-008": "normal",
+      "SA-WS-009": "normal",
+      "SA-PRN-003": "normal",
+      "SA-RAD-009": "normal",
+      "SA-RAD-010": "normal",
+      "SA-RAD-011": "normal",
+      "SA-RAD-012": "normal",
+      "SA-LGT-007": "normal",
+      "SA-LGT-008": "normal",
+      "SA-LGT-009": "normal",
+      "SA-SMK-007": "life_critical",
+      "SA-SMK-008": "life_critical",
+      "SA-SMK-009": "life_critical",
+      "SA-CAM-005": "normal",
+      "SA-DOOR-005": "high",
+      "SA-SW-006": "normal",
+      "SA-AP-007": "normal",
+      "SA-AP-008": "normal",
+      "SA-GW-005": "normal",
+      "SA-NC-004": "life_critical",
+      "SA-GAS-004": "life_critical",
+      "SA-BED-029": "normal",
+      "SA-MON-021": "life_critical",
+      "SA-BED-030": "normal",
+      "SA-MON-022": "life_critical",
+      "SA-BED-031": "normal",
+      "SA-MON-023": "life_critical",
+      "SA-BED-032": "normal",
+      "SA-MON-024": "life_critical",
+      "SA-BED-033": "normal",
+      "SA-BED-034": "normal",
+      "SA-BED-035": "normal",
+      "SA-BED-036": "normal",
+      "SA-BED-037": "normal",
+      "SA-BED-038": "normal",
+      "SA-BED-039": "normal",
+      "SA-BED-040": "normal",
+      "SA-PUMP-031": "life_critical",
+      "SA-PUMP-032": "life_critical",
+      "SA-PUMP-033": "life_critical",
+      "SA-PUMP-034": "life_critical",
+      "SA-PUMP-035": "life_critical",
+      "SA-PUMP-036": "life_critical",
+      "SA-FRG-004": "high",
+      "SA-TMP-004": "normal",
+      "SA-WS-010": "normal",
+      "SA-WS-011": "normal",
+      "SA-WS-012": "normal",
+      "SA-PRN-004": "normal",
+      "SA-RAD-013": "normal",
+      "SA-RAD-014": "normal",
+      "SA-RAD-015": "normal",
+      "SA-RAD-016": "normal",
+      "SA-LGT-010": "normal",
+      "SA-LGT-011": "normal",
+      "SA-LGT-012": "normal",
+      "SA-SMK-010": "life_critical",
+      "SA-SMK-011": "life_critical",
+      "SA-SMK-012": "life_critical",
+      "SA-CAM-006": "normal",
+      "SA-DOOR-006": "high",
+      "SA-SW-007": "normal",
+      "SA-AP-009": "normal",
+      "SA-GW-006": "normal",
+      "SA-IMG-001": "high",
+      "SA-IMG-002": "high",
+      "SA-IMG-003": "high",
+      "SA-IMG-004": "high",
+      "SA-WS-013": "normal",
+      "SA-WS-014": "normal",
+      "SA-WS-015": "normal",
+      "SA-PRN-005": "normal",
+      "SA-AHU-001": "normal",
+      "SA-DOOR-007": "high",
+      "SA-SW-008": "normal",
+      "SA-AP-010": "normal",
+      "SA-GW-007": "normal",
+      "SA-LAB-001": "high",
+      "SA-LAB-002": "high",
+      "SA-LAB-003": "high",
+      "SA-LAB-004": "high",
+      "SA-FRG-005": "normal",
+      "SA-TMP-005": "normal",
+      "SA-FRG-006": "normal",
+      "SA-TMP-006": "normal",
+      "SA-FRG-007": "high",
+      "SA-TMP-007": "normal",
+      "SA-FRZ-001": "high",
+      "SA-TMP-008": "normal",
+      "SA-FRZ-002": "normal",
+      "SA-TMP-009": "normal",
+      "SA-LBL-002": "normal",
+      "SA-LBL-003": "normal",
+      "SA-WS-016": "normal",
+      "SA-WS-017": "normal",
+      "SA-SW-009": "normal",
+      "SA-AP-011": "normal",
+      "SA-GW-008": "normal",
+      "SA-FRG-008": "high",
+      "SA-TMP-010": "normal",
+      "SA-FRG-009": "high",
+      "SA-TMP-011": "normal",
+      "SA-FRG-010": "high",
+      "SA-TMP-012": "normal",
+      "SA-FRZ-003": "high",
+      "SA-TMP-013": "normal",
+      "SA-LBL-004": "normal",
+      "SA-WS-018": "normal",
+      "SA-WS-019": "normal",
+      "SA-STER-001": "normal",
+      "SA-STER-002": "normal",
+      "SA-STER-003": "normal",
+      "SA-SW-010": "normal",
+      "SA-AP-012": "normal",
+      "SA-AP-013": "normal",
+      "SA-GW-009": "normal",
+      "SA-WS-020": "normal",
+      "SA-WS-021": "normal",
+      "SA-WS-022": "normal",
+      "SA-WS-023": "normal",
+      "SA-WS-024": "normal",
+      "SA-WS-025": "normal",
+      "SA-WS-026": "normal",
+      "SA-WS-027": "normal",
+      "SA-LT-001": "normal",
+      "SA-LT-002": "normal",
+      "SA-LT-003": "normal",
+      "SA-LT-004": "normal",
+      "SA-PRN-006": "normal",
+      "SA-PRN-007": "normal",
+      "SA-RAD-017": "normal",
+      "SA-RAD-018": "normal",
+      "SA-RAD-019": "normal",
+      "SA-RAD-020": "normal",
+      "SA-RAD-021": "normal",
+      "SA-RAD-022": "normal",
+      "SA-COF-001": "normal",
+      "SA-VND-001": "normal",
+      "SA-VND-002": "normal",
+      "SA-MTG-001": "normal",
+      "SA-MTG-002": "normal",
+      "SA-AHU-002": "normal",
+      "SA-AHU-003": "normal",
+      "SA-ELV-001": "normal",
+      "SA-ELV-002": "normal",
+      "SA-ELV-003": "normal",
+      "SA-CAM-007": "normal",
+      "SA-CAM-008": "normal",
+      "SA-DOOR-008": "high",
+      "SA-LEAK-002": "normal",
+      "SA-LEAK-003": "normal",
+      "SA-DCT-001": "normal",
+      "SA-DCT-002": "normal",
+      "SA-DCT-003": "normal",
+      "SA-DCT-004": "normal",
+      "SA-DCT-005": "normal",
+      "SA-DCT-006": "normal",
+      "SA-DCT-007": "normal",
+      "SA-DCT-008": "normal",
+      "SA-TMP-014": "normal",
+      "SA-TMP-015": "normal",
+      "SA-SW-011": "high"
+    }
+  }
 }

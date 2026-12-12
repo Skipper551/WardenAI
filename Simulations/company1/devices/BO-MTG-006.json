@@ -22,5 +22,6 @@
   "config": {
     "room": "Karkonosze",
     "seats": 8
-  }
+  },
+  "criticality": "normal"
 }

@@ -20,6 +20,8 @@
   "installed": "2024-04-21",
   "simulated": true,
   "config": {
-    "zone": "Ward A - Internal medicine"
-  }
+    "zone": "Ward A - Internal medicine",
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

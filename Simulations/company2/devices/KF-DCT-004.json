@@ -1,0 +1,29 @@
+{
+  "id": "KF-DCT-004",
+  "name": "Prototype lab door - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE290-586299",
+  "firmware": "4.4.18",
+  "mac": "02:14:b9:e4:91:4b",
+  "ip": "10.20.60.25",
+  "vlan": 60,
+  "uplink": "KF-GW-004",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Prototype lab",
+    "room": "Lab"
+  },
+  "installed": "2020-01-20",
+  "simulated": true,
+  "config": {
+    "observes": "KF-DOOR-004",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Prototype lab"
+  },
+  "criticality": "normal"
+}

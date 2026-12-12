@@ -22,5 +22,6 @@
   "config": {
     "room": "Turbine",
     "seats": 8
-  }
+  },
+  "criticality": "normal"
 }

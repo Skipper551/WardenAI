@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "vpn_tunnels": 3,
-    "hostname": "bo-fw01"
-  }
+    "hostname": "bo-fw01",
+    "ups": "BO-UPS-001"
+  },
+  "criticality": "high"
 }

@@ -1,0 +1,32 @@
+{
+  "id": "KF-TMP-008",
+  "name": "Rack R2 inlet probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE507-945090",
+  "firmware": "1.6.26",
+  "mac": "02:14:9e:0a:b2:d3",
+  "ip": "10.20.50.58",
+  "vlan": 50,
+  "uplink": "KF-GW-001",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack R2"
+  },
+  "installed": "2026-04-11",
+  "simulated": true,
+  "config": {
+    "observes": "KF-SRV-005",
+    "observes_metric": "inlet_c",
+    "measures": "temp_c",
+    "rack_inlet": "R2",
+    "max_c": 30,
+    "humidity": 40,
+    "base_c": 22
+  },
+  "criticality": "normal"
+}

@@ -22,6 +22,8 @@
   "config": {
     "ward": "Emergency department",
     "rooms": 8,
-    "calls_per_hour": 14
-  }
+    "calls_per_hour": 14,
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

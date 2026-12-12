@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "task": "Machine tending CNC",
-    "cycle_s": 22
-  }
+    "cycle_s": 22,
+    "plc": "KF-PLC-002"
+  },
+  "criticality": "normal"
 }

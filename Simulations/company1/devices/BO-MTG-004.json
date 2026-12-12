@@ -22,5 +22,6 @@
   "config": {
     "room": "Baltic",
     "seats": 8
-  }
+  },
+  "criticality": "normal"
 }

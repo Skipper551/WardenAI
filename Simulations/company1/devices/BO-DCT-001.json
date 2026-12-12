@@ -1,0 +1,29 @@
+{
+  "id": "BO-DCT-001",
+  "name": "Server room door - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE366-856269",
+  "firmware": "5.11.19",
+  "mac": "02:0a:7a:a7:d1:16",
+  "ip": "10.10.60.22",
+  "vlan": 60,
+  "uplink": "BO-GW-001",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2026-02-08",
+  "simulated": true,
+  "config": {
+    "observes": "BO-DOOR-001",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Server room"
+  },
+  "criticality": "normal"
+}

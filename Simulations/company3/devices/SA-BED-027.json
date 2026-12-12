@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "bed": "WA-11"
-  }
+  },
+  "criticality": "normal"
 }

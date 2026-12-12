@@ -22,5 +22,6 @@
   "config": {
     "material": "PLA",
     "job_s": 1500
-  }
+  },
+  "criticality": "normal"
 }

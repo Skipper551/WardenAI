@@ -163,3 +163,14 @@ BO-CAM-006,Garage camera,ip_camera,Security,Opticore,OC-4K Dome,OP261-561404,1.6
 BO-DOOR-005,Main entrance,door_access,Security,Sentrix,AccessPoint R20 Reader,SE114-665283,5.4.17,10.10.60.21,02:0a:b0:c1:2b:b0,60,HQ,1,Floor 1,Reception,BO-SW-003,2026-05-20
 BO-EVC-001,Garage EV charger 1,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH293-911253,5.11.11,10.10.20.21,02:0a:88:ac:ea:90,20,HQ,1,Floor 1,Garage,BO-SW-003,2025-08-03
 BO-EVC-002,Garage EV charger 2,ev_charger,Power,Chargeflux,CF-22 Wallbox,CH977-417716,4.10.37,10.10.20.22,02:0a:6c:fa:ce:b2,20,HQ,1,Floor 1,Garage,BO-SW-003,2025-07-30
+BO-PDU-001,Rack A1 PDU feed A,pdu,Power,Voltreon,VP-24 Metered PDU,VO221-774441,1.9.18,10.10.20.23,02:0a:77:7a:75:39,20,HQ,0,Server room,Rack A1,BO-SW-002,2025-06-08
+BO-PDU-002,Rack A1 PDU feed B,pdu,Power,Voltreon,VP-24 Metered PDU,VO246-825703,5.1.21,10.10.20.24,02:0a:26:1a:0d:c4,20,HQ,0,Server room,Rack A1,BO-SW-002,2025-05-13
+BO-DCT-001,Server room door - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE366-856269,5.11.19,10.10.60.22,02:0a:7a:a7:d1:16,60,HQ,0,Server room,Server room,BO-GW-001,2026-02-08
+BO-DCT-002,Floor 1 entrance - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE987-607248,4.3.23,10.10.60.23,02:0a:e6:d1:e6:1c,60,HQ,1,Floor 1,Lift lobby,BO-GW-002,2019-11-17
+BO-DCT-003,Floor 2 entrance - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE414-501262,1.6.11,10.10.60.24,02:0a:ba:05:dd:34,60,HQ,2,Floor 2,Lift lobby,BO-GW-003,2025-04-04
+BO-DCT-004,Floor 3 entrance - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE611-692395,2.1.7,10.10.60.25,02:0a:66:72:fc:3a,60,HQ,3,Floor 3,Lift lobby,BO-GW-004,2022-12-11
+BO-DCT-005,Main entrance - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE839-830079,3.1.14,10.10.60.26,02:0a:1b:28:09:75,60,HQ,1,Floor 1,Reception,BO-GW-002,2024-09-21
+BO-TMP-003,Rack A1 inlet probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE141-939042,6.2.4,10.10.50.84,02:0a:08:32:5f:c3,50,HQ,0,Server room,Rack A1,BO-GW-001,2021-09-07
+BO-SW-006,Core switch B,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE239-418953,5.5.12,10.10.10.28,02:0a:5b:97:90:8e,10,HQ,0,Server room,Server room,BO-FW-001,2024-11-03
+BO-CRAC-002,Server room air conditioner 2,crac_unit,Climate,Airvana,PrecisionCool PC-60,AI133-406408,1.5.27,10.10.50.85,02:0a:ae:84:8c:fe,50,HQ,0,Server room,Server room,BO-SW-002,2021-09-27
+BO-UPS-002,Server room UPS 2,ups,Power,Voltreon,VX-10K Online UPS,VO347-557162,1.0.8,10.10.20.25,02:0a:7f:a2:ac:65,20,HQ,0,Server room,Rack A1,BO-SW-002,2026-05-14

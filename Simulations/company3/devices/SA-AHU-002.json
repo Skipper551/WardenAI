@@ -22,5 +22,6 @@
   "config": {
     "fan_kw": 30,
     "min_fan": 35
-  }
+  },
+  "criticality": "normal"
 }

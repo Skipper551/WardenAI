@@ -24,5 +24,6 @@
     "max_rpm": 18000,
     "spindle_kw": 18,
     "hostname": "kf-cnc05"
-  }
+  },
+  "criticality": "normal"
 }

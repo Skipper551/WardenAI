@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "cups_per_hour": 30
-  }
+  },
+  "criticality": "normal"
 }

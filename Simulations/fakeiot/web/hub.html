@@ -29,15 +29,20 @@ code{background:#1c2430;padding:1px 5px;border-radius:4px}
 <script>
 const C = {online:"#3fb950",standby:"#58a6ff",warning:"#d29922",critical:"#f85149",offline:"#6e7681",unreachable:"#a371f7",rebooting:"#39c5cf"};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+(() => { const u = new URL(location.href), t = u.searchParams.get("token");
+  if (t){ localStorage.setItem("fakeiot_token", t); history.replaceState(null, "", u.pathname); } })();
+const TOKEN = localStorage.getItem("fakeiot_token") || "";
 async function load(){
-  const cs = await (await fetch("/api/companies")).json();
+  const r = await fetch("/api/companies", {headers: TOKEN ? {"Authorization": "Bearer " + TOKEN} : {}});
+  if (r.status === 401) { document.getElementById("grid").innerHTML = `<div class="muted">The server runs with --auth. Open <code>/?token=&lt;token&gt;</code> once (token from fakeiot_tokens.json).</div>`; return; }
+  const cs = await r.json();
   document.getElementById("grid").innerHTML = cs.map(c => {
     const tot = c.devices;
     return `<a class="co" href="/c/${c.id}/"><h2>${esc(c.name)}</h2><div class="ind">${esc(c.industry)} · ${esc(c.city)}</div>
       <div class="muted">${esc(c.tagline)}</div>
       <div class="bar">${Object.keys(C).filter(s=>c.by_status[s]).map(s=>`<div style="width:${c.by_status[s]/tot*100}%;background:${C[s]}" title="${s}"></div>`).join("")}</div>
       <div class="stats"><b>${tot} devices</b>${Object.keys(C).filter(s=>c.by_status[s]).map(s=>`<span><span class="dot" style="background:${C[s]}"></span>${c.by_status[s]} ${s}</span>`).join("")}</div>
-      <div class="stats muted" style="margin-top:6px">${c.active_alerts} active alerts · chaos ${c.chaos}</div>
+      <div class="stats muted" style="margin-top:6px">${c.active_alerts} active alerts · chaos ${c.chaos} · clock ${c.clock?.mode || "real"}${c.clock?.paused ? " (paused)" : ""}${c.seeded ? " · seeded" : ""}</div>
       ${c.power_outage? `<div class="out">⚡ Power outage in progress (${c.outage_left_s}s)</div>`:""}</a>`; }).join("");
 }
 load(); setInterval(load, 3000);

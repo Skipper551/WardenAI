@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "source_kw": 6
-  }
+  },
+  "criticality": "normal"
 }

@@ -22,5 +22,6 @@
   "config": {
     "room": "Board room",
     "seats": 14
-  }
+  },
+  "criticality": "normal"
 }

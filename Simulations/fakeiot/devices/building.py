@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import math
 import random
-import time
 
+from ..integrity import get_path, is_number
 from .base import Device, CommandError, LINK_DOWN, RADIO_LOST, approach, clamp, onoff
 
 
@@ -59,7 +59,7 @@ class SmartCooler(Device):
         self._defrost_until = 0.0
 
     def update(self, dt, env):
-        s, now = self.state, time.time()
+        s, now = self.state, self.now()
         if "door_ajar" in self.faults:
             s["door_open"] = True
         elif s["door_open"] and now >= self._door_close:
@@ -109,7 +109,7 @@ class SmartCooler(Device):
 
     def cmd_defrost(self):
         self.state["defrosting"] = True
-        self._defrost_until = time.time() + 60
+        self._defrost_until = self.now() + 60
         self.clear_fault("ice_buildup", "defrost cycle")
         return {"defrost_s": 60}
 
@@ -142,9 +142,11 @@ class TempProbe(BatteryMixin, Device):
 
     def update(self, dt, env):
         s = self.state
-        src = self.peer(self.cfg.get("follows"))
-        if src is not None:
-            target = src.state.get("temp_c", s["temp_c"])
+        # an independent sensor measures the observed device's TRUE physical value, never its report
+        src = self.peer(self.cfg.get("observes") or self.cfg.get("follows"))
+        seen = get_path(src.state, self.cfg.get("observes_metric", "temp_c")) if src is not None else None
+        if is_number(seen):
+            target = seen
         elif self.cfg.get("source") == "inlet":
             target = env["inlet_c"] + 0.5
         elif "base_c" in self.cfg:
@@ -199,7 +201,7 @@ class Radiator(BatteryMixin, Device):
         self._window_close = 0.0
 
     def update(self, dt, env):
-        s, now = self.state, time.time()
+        s, now = self.state, self.now()
         occupied = env["occupancy"] > 0.2 or self.cfg.get("always_occupied")
         s["target_c"] = {"comfort": s["comfort_c"], "eco": s["eco_c"], "off": 7.0}.get(
             s["mode"], s["comfort_c"] if occupied else s["eco_c"])
@@ -242,7 +244,7 @@ class Radiator(BatteryMixin, Device):
         self.state["mode"] = mode
 
     def cmd_boost(self):
-        self._boost_until = time.time() + 600
+        self._boost_until = self.now() + 600
 
     def cmd_calibrate_valve(self):
         self.clear_fault("valve_stuck", "valve recalibrated")
@@ -342,7 +344,9 @@ class CracUnit(Device):
     """Precision cooling unit for server rooms."""
     TYPE = "crac_unit"; CATEGORY = "Climate"; ICON = "🌬️"
     COMMANDS = {"set_setpoint": {"label": "Set supply air temp", "params": {"value": {"type": "number", "default": 20, "min": 16, "max": 27}}},
-                "reset_alarm": {"label": "Reset high-pressure alarm"}}
+                "reset_alarm": {"label": "Reset high-pressure alarm"},
+                "maintenance_mode": {"label": "Enter maintenance mode (unit stops cooling)"},
+                "resume_cooling": {"label": "Leave maintenance mode"}}
     FAULTS = {
         "high_head_pressure": {"rate": 0.02, "severity": "critical", "message": "High head pressure - compressor locked out", "fix": "reset_alarm"},
         "water_detected": {"rate": 0.005, "severity": "critical", "message": "Water detected under unit - condensate pump failure"},
@@ -351,13 +355,14 @@ class CracUnit(Device):
 
     def init_state(self):
         self.state.update(setpoint_c=self.cfg.get("setpoint_c", 20.0), supply_c=20.0, return_c=30.0, cooling_kw=10.0,
-                          fan_pct=60.0, humidity_pct=45.0, capacity_kw=self.cfg.get("capacity_kw", 60))
+                          fan_pct=60.0, humidity_pct=45.0, capacity_kw=self.cfg.get("capacity_kw", 60), maintenance=False)
 
     def update(self, dt, env):
         s = self.state
         failed = self.has("high_head_pressure", "water_detected")
         load = env["it_load_kw"] / max(1, env["crac_ok"])
-        if failed:
+        self.standby = bool(s.get("maintenance"))
+        if failed or s.get("maintenance"):
             s["cooling_kw"] = 0.0
             s["supply_c"] = approach(s["supply_c"], s["return_c"], 0.02, dt)
         else:
@@ -379,6 +384,14 @@ class CracUnit(Device):
 
     def cmd_set_setpoint(self, value):
         self.state["setpoint_c"] = round(value, 1)
+
+    def cmd_maintenance_mode(self):
+        self.state["maintenance"] = True
+        return {"maintenance": True, "note": "unit stopped - remaining units carry the room"}
+
+    def cmd_resume_cooling(self):
+        self.state["maintenance"] = False
+        return {"maintenance": False}
 
     def cmd_reset_alarm(self):
         if not self.clear_fault("high_head_pressure", "alarm reset"):
@@ -538,7 +551,7 @@ class CoffeeMachine(Device):
         self._busy_until = 0.0
 
     def update(self, dt, env):
-        s, now = self.state, time.time()
+        s, now = self.state, self.now()
         if now < self._busy_until:
             return
         if s["status"] in ("brewing", "descaling"):
@@ -561,7 +574,7 @@ class CoffeeMachine(Device):
         s["water_pct"] -= self.r(1.0, 2.0)
         s["grounds"] += 0 if drink == "hot water" else 1
         s["cups_today"] += 1; s["cups_total"] += 1; s["since_descale"] += 1
-        self._busy_until = time.time() + 25
+        self._busy_until = self.now() + 25
         return True
 
     def checks(self):
@@ -578,7 +591,7 @@ class CoffeeMachine(Device):
                 ["Grounds", f"{s['grounds']}/{s['grounds_max']}"], ["Cups today", s["cups_today"]]]
 
     def cmd_brew(self, drink):
-        if time.time() < self._busy_until:
+        if self.now() < self._busy_until:
             raise CommandError("Machine is busy")
         if not self.brew(drink):
             raise CommandError("Cannot brew - check beans, water, grounds bin and grinder")
@@ -590,7 +603,7 @@ class CoffeeMachine(Device):
 
     def cmd_descale(self):
         self.state["status"] = "descaling"
-        self._busy_until = time.time() + 90
+        self._busy_until = self.now() + 90
         self.clear_fault("grinder_blocked", "service cycle")
 
 
@@ -655,7 +668,7 @@ class MeetingDisplay(Device):
         s["in_meeting"] = busy
         s["meeting"] = rnd.choice(self.TITLES) if busy else None
         s["participants"] = rnd.randint(2, s["seats"]) if busy else 0
-        if s.get("message") and time.time() > getattr(self, "_msg_until", 0):
+        if s.get("message") and self.now() > getattr(self, "_msg_until", 0):
             s["message"] = None
         s["power"] = self._override or ("on" if busy or s.get("message") else "standby")
         self.standby = s["power"] != "on"
@@ -673,7 +686,7 @@ class MeetingDisplay(Device):
         msg = payload.get("message") if isinstance(payload, dict) else str(payload)
         secs = payload.get("seconds", 120) if isinstance(payload, dict) else 120
         self.state["message"] = str(msg)[:200]
-        self._msg_until = time.time() + float(secs)
+        self._msg_until = self.now() + float(secs)
         return {"showing": self.state["message"], "for_s": secs}
 
     def cmd_power_on(self): self._override = "on"
@@ -763,7 +776,7 @@ class IpCamera(Device):
         return {"recording": self.state["recording"]}
 
     def cmd_snapshot(self):
-        return {"file": f"/nvr/snapshots/{self.id}_{int(time.time())}.jpg"}
+        return {"file": f"/nvr/snapshots/{self.id}_{int(self.now())}.jpg"}
 
 
 class DoorAccess(Device):
@@ -781,7 +794,7 @@ class DoorAccess(Device):
         self._relock = 0.0
 
     def update(self, dt, env):
-        s, now = self.state, time.time()
+        s, now = self.state, self.now()
         if s["mode"] == "unlocked":
             s["locked"] = False
         elif s["mode"] == "lockdown":
@@ -810,7 +823,7 @@ class DoorAccess(Device):
 
     def cmd_unlock(self):
         self.state["locked"] = False
-        self._relock = time.time() + 5
+        self._relock = self.now() + 5
 
     def cmd_hold_unlocked(self): self.state["mode"] = "unlocked"
 
@@ -828,20 +841,73 @@ class DoorAccess(Device):
 class SmokeDetector(BatteryMixin, Device):
     TYPE = "smoke_detector"; CATEGORY = "Safety"; ICON = "🔥"
     DRAIN_PCT_PER_H = 0.01
-    COMMANDS = {"test": {"label": "Run alarm test"}, "silence": {"label": "Silence alarm"}, "replace_battery": {"label": "Replace battery"}}
+    COMMANDS = {"test": {"label": "Run alarm test"}, "silence": {"label": "Silence alarm"}, "replace_battery": {"label": "Replace battery"},
+                "disable": {"label": "Isolate detector (maintenance - no fire detection)"}, "enable": {"label": "Return detector to service"}}
     FAULTS = {"alarm": {"rate": 0.004, "severity": "critical", "message": "SMOKE ALARM - smoke detected", "auto": (40, 120), "fix": "silence"},
               "dirty_chamber": {"rate": 0.005, "severity": "warning", "message": "Sensing chamber dirty - clean or replace"},
               "link_down": RADIO_LOST}
 
     def init_state(self):
-        self.state.update(obscuration_pct_m=0.1, co_ppm=0.0, alarm=False, last_test=None)
+        self.state.update(obscuration_pct_m=0.1, co_ppm=0.0, alarm=False, last_test=None, disabled=False)
         self.init_battery()
 
     def update(self, dt, env):
         s = self.state
-        s["alarm"] = "alarm" in self.faults
-        s["obscuration_pct_m"] = approach(s["obscuration_pct_m"], 4.5 if s["alarm"] else 0.1, 0.2, dt) + self.r(0, 0.02)
+        smoke = "alarm" in self.faults
+        s["alarm"] = smoke and not s.get("disabled")          # an isolated detector cannot raise the alarm
+        self.standby = bool(s.get("disabled"))
+        s["obscuration_pct_m"] = approach(s["obscuration_pct_m"], 4.5 if smoke else 0.1, 0.2, dt) + self.r(0, 0.02)
         s["co_ppm"] = max(0.0, self.r(-1, 2))
+        self.drain(dt)
+
+    def checks(self):
+        out = self.battery_checks()
+        if self.state["alarm"] and "alarm" not in self.faults:     # controller reports an alarm of its own
+            out.append(("alarm", "critical", self.FAULTS["alarm"]["message"]))
+        return out
+
+    def display(self):
+        s = self.state
+        return [["Alarm", onoff(s["alarm"], "ALARM", "normal")], ["Smoke", f"{s['obscuration_pct_m']:.1f} %/m"], ["Battery", f"{s['battery_pct']:.0f}%"]]
+
+    def cmd_test(self):
+        self.state["last_test"] = self.company.clock.strftime("%Y-%m-%d %H:%M")
+        return {"test": "passed"}
+
+    def cmd_silence(self):
+        self.clear_fault("alarm", "silenced - false alarm confirmed")
+
+    def cmd_disable(self):
+        self.state["disabled"] = True
+        return {"disabled": True, "note": "detector isolated - no fire detection from this head"}
+
+    def cmd_enable(self):
+        self.state["disabled"] = False
+        return {"disabled": False}
+
+
+class DoorContact(BatteryMixin, Device):
+    """Independent magnetic door contact. Reports the TRUE open/closed state of the door it observes
+    (config.observes = door_access id), so a manipulated access reader can be cross-checked."""
+    TYPE = "door_contact"; CATEGORY = "Security"; ICON = "🧲"
+    DRAIN_PCT_PER_H = 0.01
+    COMMANDS = {"replace_battery": {"label": "Replace battery"}}
+    FAULTS = {"tamper": {"rate": 0.004, "severity": "warning", "message": "Contact cover opened (tamper switch)"},
+              "link_down": RADIO_LOST}
+    DAILY = ("openings_today",)
+
+    def init_state(self):
+        self.state.update(door_open=False, openings_today=0, rssi_dbm=self.r(-85, -55))
+        self.init_battery()
+
+    def update(self, dt, env):
+        s = self.state
+        src = self.peer(self.cfg.get("observes"))
+        is_open = bool(src.state.get(self.cfg.get("observes_metric", "door_open"))) if src is not None else False
+        if is_open and not s["door_open"]:
+            s["openings_today"] += 1
+        s["door_open"] = is_open
+        s["rssi_dbm"] = clamp(s["rssi_dbm"] + self.r(-0.5, 0.5), -100, -40)
         self.drain(dt)
 
     def checks(self):
@@ -849,14 +915,8 @@ class SmokeDetector(BatteryMixin, Device):
 
     def display(self):
         s = self.state
-        return [["Alarm", onoff(s["alarm"], "ALARM", "normal")], ["Smoke", f"{s['obscuration_pct_m']:.1f} %/m"], ["Battery", f"{s['battery_pct']:.0f}%"]]
-
-    def cmd_test(self):
-        self.state["last_test"] = time.strftime("%Y-%m-%d %H:%M")
-        return {"test": "passed"}
-
-    def cmd_silence(self):
-        self.clear_fault("alarm", "silenced - false alarm confirmed")
+        return [["Door", onoff(s["door_open"], "OPEN", "closed")], ["Openings today", s["openings_today"]],
+                ["Battery", f"{s['battery_pct']:.0f}%"]]
 
 
 class MotionSensor(BatteryMixin, Device):

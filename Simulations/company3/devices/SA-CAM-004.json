@@ -19,5 +19,6 @@
   },
   "installed": "2020-02-03",
   "simulated": true,
-  "config": {}
+  "config": {},
+  "criticality": "normal"
 }

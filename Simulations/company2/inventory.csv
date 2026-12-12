@@ -146,3 +146,11 @@ KF-WS-018,PC - Elena Lis,workstation,Computers,Novabyte,OfficeLine 5500,NO433-44
 KF-AQ-002,Print farm air quality,air_quality,Sensors,Sentrix,AirSense Q3,SE566-738122,1.10.0,10.20.50.55,02:14:d7:46:4e:06,50,Office block,0,Prototype lab,Print farm,KF-GW-004,2020-12-06
 KF-SMK-007,Lab smoke detector,smoke_detector,Safety,Fumora,FD-200 Optical,FU983-124051,4.8.25,10.20.50.56,02:14:9e:97:8d:e5,50,Office block,0,Prototype lab,Print farm,KF-GW-004,2024-05-22
 KF-DOOR-004,Prototype lab door,door_access,Security,Sentrix,AccessPoint R20 Reader,SE264-998065,4.5.24,10.20.60.21,02:14:cc:eb:2e:6b,60,Office block,0,Prototype lab,Lab,KF-SW-005,2020-06-12
+KF-DCT-001,Server room door - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE517-112169,5.5.23,10.20.60.22,02:14:1b:0a:2a:7c,60,Office block,0,Server room,Server room,KF-GW-001,2025-04-30
+KF-DCT-002,Office entrance - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE503-388947,2.2.30,10.20.60.23,02:14:18:dd:e2:d1,60,Office block,1,Engineering office,Reception,KF-GW-002,2025-06-01
+KF-DCT-003,Hall loading gate - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE524-604542,3.5.31,10.20.60.24,02:14:17:0b:79:3f,60,Production hall,0,Production hall,Loading bay,KF-GW-003,2022-05-09
+KF-DCT-004,Prototype lab door - door contact,door_contact,Security,Sentrix,DC-3 Magnetic Door Contact,SE290-586299,4.4.18,10.20.60.25,02:14:b9:e4:91:4b,60,Office block,0,Prototype lab,Lab,KF-GW-004,2020-01-20
+KF-TMP-007,Rack R1 inlet probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE498-846060,6.3.34,10.20.50.57,02:14:01:35:20:1f,50,Office block,0,Server room,Rack R1,KF-GW-001,2019-03-25
+KF-TMP-008,Rack R2 inlet probe,temp_probe,Sensors,Sentrix,TS-1 Wireless Probe,SE507-945090,1.6.26,10.20.50.58,02:14:9e:0a:b2:d3,50,Office block,0,Server room,Rack R2,KF-GW-001,2026-04-11
+KF-SW-006,Core switch B,switch,Network,Netvalt,NV-2448P PoE+ Switch,NE968-882470,3.4.15,10.20.10.28,02:14:d5:cb:c0:03,10,Office block,0,Server room,Server room,KF-FW-001,2021-12-03
+KF-UPS-003,Server room UPS 2,ups,Power,Voltreon,VX-10K Online UPS,VO113-800156,1.9.30,10.20.20.30,02:14:65:56:40:bb,20,Office block,0,Server room,Server room,KF-SW-002,2019-11-16

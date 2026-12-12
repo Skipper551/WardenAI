@@ -23,5 +23,6 @@
     "setpoint_c": 5,
     "contents": "food & milk",
     "alarm_delta_c": 3
-  }
+  },
+  "criticality": "normal"
 }

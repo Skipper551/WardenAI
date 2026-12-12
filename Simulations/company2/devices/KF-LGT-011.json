@@ -22,5 +22,6 @@
   "config": {
     "fixtures": 10,
     "watts_per_fixture": 150
-  }
+  },
+  "criticality": "normal"
 }

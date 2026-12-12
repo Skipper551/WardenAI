@@ -19,5 +19,6 @@
   },
   "installed": "2024-04-04",
   "simulated": true,
-  "config": {}
+  "config": {},
+  "criticality": "life_critical"
 }

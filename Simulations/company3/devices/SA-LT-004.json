@@ -25,5 +25,6 @@
     "os": "Windows 11 Pro (simulated)",
     "arrive": 9.44,
     "leave": 17.47
-  }
+  },
+  "criticality": "normal"
 }

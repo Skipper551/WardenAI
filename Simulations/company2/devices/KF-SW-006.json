@@ -1,0 +1,28 @@
+{
+  "id": "KF-SW-006",
+  "name": "Core switch B",
+  "type": "switch",
+  "category": "Network",
+  "manufacturer": "Netvalt",
+  "model": "NV-2448P PoE+ Switch",
+  "serial": "NE968-882470",
+  "firmware": "3.4.15",
+  "mac": "02:14:d5:cb:c0:03",
+  "ip": "10.20.10.28",
+  "vlan": 10,
+  "uplink": "KF-FW-001",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2021-12-03",
+  "simulated": true,
+  "config": {
+    "ports": 48,
+    "hostname": "kf-core02",
+    "ups": "KF-UPS-003"
+  },
+  "criticality": "high"
+}

@@ -89,6 +89,24 @@
                           "name": "Server room leak sensor",
                           "type": "water_leak",
                           "ip": "10.20.50.13"
+                        },
+                        {
+                          "id": "KF-DCT-001",
+                          "name": "Server room door - door contact",
+                          "type": "door_contact",
+                          "ip": "10.20.60.22"
+                        },
+                        {
+                          "id": "KF-TMP-007",
+                          "name": "Rack R1 inlet probe",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.57"
+                        },
+                        {
+                          "id": "KF-TMP-008",
+                          "name": "Rack R2 inlet probe",
+                          "type": "temp_probe",
+                          "ip": "10.20.50.58"
                         }
                       ]
                     },
@@ -211,6 +229,12 @@
                       "name": "Server room camera",
                       "type": "ip_camera",
                       "ip": "10.20.60.12"
+                    },
+                    {
+                      "id": "KF-UPS-003",
+                      "name": "Server room UPS 2",
+                      "type": "ups",
+                      "ip": "10.20.20.30"
                     }
                   ]
                 },
@@ -361,6 +385,12 @@
                           "name": "Office smoke detector 2",
                           "type": "smoke_detector",
                           "ip": "10.20.50.37"
+                        },
+                        {
+                          "id": "KF-DCT-002",
+                          "name": "Office entrance - door contact",
+                          "type": "door_contact",
+                          "ip": "10.20.60.23"
                         }
                       ]
                     },
@@ -617,6 +647,12 @@
                           "name": "Hall smoke detector 4",
                           "type": "smoke_detector",
                           "ip": "10.20.50.45"
+                        },
+                        {
+                          "id": "KF-DCT-003",
+                          "name": "Hall loading gate - door contact",
+                          "type": "door_contact",
+                          "ip": "10.20.60.24"
                         }
                       ]
                     },
@@ -891,6 +927,12 @@
                           "name": "Lab smoke detector",
                           "type": "smoke_detector",
                           "ip": "10.20.50.56"
+                        },
+                        {
+                          "id": "KF-DCT-004",
+                          "name": "Prototype lab door - door contact",
+                          "type": "door_contact",
+                          "ip": "10.20.60.25"
                         }
                       ]
                     },
@@ -957,10 +999,539 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "KF-SW-006",
+              "name": "Core switch B",
+              "type": "switch",
+              "ip": "10.20.10.28"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "dependencies": {
+    "network": {
+      "KF-RTR-001": null,
+      "KF-FW-001": "KF-RTR-001",
+      "KF-SW-001": "KF-FW-001",
+      "KF-SW-002": "KF-SW-001",
+      "KF-GW-001": "KF-SW-002",
+      "KF-SRV-001": "KF-SW-002",
+      "KF-SRV-002": "KF-SW-002",
+      "KF-SRV-003": "KF-SW-002",
+      "KF-SRV-004": "KF-SW-002",
+      "KF-SRV-005": "KF-SW-002",
+      "KF-SRV-006": "KF-SW-002",
+      "KF-SRV-007": "KF-SW-002",
+      "KF-SRV-008": "KF-SW-002",
+      "KF-NAS-001": "KF-SW-002",
+      "KF-PDU-001": "KF-SW-002",
+      "KF-PDU-002": "KF-SW-002",
+      "KF-PDU-003": "KF-SW-002",
+      "KF-PDU-004": "KF-SW-002",
+      "KF-UPS-001": "KF-SW-002",
+      "KF-UPS-002": "KF-SW-002",
+      "KF-GEN-001": "KF-SW-002",
+      "KF-CRAC-001": "KF-SW-002",
+      "KF-CRAC-002": "KF-SW-002",
+      "KF-LEAK-001": "KF-GW-001",
+      "KF-DOOR-001": "KF-SW-002",
+      "KF-CAM-001": "KF-SW-002",
+      "KF-SW-003": "KF-SW-001",
+      "KF-AP-001": "KF-SW-003",
+      "KF-AP-002": "KF-SW-003",
+      "KF-GW-002": "KF-SW-003",
+      "KF-WS-001": "KF-SW-003",
+      "KF-WS-002": "KF-SW-003",
+      "KF-WS-003": "KF-SW-003",
+      "KF-WS-004": "KF-SW-003",
+      "KF-WS-005": "KF-SW-003",
+      "KF-WS-006": "KF-SW-003",
+      "KF-WS-007": "KF-SW-003",
+      "KF-WS-008": "KF-SW-003",
+      "KF-WS-009": "KF-SW-003",
+      "KF-WS-010": "KF-SW-003",
+      "KF-WS-011": "KF-SW-003",
+      "KF-WS-012": "KF-SW-003",
+      "KF-WS-013": "KF-SW-003",
+      "KF-WS-014": "KF-SW-003",
+      "KF-LT-001": "KF-AP-001",
+      "KF-LT-002": "KF-AP-002",
+      "KF-LT-003": "KF-AP-002",
+      "KF-LT-004": "KF-AP-001",
+      "KF-LT-005": "KF-AP-001",
+      "KF-LT-006": "KF-AP-002",
+      "KF-LT-007": "KF-AP-001",
+      "KF-LT-008": "KF-AP-002",
+      "KF-PRN-001": "KF-SW-003",
+      "KF-PRN-002": "KF-SW-003",
+      "KF-RAD-001": "KF-GW-002",
+      "KF-RAD-002": "KF-GW-002",
+      "KF-RAD-003": "KF-GW-002",
+      "KF-RAD-004": "KF-GW-002",
+      "KF-RAD-005": "KF-GW-002",
+      "KF-RAD-006": "KF-GW-002",
+      "KF-RAD-007": "KF-GW-002",
+      "KF-RAD-008": "KF-GW-002",
+      "KF-LGT-001": "KF-SW-003",
+      "KF-LGT-002": "KF-SW-003",
+      "KF-LGT-003": "KF-SW-003",
+      "KF-LGT-004": "KF-SW-003",
+      "KF-LGT-005": "KF-SW-003",
+      "KF-LGT-006": "KF-SW-003",
+      "KF-MTG-001": "KF-SW-003",
+      "KF-MTG-002": "KF-SW-003",
+      "KF-MTG-003": "KF-SW-003",
+      "KF-AQ-001": "KF-GW-002",
+      "KF-COF-001": "KF-SW-003",
+      "KF-FRG-001": "KF-SW-003",
+      "KF-TMP-001": "KF-GW-002",
+      "KF-THS-001": "KF-SW-003",
+      "KF-SMK-001": "KF-GW-002",
+      "KF-SMK-002": "KF-GW-002",
+      "KF-DOOR-002": "KF-SW-003",
+      "KF-SW-004": "KF-SW-001",
+      "KF-AP-003": "KF-SW-004",
+      "KF-AP-004": "KF-SW-004",
+      "KF-AP-005": "KF-SW-004",
+      "KF-GW-003": "KF-SW-004",
+      "KF-CNC-001": "KF-SW-004",
+      "KF-CNC-002": "KF-SW-004",
+      "KF-CNC-003": "KF-SW-004",
+      "KF-CNC-004": "KF-SW-004",
+      "KF-CNC-005": "KF-SW-004",
+      "KF-CNC-006": "KF-SW-004",
+      "KF-LSR-001": "KF-SW-004",
+      "KF-ROB-001": "KF-SW-004",
+      "KF-ROB-002": "KF-SW-004",
+      "KF-ROB-003": "KF-SW-004",
+      "KF-ROB-004": "KF-SW-004",
+      "KF-PLC-001": "KF-SW-004",
+      "KF-PLC-002": "KF-SW-004",
+      "KF-PLC-003": "KF-SW-004",
+      "KF-PLC-004": "KF-SW-004",
+      "KF-CMP-001": "KF-SW-004",
+      "KF-CMP-002": "KF-SW-004",
+      "KF-LBL-001": "KF-SW-004",
+      "KF-LBL-002": "KF-SW-004",
+      "KF-LBL-003": "KF-SW-004",
+      "KF-TMP-002": "KF-GW-003",
+      "KF-TMP-003": "KF-GW-003",
+      "KF-TMP-004": "KF-GW-003",
+      "KF-TMP-005": "KF-GW-003",
+      "KF-CAM-002": "KF-SW-004",
+      "KF-CAM-003": "KF-SW-004",
+      "KF-CAM-004": "KF-SW-004",
+      "KF-CAM-005": "KF-SW-004",
+      "KF-CAM-006": "KF-SW-004",
+      "KF-CAM-007": "KF-SW-004",
+      "KF-SMK-003": "KF-GW-003",
+      "KF-SMK-004": "KF-GW-003",
+      "KF-SMK-005": "KF-GW-003",
+      "KF-SMK-006": "KF-GW-003",
+      "KF-LGT-007": "KF-SW-004",
+      "KF-LGT-008": "KF-SW-004",
+      "KF-LGT-009": "KF-SW-004",
+      "KF-LGT-010": "KF-SW-004",
+      "KF-LGT-011": "KF-SW-004",
+      "KF-LGT-012": "KF-SW-004",
+      "KF-AHU-001": "KF-SW-004",
+      "KF-EVC-001": "KF-SW-004",
+      "KF-EVC-002": "KF-SW-004",
+      "KF-EVC-003": "KF-SW-004",
+      "KF-DOOR-003": "KF-SW-004",
+      "KF-WS-015": "KF-SW-004",
+      "KF-WS-016": "KF-SW-004",
+      "KF-SW-005": "KF-SW-001",
+      "KF-AP-006": "KF-SW-005",
+      "KF-GW-004": "KF-SW-005",
+      "KF-P3D-001": "KF-SW-005",
+      "KF-P3D-002": "KF-SW-005",
+      "KF-P3D-003": "KF-SW-005",
+      "KF-P3D-004": "KF-SW-005",
+      "KF-P3D-005": "KF-SW-005",
+      "KF-P3D-006": "KF-SW-005",
+      "KF-FRG-002": "KF-SW-005",
+      "KF-TMP-006": "KF-GW-004",
+      "KF-WS-017": "KF-SW-005",
+      "KF-WS-018": "KF-SW-005",
+      "KF-AQ-002": "KF-GW-004",
+      "KF-SMK-007": "KF-GW-004",
+      "KF-DOOR-004": "KF-SW-005",
+      "KF-DCT-001": "KF-GW-001",
+      "KF-DCT-002": "KF-GW-002",
+      "KF-DCT-003": "KF-GW-003",
+      "KF-DCT-004": "KF-GW-004",
+      "KF-TMP-007": "KF-GW-001",
+      "KF-TMP-008": "KF-GW-001",
+      "KF-SW-006": "KF-FW-001",
+      "KF-UPS-003": "KF-SW-002"
+    },
+    "network_backup": {
+      "KF-SW-002": "KF-SW-006",
+      "KF-SW-003": "KF-SW-006",
+      "KF-SW-004": "KF-SW-006",
+      "KF-SW-005": "KF-SW-006"
+    },
+    "power": {
+      "KF-RTR-001": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-FW-001": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-SW-001": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-SW-002": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-001": {
+        "pdu": "KF-PDU-001",
+        "outlet": 1,
+        "pdu_b": "KF-PDU-002",
+        "outlet_b": 1,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-002": {
+        "pdu": "KF-PDU-001",
+        "outlet": 2,
+        "pdu_b": "KF-PDU-002",
+        "outlet_b": 2,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-003": {
+        "pdu": "KF-PDU-001",
+        "outlet": 3,
+        "pdu_b": "KF-PDU-002",
+        "outlet_b": 3,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-004": {
+        "pdu": "KF-PDU-001",
+        "outlet": 4,
+        "pdu_b": "KF-PDU-002",
+        "outlet_b": 4,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-005": {
+        "pdu": "KF-PDU-003",
+        "outlet": 1,
+        "pdu_b": "KF-PDU-004",
+        "outlet_b": 1,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-006": {
+        "pdu": "KF-PDU-003",
+        "outlet": 2,
+        "pdu_b": "KF-PDU-004",
+        "outlet_b": 2,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-007": {
+        "pdu": "KF-PDU-003",
+        "outlet": 3,
+        "pdu_b": "KF-PDU-004",
+        "outlet_b": 3,
+        "ups": "KF-UPS-001"
+      },
+      "KF-SRV-008": {
+        "pdu": "KF-PDU-003",
+        "outlet": 4,
+        "pdu_b": "KF-PDU-004",
+        "outlet_b": 4,
+        "ups": "KF-UPS-001"
+      },
+      "KF-NAS-001": {
+        "pdu": "KF-PDU-001",
+        "outlet": 5,
+        "ups": "KF-UPS-001"
+      },
+      "KF-PDU-001": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-PDU-002": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-PDU-003": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-PDU-004": {
+        "ups": "KF-UPS-001"
+      },
+      "KF-SW-004": {
+        "ups": "KF-UPS-002"
+      },
+      "KF-PLC-001": {
+        "ups": "KF-UPS-002"
+      },
+      "KF-PLC-002": {
+        "ups": "KF-UPS-002"
+      },
+      "KF-PLC-003": {
+        "ups": "KF-UPS-002"
+      },
+      "KF-PLC-004": {
+        "ups": "KF-UPS-002"
+      },
+      "KF-SW-006": {
+        "ups": "KF-UPS-003"
+      }
+    },
+    "control": {
+      "KF-ROB-001": "KF-PLC-001",
+      "KF-ROB-002": "KF-PLC-002",
+      "KF-ROB-003": "KF-PLC-003",
+      "KF-ROB-004": "KF-PLC-004"
+    },
+    "observes": {
+      "KF-TMP-001": {
+        "device": "KF-FRG-001",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "KF-TMP-006": {
+        "device": "KF-FRG-002",
+        "metric": "temp_c",
+        "measures": "temp_c"
+      },
+      "KF-DCT-001": {
+        "device": "KF-DOOR-001",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "KF-DCT-002": {
+        "device": "KF-DOOR-002",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "KF-DCT-003": {
+        "device": "KF-DOOR-003",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "KF-DCT-004": {
+        "device": "KF-DOOR-004",
+        "metric": "door_open",
+        "measures": "door_open"
+      },
+      "KF-TMP-007": {
+        "device": "KF-SRV-001",
+        "metric": "inlet_c",
+        "measures": "temp_c"
+      },
+      "KF-TMP-008": {
+        "device": "KF-SRV-005",
+        "metric": "inlet_c",
+        "measures": "temp_c"
+      }
+    },
+    "meters": {
+      "KF-PDU-001": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R1",
+        "devices": [
+          "KF-NAS-001",
+          "KF-SRV-001",
+          "KF-SRV-002",
+          "KF-SRV-003",
+          "KF-SRV-004"
+        ]
+      },
+      "KF-PDU-002": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R1",
+        "devices": [
+          "KF-NAS-001",
+          "KF-SRV-001",
+          "KF-SRV-002",
+          "KF-SRV-003",
+          "KF-SRV-004"
+        ]
+      },
+      "KF-PDU-003": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R2",
+        "devices": [
+          "KF-SRV-005",
+          "KF-SRV-006",
+          "KF-SRV-007",
+          "KF-SRV-008"
+        ]
+      },
+      "KF-PDU-004": {
+        "measures": "power_kw",
+        "observes_metric": "power_w",
+        "rack": "R2",
+        "devices": [
+          "KF-SRV-005",
+          "KF-SRV-006",
+          "KF-SRV-007",
+          "KF-SRV-008"
+        ]
+      }
+    },
+    "criticality": {
+      "KF-RTR-001": "high",
+      "KF-FW-001": "high",
+      "KF-SW-001": "high",
+      "KF-SW-002": "normal",
+      "KF-GW-001": "normal",
+      "KF-SRV-001": "high",
+      "KF-SRV-002": "high",
+      "KF-SRV-003": "high",
+      "KF-SRV-004": "high",
+      "KF-SRV-005": "high",
+      "KF-SRV-006": "high",
+      "KF-SRV-007": "high",
+      "KF-SRV-008": "high",
+      "KF-NAS-001": "high",
+      "KF-PDU-001": "normal",
+      "KF-PDU-002": "normal",
+      "KF-PDU-003": "normal",
+      "KF-PDU-004": "normal",
+      "KF-UPS-001": "high",
+      "KF-UPS-002": "high",
+      "KF-GEN-001": "high",
+      "KF-CRAC-001": "high",
+      "KF-CRAC-002": "high",
+      "KF-LEAK-001": "normal",
+      "KF-DOOR-001": "high",
+      "KF-CAM-001": "normal",
+      "KF-SW-003": "normal",
+      "KF-AP-001": "normal",
+      "KF-AP-002": "normal",
+      "KF-GW-002": "normal",
+      "KF-WS-001": "normal",
+      "KF-WS-002": "normal",
+      "KF-WS-003": "normal",
+      "KF-WS-004": "normal",
+      "KF-WS-005": "normal",
+      "KF-WS-006": "normal",
+      "KF-WS-007": "normal",
+      "KF-WS-008": "normal",
+      "KF-WS-009": "normal",
+      "KF-WS-010": "normal",
+      "KF-WS-011": "normal",
+      "KF-WS-012": "normal",
+      "KF-WS-013": "normal",
+      "KF-WS-014": "normal",
+      "KF-LT-001": "normal",
+      "KF-LT-002": "normal",
+      "KF-LT-003": "normal",
+      "KF-LT-004": "normal",
+      "KF-LT-005": "normal",
+      "KF-LT-006": "normal",
+      "KF-LT-007": "normal",
+      "KF-LT-008": "normal",
+      "KF-PRN-001": "normal",
+      "KF-PRN-002": "normal",
+      "KF-RAD-001": "normal",
+      "KF-RAD-002": "normal",
+      "KF-RAD-003": "normal",
+      "KF-RAD-004": "normal",
+      "KF-RAD-005": "normal",
+      "KF-RAD-006": "normal",
+      "KF-RAD-007": "normal",
+      "KF-RAD-008": "normal",
+      "KF-LGT-001": "normal",
+      "KF-LGT-002": "normal",
+      "KF-LGT-003": "normal",
+      "KF-LGT-004": "normal",
+      "KF-LGT-005": "normal",
+      "KF-LGT-006": "normal",
+      "KF-MTG-001": "normal",
+      "KF-MTG-002": "normal",
+      "KF-MTG-003": "normal",
+      "KF-AQ-001": "normal",
+      "KF-COF-001": "normal",
+      "KF-FRG-001": "normal",
+      "KF-TMP-001": "normal",
+      "KF-THS-001": "normal",
+      "KF-SMK-001": "life_critical",
+      "KF-SMK-002": "life_critical",
+      "KF-DOOR-002": "high",
+      "KF-SW-004": "normal",
+      "KF-AP-003": "normal",
+      "KF-AP-004": "normal",
+      "KF-AP-005": "normal",
+      "KF-GW-003": "normal",
+      "KF-CNC-001": "normal",
+      "KF-CNC-002": "normal",
+      "KF-CNC-003": "normal",
+      "KF-CNC-004": "normal",
+      "KF-CNC-005": "normal",
+      "KF-CNC-006": "normal",
+      "KF-LSR-001": "normal",
+      "KF-ROB-001": "normal",
+      "KF-ROB-002": "normal",
+      "KF-ROB-003": "normal",
+      "KF-ROB-004": "normal",
+      "KF-PLC-001": "normal",
+      "KF-PLC-002": "normal",
+      "KF-PLC-003": "normal",
+      "KF-PLC-004": "normal",
+      "KF-CMP-001": "normal",
+      "KF-CMP-002": "normal",
+      "KF-LBL-001": "normal",
+      "KF-LBL-002": "normal",
+      "KF-LBL-003": "normal",
+      "KF-TMP-002": "normal",
+      "KF-TMP-003": "normal",
+      "KF-TMP-004": "normal",
+      "KF-TMP-005": "normal",
+      "KF-CAM-002": "normal",
+      "KF-CAM-003": "normal",
+      "KF-CAM-004": "normal",
+      "KF-CAM-005": "normal",
+      "KF-CAM-006": "normal",
+      "KF-CAM-007": "normal",
+      "KF-SMK-003": "life_critical",
+      "KF-SMK-004": "life_critical",
+      "KF-SMK-005": "life_critical",
+      "KF-SMK-006": "life_critical",
+      "KF-LGT-007": "normal",
+      "KF-LGT-008": "normal",
+      "KF-LGT-009": "normal",
+      "KF-LGT-010": "normal",
+      "KF-LGT-011": "normal",
+      "KF-LGT-012": "normal",
+      "KF-AHU-001": "normal",
+      "KF-EVC-001": "normal",
+      "KF-EVC-002": "normal",
+      "KF-EVC-003": "normal",
+      "KF-DOOR-003": "high",
+      "KF-WS-015": "normal",
+      "KF-WS-016": "normal",
+      "KF-SW-005": "normal",
+      "KF-AP-006": "normal",
+      "KF-GW-004": "normal",
+      "KF-P3D-001": "normal",
+      "KF-P3D-002": "normal",
+      "KF-P3D-003": "normal",
+      "KF-P3D-004": "normal",
+      "KF-P3D-005": "normal",
+      "KF-P3D-006": "normal",
+      "KF-FRG-002": "normal",
+      "KF-TMP-006": "normal",
+      "KF-WS-017": "normal",
+      "KF-WS-018": "normal",
+      "KF-AQ-002": "normal",
+      "KF-SMK-007": "life_critical",
+      "KF-DOOR-004": "high",
+      "KF-DCT-001": "normal",
+      "KF-DCT-002": "normal",
+      "KF-DCT-003": "normal",
+      "KF-DCT-004": "normal",
+      "KF-TMP-007": "normal",
+      "KF-TMP-008": "normal",
+      "KF-SW-006": "high",
+      "KF-UPS-003": "high"
+    }
+  }
 }

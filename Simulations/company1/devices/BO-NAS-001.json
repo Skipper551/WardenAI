@@ -20,6 +20,13 @@
   "installed": "2020-11-05",
   "simulated": true,
   "config": {
-    "capacity_tb": 48
-  }
+    "capacity_tb": 48,
+    "rack": "A1",
+    "pdu": "BO-PDU-001",
+    "outlet": 5,
+    "ups": "BO-UPS-001",
+    "admin_user": "nasadmin",
+    "admin_password": "Synth-d296d33a88"
+  },
+  "criticality": "high"
 }

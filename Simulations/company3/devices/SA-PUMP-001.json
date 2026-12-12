@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "bed": "ED-01"
-  }
+  },
+  "criticality": "life_critical"
 }

@@ -24,5 +24,6 @@
     "jobs_per_hour": 4,
     "ppm": 2,
     "tray_capacity": 60
-  }
+  },
+  "criticality": "normal"
 }

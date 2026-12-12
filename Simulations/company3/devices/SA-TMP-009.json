@@ -23,5 +23,6 @@
     "follows": "SA-FRZ-002",
     "max_c": -71,
     "humidity": 60
-  }
+  },
+  "criticality": "normal"
 }

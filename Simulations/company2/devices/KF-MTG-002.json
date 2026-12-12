@@ -22,5 +22,6 @@
   "config": {
     "room": "Piston",
     "seats": 8
-  }
+  },
+  "criticality": "normal"
 }

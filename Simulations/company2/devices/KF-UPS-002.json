@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "capacity_va": 10000
-  }
+  },
+  "criticality": "high"
 }

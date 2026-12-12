@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "program": "LINE3_CTRL_v3.2",
-    "io_points": 256
-  }
+    "io_points": 256,
+    "ups": "KF-UPS-002"
+  },
+  "criticality": "normal"
 }

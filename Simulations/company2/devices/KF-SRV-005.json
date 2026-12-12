@@ -40,6 +40,12 @@
     "idle_w": 140,
     "w_per_pct": 3.0,
     "net_mbps": 400,
-    "disk_growth_pct_h": 0.15
-  }
+    "disk_growth_pct_h": 0.15,
+    "pdu": "KF-PDU-003",
+    "outlet": 1,
+    "pdu_b": "KF-PDU-004",
+    "outlet_b": 1,
+    "ups": "KF-UPS-001"
+  },
+  "criticality": "high"
 }

@@ -49,6 +49,7 @@ BRANDS = {
     "elevator": [("Liftronic", "LX-1600 MRL")],
     "ip_camera": [("Opticore", "OC-4K Dome")],
     "door_access": [("Sentrix", "AccessPoint R20 Reader")],
+    "door_contact": [("Sentrix", "DC-3 Magnetic Door Contact")],
     "smoke_detector": [("Fumora", "FD-200 Optical")],
     "motion_sensor": [("Sentrix", "PIR-M2")],
     "water_leak": [("Aquaguard", "AG-Leak 1")],
@@ -75,7 +76,7 @@ ABBR = {
     "generator": "GEN", "smart_cooler": "FRG", "freezer": "FRZ", "temp_probe": "TMP", "radiator": "RAD",
     "thermostat": "THS", "hvac_unit": "AHU", "crac_unit": "CRAC", "air_quality": "AQ", "smart_light": "LGT",
     "smart_plug": "PLG", "coffee_machine": "COF", "vending_machine": "VND", "meeting_display": "MTG", "elevator": "ELV",
-    "ip_camera": "CAM", "door_access": "DOOR", "smoke_detector": "SMK", "motion_sensor": "MOT", "water_leak": "LEAK",
+    "ip_camera": "CAM", "door_access": "DOOR", "door_contact": "DCT", "smoke_detector": "SMK", "motion_sensor": "MOT", "water_leak": "LEAK",
     "cnc_machine": "CNC", "printer_3d": "P3D", "plc": "PLC", "robot_arm": "ROB", "air_compressor": "CMP",
     "laser_cutter": "LSR", "ev_charger": "EVC", "patient_monitor": "MON", "infusion_pump": "PUMP", "ventilator": "VENT",
     "imaging_scanner": "IMG", "lab_analyzer": "LAB", "nurse_call": "NC", "smart_bed": "BED", "medical_gas": "GAS",
@@ -83,7 +84,8 @@ ABBR = {
 }
 VLAN = {"Network": 10, "Servers": 20, "Power": 20, "Computers": 30, "Printers": 40, "Security": 60,
         "Production": 70, "Automation": 70, "Utilities": 70, "Medical": 80, "Imaging": 80, "Laboratory": 80}
-WIRELESS_RADIO = {"temp_probe", "radiator", "air_quality", "smoke_detector", "motion_sensor", "water_leak", "smart_bed"}
+WIRELESS_RADIO = {"temp_probe", "radiator", "air_quality", "smoke_detector", "motion_sensor", "water_leak", "smart_bed",
+                  "door_contact"}
 WIRELESS_WIFI = {"laptop", "infusion_pump"}
 CATEGORY = {}   # filled from the simulator registry
 
@@ -104,6 +106,8 @@ class Builder:
         self.ipn = {}
         self.zones = {}
         self.people = []
+        self.zone_of = {}
+        self.core_ids = []
 
     # ----------------------------------------------------------- people
     def make_people(self, n, roles):
@@ -152,6 +156,7 @@ class Builder:
             "config": config or {},
         }
         self.devices.append(spec)
+        self.zone_of[did] = zone
         return did
 
     def zone(self, key, name, building, floor, uplink, aps=1, gateway=True, ports=48):
@@ -191,9 +196,113 @@ class Builder:
         f = self.add("firewall", "Perimeter firewall", "CORE", "Server room", {"vpn_tunnels": 3, "hostname": f"{hostname_base}-fw01"}, uplink=r)
         c = self.add("switch", "Core switch", "CORE", "Server room", {"ports": 48, "hostname": f"{hostname_base}-core01"}, uplink=f)
         self.zones["CORE"]["switch"] = c
+        self.core_ids = [r, f, c]
         return c
 
+    # ----------------------------------------------------------- security wiring (appended last: keeps old IDs/IPs)
+    def ids(self, dtype=None, name=None, rack=None):
+        return [d["id"] for d in self.devices if (not dtype or d["type"] == dtype) and (not name or name in d["name"])
+                and (not rack or d["config"].get("rack") == rack)]
+
+    def spec(self, did):
+        return next(d for d in self.devices if d["id"] == did)
+
+    def wire(self, ups_map):
+        """Independent observers, rack power (PDU outlets), UPS backing, robot->PLC control, bed->monitor checks.
+
+        ups_map: {ups_id: [targets]}; target = device id, "rack:<R>", "zone:<key>" (zone switch) or "type:<t>".
+        """
+        # NAS units sit in a rack too (their room is "Rack <R>")
+        for d in self.devices:
+            if d["type"] == "nas" and d["location"]["room"].startswith("Rack "):
+                d["config"]["rack"] = d["location"]["room"][5:]
+        # one independent magnetic contact per access-controlled door
+        for d in [x for x in self.devices if x["type"] == "door_access"]:
+            self.add("door_contact", f"{d['name']} - door contact", self.zone_of[d["id"]], d["location"]["room"],
+                     {"observes": d["id"], "observes_metric": "door_open", "measures": "door_open", "door": d["config"].get("door")})
+        # one rack-inlet probe per server rack, measuring the air a server actually breathes
+        racks = {}
+        for d in self.devices:
+            if d["type"] == "server":
+                racks.setdefault(d["config"]["rack"], []).append(d)
+        for rack, srvs in racks.items():
+            self.add("temp_probe", f"Rack {rack} inlet probe", self.zone_of[srvs[0]["id"]], f"Rack {rack}",
+                     {"observes": srvs[0]["id"], "observes_metric": "inlet_c", "measures": "temp_c", "rack_inlet": rack,
+                      "max_c": 30, "humidity": 40, "base_c": 22})
+        # rack power: every rack device on a unique PDU outlet; dual-PSU servers also on feed B
+        for rack in sorted({d["config"].get("rack") for d in self.devices if d["type"] == "pdu"}):
+            feed_a = next(iter(self.ids("pdu", "feed A", rack)), None)
+            feed_b = next(iter(self.ids("pdu", "feed B", rack)), None)
+            members = [d for d in self.devices if d["config"].get("rack") == rack and d["type"] != "pdu"]
+            for k, d in enumerate(members, 1):
+                d["config"].update(pdu=feed_a, outlet=k)
+                if d["type"] == "server" and feed_b:
+                    d["config"].update(pdu_b=feed_b, outlet_b=k)
+        # UPS backing
+        for ups, targets in ups_map.items():
+            for t in targets:
+                if t.startswith("rack:"):
+                    found = [d["id"] for d in self.devices if d["config"].get("rack") == t[5:]]
+                elif t.startswith("zone:"):
+                    found = [self.zones[t[5:]]["switch"]]
+                elif t.startswith("type:"):
+                    found = self.ids(t[5:])
+                else:
+                    found = [t]
+                for did in found:
+                    self.spec(did)["config"]["ups"] = ups
+        # robot cell i is controlled by line PLC i
+        for robot, plc in zip(self.ids("robot_arm"), self.ids("plc")):
+            self.spec(robot)["config"]["plc"] = plc
+        # a smart bed's 'occupied' can be checked against the bedside monitor of the same bed (patient_id)
+        monitors = {d["config"].get("bed"): d["id"] for d in self.devices if d["type"] == "patient_monitor"}
+        for d in self.devices:
+            if d["type"] == "smart_bed" and d["config"].get("bed") in monitors:
+                d["config"].update(observes=monitors[d["config"]["bed"]], observes_metric="patient_id", measures="occupied")
+
+    def redundancy(self, core_b_ups=None, extra=()):
+        """Part-2 security wiring, appended last so earlier IDs/IPs stay the same.
+
+        * a second core switch; every zone switch on core A gets config.uplink_backup = core B
+        * extra redundant units (second CRAC / UPS) given as (type, name, zone, room, config)
+        * cameras that cover an access-controlled door (config.covers = door id, same room)
+        * synthetic admin credentials on NAS units and SNMP communities on routers - clearly fake values that
+          let the security team test credential-leak detection (they are part of the asset inventory)
+        """
+        import hashlib
+        core_a = self.zones["CORE"]["switch"]
+        a = self.spec(core_a)
+        host = (a["config"].get("hostname") or "core01").replace("core01", "core02")
+        cb = self.add("switch", "Core switch B", "CORE", "Server room", {"ports": 48, "hostname": host}, uplink=a["uplink"])
+        if core_b_ups:
+            self.spec(cb)["config"]["ups"] = core_b_ups
+        for key, z in self.zones.items():
+            sw = z.get("switch")
+            if key != "CORE" and sw and self.spec(sw)["uplink"] == core_a:
+                self.spec(sw)["config"]["uplink_backup"] = cb
+        for dtype, name, zone, room, cfg in extra:
+            self.add(dtype, name, zone, room, cfg)
+        for door in [d for d in self.devices if d["type"] == "door_access"]:
+            for cam in self.devices:
+                if cam["type"] == "ip_camera" and cam["location"]["room"] == door["location"]["room"] \
+                        and "covers" not in cam["config"]:
+                    cam["config"]["covers"] = door["id"]
+
+        def fake(did, what):
+            return "Synth-" + hashlib.sha256(f"{self.cid}:{did}:{what}".encode()).hexdigest()[:10]
+        for d in self.devices:
+            if d["type"] == "nas":
+                d["config"].update(admin_user="nasadmin", admin_password=fake(d["id"], "pw"))
+            elif d["type"] == "router":
+                d["config"]["snmp_community"] = fake(d["id"], "snmp").lower()
+        return cb
+
     def write(self, info):
+        from fakeiot.topology import criticality_for, dependencies_from_specs
+        by_id = {d["id"]: d for d in self.devices}
+        for d in self.devices:
+            d.pop("criticality", None)
+            d["criticality"] = criticality_for(d, by_id)
         folder = ROOT / self.cid
         folder.mkdir(exist_ok=True)
         for sub in ("devices", "network"):
@@ -233,24 +342,45 @@ class Builder:
         (folder / "network" / "topology.json").write_text(json.dumps({
             "cidr": info["network"]["cidr"], "domain": info["network"]["domain"],
             "vlans": {str(k): {"subnet": f"10.{self.octet}.{k}.0/24", "used_by": sorted(v)} for k, v in sorted(vlans.items())},
-            "tree": roots}, indent=2, ensure_ascii=False), encoding="utf-8")
+            "tree": roots, "dependencies": dependencies_from_specs(self.devices)}, indent=2, ensure_ascii=False), encoding="utf-8")
         (folder / "run.py").write_text(RUN_PY.format(port=info["dashboard_port"], console=info["console_port"]), encoding="utf-8")
         return len(self.devices)
 
 
-RUN_PY = '''"""Run only this company's simulation.  python run.py"""
+RUN_PY = '''"""Run only this company's simulation.
+
+    python run.py                                   real time, restores the last snapshot
+    python run.py --seed 7 --sim-start 2026-12-14T10:00 --paused     reproducible lab run (advance with /step)
+    python run.py --auth                            require bearer tokens (../fakeiot_tokens.json)
+"""
+import argparse
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from fakeiot.auth import TokenStore  # noqa: E402
+from fakeiot.clock import Clock  # noqa: E402
 from fakeiot.company import Company  # noqa: E402
 from fakeiot.server import serve  # noqa: E402
 
 if __name__ == "__main__":
-    c = Company(HERE)
-    print(f"\\n  {{c.name}} - {{c.size}} simulated devices")
-    serve({{c.id: c}}, http_port={port}, console_port={console})
+    ap = argparse.ArgumentParser(description="Run one FakeIoT company")
+    ap.add_argument("--port", type=int, default={port}, help="HTTP port (default {port})")
+    ap.add_argument("--console-port", type=int, default={console}, help="TCP console port (0 = off)")
+    ap.add_argument("--chaos", type=float, default=None, help="fault frequency multiplier (0 = no random faults)")
+    ap.add_argument("--seed", type=int, default=None, help="deterministic run; disables snapshot restore")
+    ap.add_argument("--sim-start", default=None, help="simulated clock start (ISO local time or 'now')")
+    ap.add_argument("--paused", action="store_true", help="simulated clock that only advances via POST /step")
+    ap.add_argument("--auth", action="store_true", help="require bearer tokens with read/operate/lab scopes")
+    a = ap.parse_args()
+    clock = Clock(start=a.sim_start, paused=a.paused)
+    c = Company(HERE, seed=a.seed, clock=clock, restore=a.seed is None)
+    if a.chaos is not None:
+        c.chaos = a.chaos
+    auth = TokenStore(HERE.parent / "fakeiot_tokens.json") if a.auth else None
+    print(f"\\n  {{c.name}} - {{c.size}} simulated devices  (clock: {{c.clock.describe()['mode']}}, seed: {{a.seed}})")
+    serve({{c.id: c}}, http_port=a.port, console_port=a.console_port or None, auth=auth)
 '''
 
 
@@ -313,6 +443,13 @@ def build_office():
     b.add("door_access", "Main entrance", "F1", "Reception", {"door": "Main entrance", "swipes_per_hour": 60})
     for i in range(2):
         b.add("ev_charger", f"Garage EV charger {i + 1}", "F1", "Garage", {"max_kw": 22, "fleet": ["Company car WX-1101", "Company car WX-1102", "Visitor EV"]})
+    # --- added for the security evaluation (appended so existing IDs/IPs stay the same)
+    for feed in "AB":
+        b.add("pdu", f"Rack A1 PDU feed {feed}", "SR", "Rack A1", {"rack": "A1", "max_a": 16, "feeds": 2})
+    b.wire({b.ids("ups", "Server room UPS")[0]: ["rack:A1", *b.core_ids, "zone:SR"]})
+    b.redundancy(extra=[("crac_unit", "Server room air conditioner 2", "SR", "Server room", {"setpoint_c": 21, "capacity_kw": 8}),
+                        ("ups", "Server room UPS 2", "SR", "Rack A1", {"capacity_va": 6000})])
+    b.spec(b.ids("switch", "Core switch B")[0])["config"]["ups"] = b.ids("ups", "Server room UPS 2")[0]
     info = {
         "name": "Brightwell & Orme Consulting",
         "legal_name": "Brightwell & Orme Consulting Sp. z o.o. (fictional)",
@@ -420,6 +557,11 @@ def build_engineering():
     b.add("air_quality", "Print farm air quality", "LAB", "Print farm", {"crowding": 1.3})
     b.add("smoke_detector", "Lab smoke detector", "LAB", "Print farm")
     b.add("door_access", "Prototype lab door", "LAB", "Lab", {"door": "Prototype lab", "swipes_per_hour": 10})
+    # --- added for the security evaluation (appended so existing IDs/IPs stay the same)
+    b.wire({b.ids("ups", "Server room UPS")[0]: ["rack:R1", "rack:R2", *b.core_ids, "zone:DC"],
+            b.ids("ups", "Production line UPS")[0]: ["type:plc", "zone:HALL"]})
+    b.redundancy(extra=[("ups", "Server room UPS 2", "DC", "Server room", {"capacity_va": 20000})])
+    b.spec(b.ids("switch", "Core switch B")[0])["config"]["ups"] = b.ids("ups", "Server room UPS 2")[0]
     info = {
         "name": "Kestrel Forge Engineering",
         "legal_name": "Kestrel Forge Engineering S.A. (fictional)",
@@ -562,6 +704,11 @@ def build_hospital():
     b.add("door_access", "Main entrance", "ADM", "Main entrance", {"door": "Main entrance", "swipes_per_hour": 80})
     for i in range(2):
         b.add("water_leak", f"Plant room leak sensor {i + 1}", "ADM", "Plant room")
+    # --- added for the security evaluation (appended so existing IDs/IPs stay the same)
+    u1, u2, u3 = b.ids("ups")
+    b.wire({u1: ["rack:R1"], u2: ["rack:R2", *b.core_ids, "zone:DC"],
+            u3: ["zone:ED", "zone:ICU", "zone:WA", "zone:WB", "type:nurse_call", "type:medical_gas"]})
+    b.redundancy(core_b_ups=u1)
     info = {
         "name": "St. Aurelia Regional Hospital",
         "legal_name": "St. Aurelia Regional Hospital (fictional public hospital)",

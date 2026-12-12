@@ -23,5 +23,6 @@
     "setpoint_c": 5,
     "contents": "medicines 2-8°C",
     "alarm_delta_c": 2
-  }
+  },
+  "criticality": "high"
 }

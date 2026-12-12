@@ -22,6 +22,8 @@
   "config": {
     "ward": "Ward A - Internal medicine",
     "rooms": 6,
-    "calls_per_hour": 12
-  }
+    "calls_per_hour": 12,
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

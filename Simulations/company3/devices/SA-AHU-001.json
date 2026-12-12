@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "fan_kw": 7.5
-  }
+  },
+  "criticality": "normal"
 }

@@ -23,5 +23,6 @@
     "follows": "KF-FRG-002",
     "max_c": 10,
     "humidity": 60
-  }
+  },
+  "criticality": "normal"
 }

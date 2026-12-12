@@ -22,5 +22,6 @@
   "config": {
     "media": "Sample tube label",
     "labels_per_hour": 200
-  }
+  },
+  "criticality": "normal"
 }

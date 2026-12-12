@@ -20,6 +20,10 @@
   "installed": "2024-12-19",
   "simulated": true,
   "config": {
-    "bed": "WB-02"
-  }
+    "bed": "WB-02",
+    "observes": "SA-MON-022",
+    "observes_metric": "patient_id",
+    "measures": "occupied"
+  },
+  "criticality": "normal"
 }

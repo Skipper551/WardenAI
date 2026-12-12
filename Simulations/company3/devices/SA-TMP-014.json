@@ -1,0 +1,32 @@
+{
+  "id": "SA-TMP-014",
+  "name": "Rack R1 inlet probe",
+  "type": "temp_probe",
+  "category": "Sensors",
+  "manufacturer": "Sentrix",
+  "model": "TS-1 Wireless Probe",
+  "serial": "SE139-801086",
+  "firmware": "4.5.26",
+  "mac": "02:1e:9b:d6:0c:b4",
+  "ip": "10.30.50.99",
+  "vlan": 50,
+  "uplink": "SA-GW-001",
+  "location": {
+    "building": "Main building",
+    "floor": -1,
+    "zone": "Data centre",
+    "room": "Rack R1"
+  },
+  "installed": "2020-02-02",
+  "simulated": true,
+  "config": {
+    "observes": "SA-SRV-001",
+    "observes_metric": "inlet_c",
+    "measures": "temp_c",
+    "rack_inlet": "R1",
+    "max_c": 30,
+    "humidity": 40,
+    "base_c": 22
+  },
+  "criticality": "normal"
+}

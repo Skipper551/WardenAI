@@ -20,6 +20,10 @@
   "installed": "2019-07-29",
   "simulated": true,
   "config": {
-    "bed": "ED-06"
-  }
+    "bed": "ED-06",
+    "observes": "SA-MON-006",
+    "observes_metric": "patient_id",
+    "measures": "occupied"
+  },
+  "criticality": "normal"
 }

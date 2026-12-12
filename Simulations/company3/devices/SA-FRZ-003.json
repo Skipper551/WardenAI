@@ -23,5 +23,6 @@
     "setpoint_c": -25,
     "contents": "frozen medicines",
     "alarm_delta_c": 5
-  }
+  },
+  "criticality": "high"
 }

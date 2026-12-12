@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "labels_per_hour": 120
-  }
+  },
+  "criticality": "normal"
 }

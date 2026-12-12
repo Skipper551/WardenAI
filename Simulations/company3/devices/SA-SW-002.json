@@ -21,6 +21,9 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "sw-dc"
-  }
+    "hostname": "sw-dc",
+    "ups": "SA-UPS-002",
+    "uplink_backup": "SA-SW-011"
+  },
+  "criticality": "normal"
 }

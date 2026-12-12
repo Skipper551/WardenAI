@@ -22,5 +22,6 @@
   "config": {
     "door": "Prototype lab",
     "swipes_per_hour": 10
-  }
+  },
+  "criticality": "high"
 }

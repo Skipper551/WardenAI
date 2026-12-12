@@ -22,5 +22,6 @@
   "config": {
     "setpoint_c": 21,
     "capacity_kw": 8
-  }
+  },
+  "criticality": "high"
 }

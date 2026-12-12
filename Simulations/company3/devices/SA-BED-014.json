@@ -20,6 +20,10 @@
   "installed": "2022-12-28",
   "simulated": true,
   "config": {
-    "bed": "ICU-06"
-  }
+    "bed": "ICU-06",
+    "observes": "SA-MON-014",
+    "observes_metric": "patient_id",
+    "measures": "occupied"
+  },
+  "criticality": "normal"
 }

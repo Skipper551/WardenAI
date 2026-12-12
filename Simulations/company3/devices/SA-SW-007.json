@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "sw-rad"
-  }
+    "hostname": "sw-rad",
+    "uplink_backup": "SA-SW-011"
+  },
+  "criticality": "normal"
 }

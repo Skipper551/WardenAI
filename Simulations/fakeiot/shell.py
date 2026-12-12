@@ -3,14 +3,21 @@
 Used by the HTTP API (POST .../shell), the dashboard terminal and the TCP console.
 Each device answers a common set of commands plus a few that fit its type
 (e.g. `df` on a server, `show interfaces` on a switch, `lp` on a printer).
+
+The shell is the device talking, so it shows the device's *reported* view and announced identity.
+`set` rewrites the physical truth and therefore needs the lab scope.
 """
 from __future__ import annotations
 
 import json
 import shlex
-import time
 
+from .auth import ALL
 from .devices.base import CommandError, round_floats
+
+READ_CMDS = {"help", "?", "info", "status", "show", "get", "cat", "commands", "inbox", "alerts", "log", "ping",
+             "uptime", "ifconfig", "ipconfig", "ip", "date", "whoami", "hostname", "df", "top", "ps", "lpstat",
+             "exit", "quit", "logout"}
 
 
 def _fmt_uptime(sec):
@@ -40,12 +47,20 @@ def prompt(dev):
     return f"{host}> "
 
 
+def required_scope(cmd, args):
+    if cmd == "set":
+        return "lab"
+    if cmd == "systemctl":
+        return "operate" if args and args[0] == "restart" else "read"
+    return "read" if cmd in READ_CMDS else "operate"
+
+
 GENERIC_HELP = """Available commands:
   help                      this help
   info                      device identity (model, serial, MAC, IP, firmware)
   status                    current status and key readings
   show [key]                full live state, or one value (e.g. show temp_c)
-  set <key> <value>         change a live value (simulation override)
+  set <key> <value>         change a live value (simulation override, lab scope)
   commands                  list device actions
   run <action> [k=v ...]    execute an action (you can also type the action name directly)
   send <text|json>          send data/payload to the device
@@ -55,7 +70,8 @@ GENERIC_HELP = """Available commands:
   ping | reboot | uptime | ifconfig | date | whoami"""
 
 
-def run(dev, line: str) -> str:
+def run(dev, line: str, scopes=None) -> str:
+    """Run one shell line. scopes: the caller's scopes (None = all, i.e. auth off or local use)."""
     line = (line or "").strip()
     if not line:
         return ""
@@ -64,6 +80,9 @@ def run(dev, line: str) -> str:
     except ValueError:
         parts = line.split()
     cmd, args = parts[0].lower(), parts[1:]
+    need = required_scope(cmd, args)
+    if need not in (ALL if scopes is None else scopes):
+        return f"% Permission denied: '{cmd}' needs the '{need}' scope"
     c = dev.company
     with c.lock:
         try:
@@ -74,8 +93,14 @@ def run(dev, line: str) -> str:
             return f"% Invalid input: {e}"
 
 
+def _view(dev, fn):
+    """Run a formatter against the device's reported view (missing values show as '--')."""
+    return dev._on_view(lambda: fn(dev.state), lambda: "% Device returned unreadable data")
+
+
 def _dispatch(dev, cmd, args, line):
-    s, spec = dev.state, dev.spec
+    clock = dev.company.clock
+    rep, spec, ident = dev.reported, dev.spec, dev.reported_identity()
     status = dev.status
     if status == "rebooting":
         return "% Device is rebooting - connection reset by peer"
@@ -94,19 +119,19 @@ def _dispatch(dev, cmd, args, line):
     if cmd == "info":
         loc = spec.get("location") or {}
         return "\n".join([
-            f"Name         : {dev.name}", f"Type         : {dev.TYPE} ({dev.CATEGORY})",
-            f"Manufacturer : {spec.get('manufacturer')}", f"Model        : {spec.get('model')}",
-            f"Serial       : {spec.get('serial')}", f"Firmware     : {spec.get('firmware')}",
-            f"MAC          : {spec.get('mac')}", f"IP           : {spec.get('ip')}  (VLAN {spec.get('vlan')})",
+            f"Name         : {dev.name}", f"Type         : {ident['type']} ({dev.CATEGORY})",
+            f"Manufacturer : {ident['manufacturer']}", f"Model        : {ident['model']}",
+            f"Serial       : {ident['serial']}", f"Firmware     : {ident['firmware']}",
+            f"MAC          : {ident['mac']}", f"IP           : {spec.get('ip')}  (VLAN {spec.get('vlan')})",
             f"Location     : {loc.get('building', '')} / floor {loc.get('floor', '')} / {loc.get('room', '')}",
             f"Uplink       : {spec.get('uplink')}", f"Installed    : {spec.get('installed')}"])
     if cmd == "status":
-        lines = [f"{dev.name}  [{status.upper()}]"] + [f"  {k:<14}: {v}" for k, v in dev.display()]
-        for a in dev.alerts():
+        lines = [f"{dev.name}  [{dev.reported_status.upper()}]"] + [f"  {k:<14}: {v}" for k, v in dev.reported_display()]
+        for a in dev.reported_alerts():
             lines.append(f"  ! {a['severity']:<8} {a['message']}")
         return "\n".join(lines)
     if cmd in ("show", "get", "cat"):
-        st = round_floats(s)
+        st = round_floats(rep)
         if not args:
             return json.dumps(st, indent=2, default=str, ensure_ascii=False)
         key = args[0]
@@ -115,6 +140,7 @@ def _dispatch(dev, cmd, args, line):
         v = st[key]
         return json.dumps(v, indent=2, ensure_ascii=False) if isinstance(v, (dict, list)) else str(v)
     if cmd == "set":
+        s = dev.state
         if len(args) < 2:
             return "Usage: set <key> <value>"
         key, raw = args[0], " ".join(args[1:])
@@ -131,6 +157,8 @@ def _dispatch(dev, cmd, args, line):
             out.append(f"  {name:<20} {cd['label']}" + (f"   {ps}" if ps else ""))
         return "Actions:\n" + "\n".join(out)
     if cmd == "run" or cmd in dev.all_commands():
+        if cmd == "run" and not args:
+            return "Usage: run <action> [k=v ...]"
         action = args[0] if cmd == "run" else cmd
         rest = args[1:] if cmd == "run" else args
         params = {}
@@ -153,10 +181,10 @@ def _dispatch(dev, cmd, args, line):
     if cmd == "inbox":
         if not dev.inbox:
             return "(inbox empty)"
-        return "\n".join(f"[{time.strftime('%H:%M:%S', time.localtime(m['ts']))}] {json.dumps(m['data'], ensure_ascii=False)[:200]}"
+        return "\n".join(f"[{clock.strftime('%H:%M:%S', m['ts'])}] {json.dumps(m['data'], ensure_ascii=False)[:200]}"
                          for m in dev.inbox)
     if cmd == "alerts":
-        al = dev.alerts()
+        al = dev.reported_alerts()
         return "\n".join(f"{a['severity']:<8} {a['message']}" + (f"   (fix: {a['fix']})" if a.get("fix") else "") for a in al) or "No active alerts"
     if cmd == "log":
         n = int(args[0]) if args else 15
@@ -169,14 +197,14 @@ def _dispatch(dev, cmd, args, line):
         r = dev.command("reboot")
         return f"System is going down for reboot NOW (back in ~{r['eta_s']} s)"
     if cmd == "uptime":
-        up = 0 if dev.reboot_until else time.time() - dev.boot_ts
+        up = 0 if dev.reboot_until else dev.now() - dev.boot_ts
         return f"up {_fmt_uptime(up)}"
     if cmd in ("ifconfig", "ipconfig", "ip"):
         return (f"eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST> mtu 1500\n"
-                f"      inet {spec.get('ip')} netmask 255.255.255.0\n      ether {spec.get('mac')}\n"
+                f"      inet {spec.get('ip')} netmask 255.255.255.0\n      ether {ident['mac']}\n"
                 f"      vlan {spec.get('vlan')}  uplink {spec.get('uplink')}")
     if cmd == "date":
-        return time.strftime("%a %d %b %Y %H:%M:%S")
+        return clock.strftime("%a %d %b %Y %H:%M:%S")
     if cmd == "whoami":
         return "admin"
     if cmd in ("exit", "quit", "logout"):
@@ -186,31 +214,35 @@ def _dispatch(dev, cmd, args, line):
 
 # ----------------------------------------------------------------- per-type extras
 def _computer_shell(dev, cmd, args, line):
-    s = dev.state
     if cmd == "hostname":
         return dev.cfg.get("hostname", dev.id)
     if cmd == "whoami":
         return (dev.cfg.get("user") or "administrator").lower().replace(" ", ".")
     if cmd == "df":
-        disks = s.get("disks") or {"C:" if dev.TYPE != "server" else "/": s.get("disk_pct", 50)}
-        sizes = dev.cfg.get("disks", {})
-        out = ["Filesystem      Size   Used  Use%  Mounted on"]
-        for m, pct in disks.items():
-            size = sizes.get(m, 512)
-            out.append(f"/dev/{'sda' if m in ('/', 'C:') else 'sdb'}1  {size:>6}G {size * pct / 100:>6.0f}G  {pct:>3.0f}%  {m}")
-        return "\n".join(out)
+        def df(s):
+            disks = s.get("disks") or {"C:" if dev.TYPE != "server" else "/": s.get("disk_pct", 50)}
+            sizes = dev.cfg.get("disks", {})
+            out = ["Filesystem      Size   Used  Use%  Mounted on"]
+            for m, pct in disks.items():
+                size = sizes.get(m, 512)
+                out.append(f"/dev/{'sda' if m in ('/', 'C:') else 'sdb'}1  {size:>6}G {size * pct / 100:>6.0f}G  {pct:>3.0f}%  {m}")
+            return "\n".join(out)
+        return _view(dev, df)
     if cmd in ("top", "ps"):
-        cpu = s.get("cpu_pct", 0)
-        procs = list((s.get("services") or {}).keys()) or ["explorer.exe", "teams.exe", "chrome.exe", "outlook.exe", "defender.exe"]
-        out = [f"CPU {cpu:.0f}%  RAM {s.get('ram_pct', 0):.0f}%  load {s.get('load_avg', cpu / 25):.2f}", "  PID  %CPU  COMMAND"]
-        for i, p in enumerate(procs[:8]):
-            out.append(f"{1000 + i * 137:>5}  {cpu / (i + 2):>4.1f}  {p}")
-        return "\n".join(out)
-    if cmd == "systemctl" and "services" in s:
+        def top(s):
+            cpu = s.get("cpu_pct", 0)
+            procs = list((s.get("services") or {}).keys()) or ["explorer.exe", "teams.exe", "chrome.exe", "outlook.exe", "defender.exe"]
+            out = [f"CPU {cpu:.0f}%  RAM {s.get('ram_pct', 0):.0f}%  load {s.get('load_avg', cpu / 25):.2f}", "  PID  %CPU  COMMAND"]
+            for i, p in enumerate(procs[:8]):
+                out.append(f"{1000 + i * 137:>5}  {cpu / (i + 2):>4.1f}  {p}")
+            return "\n".join(out)
+        return _view(dev, top)
+    if cmd == "systemctl" and isinstance(dev.reported.get("services"), dict):
+        svcs_all = dev.reported["services"]
         if not args:
             return "Usage: systemctl status|restart <service>"
         if args[0] == "status":
-            svcs = s["services"] if len(args) < 2 else {args[1]: s["services"].get(args[1], "not-found")}
+            svcs = svcs_all if len(args) < 2 else {args[1]: svcs_all.get(args[1], "not-found")}
             return "\n".join(f"● {k}.service - {'active (running)' if v == 'running' else v}" for k, v in svcs.items())
         if args[0] == "restart" and len(args) > 1:
             dev.command("restart_service", {"service": args[1]})
@@ -219,7 +251,6 @@ def _computer_shell(dev, cmd, args, line):
 
 
 def _network_shell(dev, cmd, args, line):
-    s = dev.state
     low = line.lower()
     if low.startswith("show interfaces") or low.startswith("show int"):
         kids = dev.company.children.get(dev.id, [])
@@ -230,21 +261,22 @@ def _network_shell(dev, cmd, args, line):
         return "\n".join(out) or "(no ports)"
     if low.startswith("show ip route"):
         net = dev.company.info.get("network", {})
-        return (f"Gateway of last resort is {s.get('wan_ip') or '10.0.0.1'} to network 0.0.0.0\n"
+        return (f"Gateway of last resort is {dev.reported.get('wan_ip') or '10.0.0.1'} to network 0.0.0.0\n"
                 f"S*   0.0.0.0/0 via WAN\nC    {net.get('cidr', '10.0.0.0/16')} is directly connected, Vlan1")
     if low.startswith("show arp") or low.startswith("show mac"):
         kids = dev.company.children.get(dev.id, [])
-        return "\n".join(f"{k.spec.get('ip'):<15} {k.spec.get('mac')}  Gi1/0/{i}" for i, k in enumerate(kids, 1)) or "(empty)"
+        return "\n".join(f"{k.spec.get('ip'):<15} {k.reported_identity()['mac']}  Gi1/0/{i}" for i, k in enumerate(kids, 1)) or "(empty)"
     if low.startswith("show run"):
         return f"hostname {dev.cfg.get('hostname', dev.id)}\n!\ninterface Vlan{dev.spec.get('vlan')}\n ip address {dev.spec.get('ip')} 255.255.255.0\n!\nend"
     if low.startswith("show version"):
-        return f"{dev.spec.get('manufacturer')} {dev.spec.get('model')} firmware {dev.spec.get('firmware')}, uptime {_fmt_uptime(time.time() - dev.boot_ts)}"
+        ident = dev.reported_identity()
+        return f"{ident['manufacturer']} {ident['model']} firmware {ident['firmware']}, uptime {_fmt_uptime(dev.now() - dev.boot_ts)}"
     return None
 
 
 def _printer_shell(dev, cmd, args, line):
     if cmd == "lpstat":
-        s = dev.state
+        s = dev.reported
         return f"printer {dev.id} is {s.get('status', 'idle')}. {s.get('queue_pages', 0)} pages queued."
     if cmd == "lp":
         text = line.split(None, 1)[1] if args else "Test page"

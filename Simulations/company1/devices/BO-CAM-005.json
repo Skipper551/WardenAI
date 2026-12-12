@@ -19,5 +19,8 @@
   },
   "installed": "2021-10-12",
   "simulated": true,
-  "config": {}
+  "config": {
+    "covers": "BO-DOOR-005"
+  },
+  "criticality": "normal"
 }

@@ -22,5 +22,6 @@
   "config": {
     "room": "Vistula",
     "seats": 6
-  }
+  },
+  "criticality": "normal"
 }
