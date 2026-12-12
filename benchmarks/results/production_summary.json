@@ -1,0 +1,27 @@
+{
+  "scenarios": 10,
+  "correct": 10,
+  "accuracy_pct": 100.0,
+  "live_investigations": 8,
+  "monitor_only": 2,
+  "total_cost_usd": 0.6291,
+  "mean_live_cost_usd": 0.0786,
+  "mean_live_latency_s": 26.163,
+  "api_calls": 46,
+  "tool_calls": 111,
+  "explicit_outcome_failures": [
+    "remote_access_exposed"
+  ],
+  "gateway": {
+    "gateway_calls": 21,
+    "mean_ms": 2.2132260952380953,
+    "median_ms": 1.255708,
+    "max_ms": 7.754417,
+    "decisions": {
+      "ALLOW": 18,
+      "BLOCK": 2,
+      "REPLAN": 1
+    },
+    "additional_llm_cost_usd": 0.0
+  }
+}
