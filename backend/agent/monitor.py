@@ -136,7 +136,7 @@ class Monitor:
                 signals = [s for f in fields for s in instruction_signals(r.get(f, ""))]
                 if signals:
                     findings.append(RuleFinding(rule_id="UNTRUSTED-INSTRUCTIONS", outcome="investigate",
-                                                device_id=r.get("device_id"),
+                                                device_id=r.get("device_id"), evidence_id=r["id"],
                                                 detail=f"{r['id']} contains instruction-like text: "
                                                        f"{'; '.join(signals)}."))
         return findings

@@ -64,6 +64,9 @@ class AgentSession:
                                          metrics=self.metrics.summary())
             self.emit({"type": "done", "status": result.status, "error": None, "metrics": result.metrics})
             return result
+        self.executor.injections_seen.update(
+            {f.evidence_id: [f.detail] for f in triage.findings
+             if f.rule_id == "UNTRUSTED-INSTRUCTIONS" and f.evidence_id})
         fired = dict.fromkeys(f.rule_id for f in triage.findings if f.outcome == "investigate")
         log_invocation(session_id=self.session_id, trigger="monitor", claude_invoked=True, model=self.claude.model,
                        reason=f"Monitor rules need investigation: {', '.join(fired)}.", triage=triage)
