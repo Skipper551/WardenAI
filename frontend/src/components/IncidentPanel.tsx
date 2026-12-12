@@ -1,53 +1,116 @@
-// The agent's competing explanations from report.hypotheses: one line for the conclusion, then
-// one row per explanation with its standing and the evidence it cites. Body for a tabbed panel.
+import { ChevronDown, Search } from 'lucide-react'
 import { ASSESSMENT_LABEL, CAUSE_LABEL } from '../lib/format'
 import type { Assessment, IncidentReport } from '../types/agent'
 import { Empty } from './StateViews'
 
-const ORDER: Assessment[] = ['best_explanation', 'plausible', 'unlikely', 'ruled_out']
+const ORDER: Assessment[] = [
+  'best_explanation',
+  'plausible',
+  'unlikely',
+  'ruled_out'
+]
 
-const ids = (items: { evidence_id: string }[]) => (items.length ? items.map((e) => e.evidence_id).join(', ') : 'none')
+const ids = (items: { evidence_id: string }[]) =>
+  items.length
+    ? items.map(e => e.evidence_id).join(', ')
+    : 'None'
 
-export function IncidentPanel({ report, busy }: { report: IncidentReport | null; busy: boolean }) {
-  if (!report) return <Empty>{busy ? 'Waiting for the agent to weigh the explanations...' : 'The agent weighs four explanations once it has the evidence.'}</Empty>
-  const hypotheses = [...report.hypotheses].sort((a, b) => ORDER.indexOf(a.assessment) - ORDER.indexOf(b.assessment))
+export function IncidentPanel({
+  report, busy
+}: {
+  report: IncidentReport | null
+  busy: boolean
+}) {
+  if (!report) {
+    return (
+      <Empty>
+        {busy ? 'Evaluating evidence...' : 'Awaiting investigation.'}
+      </Empty>
+    )
+  }
+
+  const hypotheses = [...report.hypotheses].sort(
+    (a, b) => ORDER.indexOf(a.assessment) -
+              ORDER.indexOf(b.assessment)
+  )
+
   return (
-    <div className="text-[12px]">
-      <p className="m-0 border-b border-divider px-3 py-2" title={report.summary}>
-        <span className="text-ink-2">Conclusion: </span>
-        <span className="font-semibold">{CAUSE_LABEL[report.classification]}.</span> <span className="text-ink-2">{report.summary}</span>
-      </p>
-      <table className="w-full table-fixed border-separate border-spacing-0">
-        <thead className="sr-only">
-          <tr>
-            <th scope="col">Explanation</th>
-            <th scope="col">Standing</th>
-          </tr>
-        </thead>
-        <tbody>
-          {hypotheses.map((h) => {
-            const lead = h.assessment === 'best_explanation'
-            const dim = h.assessment === 'ruled_out'
-            return (
-              <tr key={h.cause} data-testid={`hypothesis-${h.cause}`} className={dim ? 'text-ink-3' : ''}>
-                <th scope="row" className="border-b border-[#F0EDE6] px-3 py-2 text-left align-top font-normal">
-                  <div className="font-semibold">{CAUSE_LABEL[h.cause]}</div>
-                  <div className={`line-clamp-2 ${dim ? '' : 'text-ink-2'}`} title={h.reasoning}>
-                    {h.reasoning}
-                  </div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] text-ink-3">
-                    For {ids(h.supporting_evidence)} / against {ids(h.contradicting_evidence)}
-                  </div>
-                </th>
-                <td className={`w-[118px] border-b border-[#F0EDE6] px-3 py-2 text-right align-top ${lead ? 'font-semibold text-alert-text' : ''}`}>
-                  {ASSESSMENT_LABEL[h.assessment]}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-      <p className="m-0 px-3 py-2 text-[11px] text-ink-3">Weighed on cited evidence only. No confidence scores.</p>
+    <div className="space-y-4 p-4">
+
+      <div className="rounded-2xl bg-[#141414] p-5 text-white">
+        <div className="text-xs font-medium text-[#b5b5b5]">
+          Primary diagnosis
+        </div>
+
+        <div className="mt-2 text-2xl font-bold">
+          {CAUSE_LABEL[report.classification]}
+        </div>
+
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm text-[#d0d0d0]">
+            View findings
+          </summary>
+          <p className="mt-3 text-sm leading-relaxed">
+            {report.summary}
+          </p>
+        </details>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Search className="size-4 text-ink-3" />
+        <span className="text-sm font-semibold">
+          Possible causes
+        </span>
+      </div>
+
+      {hypotheses.map(h => (
+        <details
+          key={h.cause}
+          data-testid={`hypothesis-${h.cause}`}
+          className="group rounded-xl border border-hairline bg-panel"
+        >
+          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-4">
+
+            <span className="flex-1 font-semibold">
+              {CAUSE_LABEL[h.cause]}
+            </span>
+
+            <span className={`rounded-md px-2.5 py-1 text-xs ${
+              h.assessment === 'best_explanation'
+                ? 'bg-[#141414] text-white'
+                : 'bg-ground text-ink-3'
+            }`}>
+              {h.assessment === 'best_explanation'
+                ? 'Most likely'
+                : ASSESSMENT_LABEL[h.assessment]}
+            </span>
+
+            <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+
+          <div className="space-y-3 border-t border-hairline p-4">
+            <p className="m-0 text-sm leading-relaxed">
+              {h.reasoning}
+            </p>
+
+            <div className="rounded-lg bg-ground p-3 text-xs">
+              <div className="font-semibold">Supporting evidence</div>
+              <p className="break-words text-ink-2">
+                {ids(h.supporting_evidence)}
+              </p>
+
+              <div className="mt-3 font-semibold">Contradicting evidence</div>
+              <p className="break-words text-ink-2">
+                {ids(h.contradicting_evidence)}
+              </p>
+            </div>
+          </div>
+        </details>
+      ))}
+
+      <div className="text-xs text-ink-3">
+        Evidence-based assessment
+      </div>
     </div>
   )
 }

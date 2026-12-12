@@ -26,14 +26,14 @@ export function DeviceCard({ device, telemetry, onSelect, selected, variant = 'd
         type="button"
         onClick={onSelect}
         aria-pressed={selected}
-        className={`flex w-full cursor-pointer items-center justify-between gap-3 border-0 text-left text-[13px] ${tone} ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 border-0 text-left text-[15px] ${tone} ${
           dark ? `bg-transparent px-0 py-2 ${selected ? 'underline decoration-alert underline-offset-4' : ''}` : `px-3 py-1.5 ${selected ? 'bg-ground' : 'bg-transparent hover:bg-[#FAF9F6]'}`
         }`}
       >
         <span className="flex min-w-0 items-center gap-2">
           <StatusLamp state={needsAttention ? 'attention' : 'ok'} />
           <span className={`truncate ${selected && !dark ? 'font-semibold' : ''}`}>{SYSTEM_LABEL[device.type]}</span>
-          <span className={`text-[11px] ${muted}`}>{needsAttention ? 'Needs attention' : 'Normal'}</span>
+          <span className={`text-[13px] ${muted}`}>{needsAttention ? 'Needs attention' : 'Normal'}</span>
         </span>
         <span className="shrink-0 font-mono">{primaryReading(device, telemetry)}</span>
       </button>

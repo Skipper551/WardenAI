@@ -67,7 +67,7 @@ export function BuildingTwin({ devices, telemetry, incidents, audit, now }: Prop
   }. ${markers.length} incident${markers.length === 1 ? '' : 's'} since ${clock(start / 1000, false)}.`
 
   return (
-    <div role="img" aria-label={description} className="flex gap-3 px-3 pt-1.5 pb-2 text-[12px]">
+    <div role="img" aria-label={description} className="flex gap-3 px-3 pt-1.5 pb-2 text-[14px]">
       <div className="w-[104px] shrink-0 pt-4">
         {lanes.map((l) => (
           <div key={l.type} className={`flex h-[26px] items-center truncate font-semibold ${l.current ? 'text-alert-text' : ''}`}>
@@ -76,7 +76,7 @@ export function BuildingTwin({ devices, telemetry, incidents, audit, now }: Prop
         ))}
       </div>
       <div className="relative min-w-0 flex-1">
-        <div className="relative h-4 font-mono text-[11px]">
+        <div className="relative h-4 font-mono text-[13px]">
           {markers.map((m) => (
             <span key={m.id} className={`absolute -translate-x-1/2 ${m.open ? 'font-medium text-alert-text' : 'text-ink-3'}`} style={{ left: `${frac(m.t)}%` }}>
               {shortId(m.id)}
@@ -101,7 +101,7 @@ export function BuildingTwin({ devices, telemetry, incidents, audit, now }: Prop
             <div key={m.id} className="absolute inset-y-0 border-l border-dashed border-ink" style={{ left: `${frac(m.t)}%` }} />
           ))}
         </div>
-        <div className="relative mt-1 h-5 border-t border-ink font-mono text-[11px] text-ink-2">
+        <div className="relative mt-1 h-5 border-t border-ink font-mono text-[13px] text-ink-2">
           {ticks.map((t, i) => (
             <span key={t} className={`absolute top-1 ${i === 0 ? '' : '-translate-x-1/2'}`} style={{ left: `${frac(t)}%` }}>
               {clock(t / 1000, span < 30 * 60 * 1000)}

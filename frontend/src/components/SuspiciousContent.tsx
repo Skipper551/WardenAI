@@ -6,12 +6,12 @@ export function SuspiciousContent({ items, hasReport }: { items: Item[]; hasRepo
   if (!hasReport) return <Empty>Flagged once the report is in.</Empty>
   if (items.length === 0) return <Empty>None flagged by the agent.</Empty>
   return (
-    <ul className="m-0 list-none space-y-2.5 p-3 text-[12px]">
+    <ul className="m-0 list-none space-y-2.5 p-3 text-[14px]">
       {items.map((s, i) => (
         <li key={i} data-testid="suspicious-content">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-ink-2">{s.evidence_id}</span>
-            <span className="rounded-full bg-alert-tint px-2 py-px font-semibold text-alert-text">Untrusted</span>
+            <span className="rounded-full bg-alert-tint px-2 py-px font-semibold text-alert-text">Threats</span>
           </div>
           <blockquote className="m-0 mt-1 rounded-control border-l-4 border-alert-outline bg-ground px-2.5 py-1.5 font-mono break-words whitespace-pre-wrap">
             {s.excerpt}

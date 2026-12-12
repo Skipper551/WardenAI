@@ -62,13 +62,41 @@ export function AgentChat({ started, busy, authorised, defaultRequest, onStart, 
       onTab={onTab}
       action={
         started ? (
-          <button type="button" onClick={newInvestigation} disabled={busy} className="text-[12px] font-semibold text-ink-2 underline hover:text-ink disabled:opacity-50">
+          <button type="button" onClick={newInvestigation} disabled={busy} className="text-[14px] font-semibold text-ink-2 underline hover:text-ink disabled:opacity-50">
             New investigation
           </button>
         ) : null
       }
       footer={
-      <form onSubmit={submit} className="-mx-3 -my-2 bg-[#FAF9F6] p-3 text-ink">
+      <form onSubmit={submit} className="-mx-3 -my-2 border-t border-hairline bg-panel p-4 text-ink">
+        
+        {!started && (
+          <div className="mb-4">
+            <div className="mb-2 text-xs font-semibold text-ink-3">
+              Quick investigations
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                ['Sensor anomaly', 'Investigate conflicting sensor readings.'],
+                ['Equipment fault', 'Investigate possible equipment failure.'],
+                ['Cyber threat', 'Investigate suspicious network and configuration activity.'],
+                ['Prompt injection', 'Inspect external records for suspicious instructions.']
+              ].map(([label, prompt]) => (
+                <button
+                  key={label}
+                  type="button"
+                  disabled={pending || busy}
+                  onClick={() => setText(prompt)}
+                  className="rounded-lg border border-hairline bg-panel px-3 py-2 text-xs hover:bg-ground"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <label htmlFor="agent-input" className="sr-only">
           {started ? 'Ask the agent a follow-up' : 'What should the agent look into?'}
         </label>
@@ -79,20 +107,20 @@ export function AgentChat({ started, busy, authorised, defaultRequest, onStart, 
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={started ? 'Ask a follow-up' : `${defaultRequest} (optional)`}
-            className="min-w-0 flex-1 rounded-control border border-hairline bg-panel px-2.5 py-2 text-[13px] text-ink placeholder:text-ink-3 focus:outline-2 focus:outline-ink"
+            className="min-w-0 flex-1 rounded-control border border-hairline bg-panel px-2.5 py-2 text-[15px] text-ink placeholder:text-ink-3 focus:outline-2 focus:outline-ink"
           />
           <button
             type="submit"
             disabled={pending || (started && (busy || !text.trim()))}
-            className="flex shrink-0 items-center gap-2 rounded-control bg-ink px-3.5 text-[13px] font-semibold text-white hover:bg-[#33332f] disabled:opacity-50"
+            className="flex shrink-0 items-center gap-2 rounded-control bg-ink px-3.5 text-[15px] font-semibold text-white hover:bg-[#33332f] disabled:opacity-50"
           >
             {pending && <Loader2 aria-hidden className="size-3.5 animate-spin" />}
             {started ? 'Send' : 'Run investigation'}
           </button>
         </div>
         <fieldset className="m-0 mt-2.5 border-0 p-0" disabled={started}>
-          <legend className="mb-1 p-0 text-[12px] text-ink-2">{started ? 'Authorised for this investigation' : 'May propose (unticked is blocked)'}</legend>
-          <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-[12px]">
+          <legend className="mb-1 p-0 text-[14px] text-ink-2">{started ? 'Authorised for this investigation' : 'Authorised actions'}</legend>
+          <div className="flex flex-wrap gap-x-4 gap-y-3 text-[14px]">
             {ACTIONS.map((a) => (
               <label key={a} className={`flex items-center gap-1.5 ${started && !actions.includes(a) ? 'text-ink-3' : ''}`}>
                 <input
@@ -108,7 +136,7 @@ export function AgentChat({ started, busy, authorised, defaultRequest, onStart, 
           </div>
         </fieldset>
         {error ? (
-          <p role="alert" className="mt-2 mb-0 truncate text-[12px] text-alert-text">
+          <p role="alert" className="mt-2 mb-0 truncate text-[14px] text-alert-text">
             {describeError(error)}
           </p>
         ) : null}

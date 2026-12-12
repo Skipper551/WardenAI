@@ -68,8 +68,8 @@ export function Operations() {
     reasoning: state.reasoning.length || state.liveThinking || state.liveText ? `${state.reasoning.length}:${state.liveText.length}` : '',
   })
   const chatTabs: PanelTab[] = [
-    { id: 'activity', label: 'Conversation', flag: chat.flag('activity') },
-    { id: 'reasoning', label: 'Thinking', flag: chat.flag('reasoning') },
+    { id: 'activity', label: 'Investigation', flag: chat.flag('activity') },
+    { id: 'reasoning', label: 'Reasoning', flag: chat.flag('reasoning') },
   ]
 
   const suspicious = state.report?.suspicious_content ?? []
@@ -80,9 +80,9 @@ export function Operations() {
     tests: '',
   })
   const detailTabs: PanelTab[] = [
-    { id: 'explanations', label: 'Explanations', flag: detail.flag('explanations') },
-    { id: 'untrusted', label: 'Untrusted', flag: detail.flag('untrusted') },
-    { id: 'verification', label: 'Verification', flag: detail.flag('verification') },
+    { id: 'explanations', label: 'Diagnosis', flag: detail.flag('explanations') },
+    { id: 'untrusted', label: 'Threats', flag: detail.flag('untrusted') },
+    { id: 'verification', label: 'Outcome', flag: detail.flag('verification') },
     { id: 'tests', label: 'Tests' },
   ]
 
@@ -92,7 +92,7 @@ export function Operations() {
   else if (state.lastError && !state.busy) status = { text: `Agent step failed: ${state.lastError}`, tone: 'alert' }
   else if (state.escalation)
     status = {
-      text: `Escalated to you${state.escalation.verdict ? ` (${VERDICT[state.escalation.verdict] ?? state.escalation.verdict})` : ''}: ${state.escalation.reason}`,
+      text: `Operator review required${state.escalation.verdict ? ` (${VERDICT[state.escalation.verdict] ?? state.escalation.verdict})` : ''}: ${state.escalation.reason}`,
       tone: 'alert',
       testId: 'escalation-banner',
     }
@@ -102,33 +102,35 @@ export function Operations() {
   else status = { text: 'No investigation running', tone: 'plain' }
 
   return (
-    <div className="mx-auto box-border flex max-w-[1440px] flex-col gap-3 px-5 pt-3 pb-4 lg:h-full">
-      <div className="flex shrink-0 items-baseline gap-4">
-        <h1 className="m-0 shrink-0 text-[20px] font-semibold">Operations</h1>
+    <div className="mx-auto box-border flex max-w-[1600px] flex-col gap-5 px-8 pt-6 pb-8">
+      <div className="flex shrink-0 flex-wrap items-start gap-4">
+        <h1 className="m-0 shrink-0 text-[26px] font-semibold">Investigations</h1>
         <p
           role={status.tone === 'alert' ? 'alert' : 'status'}
           data-testid={status.testId}
           title={status.text}
-          className={`m-0 min-w-0 flex-1 truncate text-[13px] ${status.tone === 'alert' ? 'font-semibold text-alert-text' : status.tone === 'ok' ? 'font-semibold text-ok' : 'text-ink-2'}`}
+          className={`m-0 min-w-0 basis-full rounded-xl border border-hairline bg-white p-4 break-words text-[16px] ${status.tone === 'alert' ? 'font-medium text-ink' : status.tone === 'ok' ? 'font-semibold text-ok' : 'text-ink-2'}`}
         >
           {status.text}
         </p>
-        <span className="shrink-0 font-mono text-[12px] text-ink-3">Updated {devices.updatedAt ? clock(new Date(devices.updatedAt)) : '--:--'}</span>
+        <span className="shrink-0 font-mono text-[16px] text-ink-3">Updated {devices.updatedAt ? clock(new Date(devices.updatedAt)) : '--:--'}</span>
       </div>
 
+      
       <ProgressStrip state={state} />
 
-      <div className="grid grid-cols-1 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-3 lg:min-h-0">
+
+      <div className="grid grid-cols-1 gap-5 lg:min-h-0 lg:flex-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1.85fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
           <Panel
-            title={focus ? `${focus.name} (${focus.id})` : 'Device'}
+            title={focus ? `${focus.name}` : 'Device'}
             action={
               focus ? (
                 <span
                   data-testid={`device-tile-${focus.id}`}
                   data-status={focusState?.needsAttention ? 'attention' : 'normal'}
                   title={focusState?.reasons.join('. ') || focus.status}
-                  className={`flex shrink-0 items-center gap-1.5 text-[12px] font-semibold ${focusState?.needsAttention ? 'text-alert-text' : 'text-ok'}`}
+                  className={`flex shrink-0 items-center gap-1.5 text-[16px] font-semibold ${focusState?.needsAttention ? 'text-alert-text' : 'text-ok'}`}
                 >
                   <StatusLamp state={focusState?.needsAttention ? 'attention' : 'ok'} />
                   {focusState?.needsAttention ? 'Needs attention' : 'Normal'}
@@ -138,13 +140,13 @@ export function Operations() {
           >
             {focus ? (
               <>
-                <div className="flex justify-between gap-3 px-3 pt-2 text-[12px] text-ink-2">
+                <div className="flex justify-between gap-5 px-3 pt-2 text-[16px] text-ink-2">
                   <span>
                     {SYSTEM_LABEL[focus.type]}, {focus.status}
                   </span>
                   <span className="font-mono text-ink">{primaryReading(focus, readings)}</span>
                 </div>
-                <TelemetryChart device={focus} telemetry={readings} height="h-[140px] [@media(min-height:840px)]:h-[200px]" />
+                <TelemetryChart device={focus} telemetry={readings} height="h-[220px]" />
               </>
             ) : devices.error ? (
               <ErrorState error={devices.error} />
@@ -190,7 +192,7 @@ export function Operations() {
           </AgentChat>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-3 lg:min-h-0">
+        <div className="flex min-w-0 flex-col gap-5">
           <GatewayVerdict
             proposals={state.proposals}
             submissions={state.submissions}

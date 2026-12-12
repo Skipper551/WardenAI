@@ -40,7 +40,7 @@ export function Panel({ title, action, footer, children, tone = 'default', fill,
                 role="tab"
                 aria-selected={tab === t.id}
                 onClick={() => onTab?.(t.id)}
-                className={`flex items-center gap-1.5 border-b-2 text-[14px] font-semibold whitespace-nowrap ${
+                className={`flex items-center gap-1.5 border-b-2 text-[16px] font-semibold whitespace-nowrap ${
                   tab === t.id ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink'
                 }`}
               >
@@ -50,12 +50,12 @@ export function Panel({ title, action, footer, children, tone = 'default', fill,
             ))}
           </div>
         ) : (
-          <h2 className="m-0 truncate text-[14px] font-semibold">{title}</h2>
+          <h2 className="m-0 truncate text-[16px] font-semibold">{title}</h2>
         )}
         {action}
       </div>
       <div data-scroll={fill || undefined} className={`${fill ? 'relative min-h-0 flex-1 overflow-y-auto max-lg:max-h-[440px]' : ''} ${bodyClassName}`}>{children}</div>
-      {footer && <div className="shrink-0 border-t border-divider px-3 py-2 text-[12px] text-ink-2">{footer}</div>}
+      {footer && <div className="shrink-0 border-t border-divider px-3 py-2 text-[14px] text-ink-2">{footer}</div>}
     </section>
   )
 }

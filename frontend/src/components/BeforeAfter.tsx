@@ -47,29 +47,112 @@ export function BeforeAfter({ device, audit, security, config, pendingAction }: 
     ]
   }
 
+
+  const changed = executed
+    ? rows.filter(r =>
+        r.before !== r.after &&
+        r.before !== '-' &&
+        r.before !== 'Not recorded' &&
+        r.after !== 'Not recorded'
+      )
+    : []
+
   return (
-    <Panel
-      title={`Before / after${device ? `: ${device.id}` : ''}`}
-      action={<span className="font-mono text-[11px] text-ink-3">{executed ? `audit ${executed.id.slice(0, 8)}, ${clock(executed.timestamp, false)}` : 'no action yet'}</span>}
-    >
-      <table data-testid="before-after-table" className="w-full table-fixed border-separate border-spacing-0 text-[12px]">
-        <thead>
-          <tr className="text-ink-2">
-            <th scope="col" className="w-[30%] px-3 pt-1.5 pb-1 text-left font-normal"><span className="sr-only">Field</span></th>
-            <th scope="col" className="px-2.5 pt-1.5 pb-1 text-left font-normal">{heads[0]}</th>
-            <th scope="col" className="px-2.5 pt-1.5 pb-1 text-left font-normal">{heads[1]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.field}>
-              <th scope="row" className="border-t border-[#F0EDE6] px-3 py-1.5 text-left font-normal">{r.field}</th>
-              <td className="truncate border-t border-[#F0EDE6] px-2.5 py-1.5 font-mono">{r.before}</td>
-              <td className={`truncate border-t border-[#F0EDE6] px-2.5 py-1.5 font-mono ${executed ? 'font-medium text-ink' : 'text-ink-3'}`}>{r.after}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <Panel title="Action impact">
+      <div className="space-y-3 p-4">
+
+        {!executed ? (
+          <div className="rounded-xl border border-hairline bg-ground p-4">
+            <div className="font-semibold">
+              {pendingAction
+                ? 'Awaiting approval'
+                : 'No containment change recorded'}
+            </div>
+          </div>
+        ) : (
+          <>
+            {changed.length === 0 && (
+              <p className="text-sm text-ink-3">
+                No comparable changes recorded.
+              </p>
+            )}
+
+            {changed.map(r => (
+              <div key={r.field}
+                className="rounded-xl border border-hairline bg-ground p-4">
+
+                <div className="mb-3 text-xs text-ink-3">
+                  {r.field}
+                </div>
+
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+
+                  <div>
+                    <div className="text-xs text-ink-3">Before</div>
+                    <div className="mt-1 break-words font-semibold">
+                      {r.before}
+                    </div>
+                  </div>
+
+                  <span className="text-xl text-ink-3">→</span>
+
+                  <div>
+                    <div className="text-xs text-ink-3">After</div>
+                    <div className="mt-1 break-words font-semibold">
+                      {r.after}
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            ))}
+
+            {executed.outcome?.local_operation_preserved === true && (
+              <div className="rounded-xl border border-[#28543b] bg-[#142b20] p-3 text-[#39ff88]">
+                ✓ Local operation preserved
+              </div>
+            )}
+          </>
+        )}
+
+        <details className="rounded-xl border border-hairline">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
+            View device state
+          </summary>
+
+          <div className="border-t border-hairline p-3">
+            <table data-testid="before-after-table"
+              className="w-full text-sm">
+
+              <thead>
+                <tr className="text-ink-3">
+                  <th className="text-left">Property</th>
+                  <th className="text-left">{heads[0]}</th>
+                  <th className="text-left">{heads[1]}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {rows.map(r => (
+                  <tr key={r.field} className="border-t border-hairline">
+                    <td>{r.field}</td>
+                    <td>{r.before}</td>
+                    <td>{r.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {executed && (
+              <p className="mt-3 text-xs text-ink-3">
+                Audit {executed.id.slice(0, 8)} ·
+                {clock(executed.timestamp, false)}
+              </p>
+            )}
+          </div>
+        </details>
+
+      </div>
     </Panel>
   )
 }

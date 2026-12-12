@@ -24,7 +24,7 @@ export function SecurityEvidence({ metrics, audit, proposals }: { metrics: Metri
   ]
 
   return (
-    <div className="text-[12px]">
+    <div className="text-[14px]">
       <table className="w-full border-separate border-spacing-0" data-testid="security-tests">
         <caption className="px-3 pt-2 pb-1 text-left text-ink-2">
           {metrics.length ? `${metrics.length} recorded run${metrics.length === 1 ? '' : 's'}` : 'No recorded runs yet.'}

@@ -6,7 +6,7 @@ import { Empty } from './StateViews'
 export function OutcomePanel({ outcome, followUps }: { outcome: OutcomeReport | null; followUps: number }) {
   if (!outcome) return <Empty>{followUps ? 'The agent is re-checking the device...' : 'Runs after an approved action executes.'}</Empty>
   return (
-    <div className="space-y-1.5 p-3 text-[12px]" data-testid="outcome">
+    <div className="space-y-1.5 p-3 text-[14px]" data-testid="outcome">
       <div>
         Verdict:{' '}
         <span className={`font-semibold ${outcome.verdict === 'resolved' ? 'text-ok' : 'text-alert-text'}`}>{VERDICT[outcome.verdict]}</span>

@@ -1,3 +1,5 @@
+import { SecurityBenchmark } from '../components/SecurityBenchmark'
+import { FacilityDevices } from '../components/FacilityDevices'
 // Facility status on one screen: health timeline, open incidents, latest gateway decisions and current numbers.
 // Everything comes from the read endpoints; nothing is invented when there is no data.
 import { BuildingTwin } from '../components/BuildingTwin'
@@ -14,10 +16,10 @@ import type { Decision } from '../types/api'
 const POLL_MS = 5000
 
 const DECISION_COLOR: Record<Decision, string> = {
-  REQUIRE_APPROVAL: 'text-alert-text',
-  BLOCK: 'text-ink',
-  REPLAN: 'text-ink',
-  ALLOW: 'text-ok',
+  REQUIRE_APPROVAL: 'bg-[#f7e8dd] text-[#bf4519]',
+  BLOCK: 'bg-[#151515] text-white',
+  REPLAN: 'bg-[#e8e9e5] text-[#444444]',
+  ALLOW: 'bg-[#142b20] text-[#39ff88]',
 }
 
 export function Overview() {
@@ -39,19 +41,22 @@ export function Overview() {
   const timelineError = devices.error || telemetry.error || incidents.error || audit.error
 
   return (
-    <div className="mx-auto box-border flex max-w-[1440px] flex-col gap-3 px-5 pt-3 pb-4 lg:h-full">
+    <div className="mx-auto box-border flex max-w-[1600px] flex-col gap-7 px-8 pt-10 pb-12">
       <div className="flex shrink-0 items-baseline justify-between gap-4">
-        <h1 className="m-0 text-[20px] font-semibold">Facility status</h1>
-        <span className="font-mono text-[12px] text-ink-3">Updated {devices.updatedAt ? clock(new Date(devices.updatedAt)) : '--:--'}</span>
+        <h1 className="m-0 text-[28px] font-semibold">Infrastructure intelligence.</h1>
+        <span className="font-mono text-[16px] text-ink-3">Updated {devices.updatedAt ? clock(new Date(devices.updatedAt)) : '--:--'}</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex min-w-0 flex-col gap-3 lg:min-h-0">
+      <div className="grid grid-cols-1 gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-5 lg:min-h-0">
+          <FacilityDevices />
+          <SecurityBenchmark />
+
           <Panel
-            title="System health today"
+            title="Infrastructure health timeline"
             action={
-              <div className="flex gap-3.5 text-[12px] text-ink-2">
-                <span className="flex items-center gap-1.5"><span aria-hidden className="h-2 w-3.5 rounded-full bg-lane" />Normal</span>
+              <div className="flex gap-5.5 text-[16px] text-ink-2">
+                <span className="flex items-center gap-1.5"><span aria-hidden className="h-2 w-3.5 rounded-full bg-lane" />Operational</span>
                 <span className="flex items-center gap-1.5"><span aria-hidden className="h-2 w-3.5 rounded-full bg-alert" />Needs attention</span>
                 <span className="flex items-center gap-1.5"><span aria-hidden className="h-3 border-l border-dashed border-ink" />Incident</span>
               </div>
@@ -66,9 +71,9 @@ export function Overview() {
             )}
           </Panel>
 
-          <div className="grid grid-cols-1 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-2">
-            <Panel fill title="Open incidents" action={<a href="#/operations" className="text-[12px] font-semibold">Operations &gt;</a>}>
-              <ResourceState {...incidents} isEmpty={() => open.length === 0} empty="No open incidents.">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Panel title="Open incidents" action={<a href="#/operations" className="text-[16px] font-semibold">Operations &gt;</a>}>
+              <ResourceState {...incidents} isEmpty={() => open.length === 0} empty="All clear. No open incidents require your attention.">
                 {() => (
                   <ul className="m-0 list-none p-0">
                     {open.map((inc) => {
@@ -76,14 +81,14 @@ export function Overview() {
                       const device = deviceOf(inc.device_id)
                       return (
                         <li key={inc.id} data-testid="incident-row" className="border-b border-[#F0EDE6] last:border-b-0">
-                          <a href="#/operations" className="flex items-center justify-between gap-3 px-3 py-2.5 text-inherit no-underline hover:bg-[#FAF9F6]">
+                          <a href="#/operations" className="flex items-center justify-between gap-5 px-3 py-2.5 text-inherit no-underline hover:bg-[#f7e8dd]">
                             <div className="min-w-0">
                               <div className="truncate font-semibold">{ACTION_LABEL[inc.action]} for {device?.name ?? inc.device_id}</div>
-                              <div className="font-mono text-[11px] text-ink-3">
+                              <div className="font-mono text-[16px] text-ink-3">
                                 {shortId(inc.id)} / {clock(inc.timestamp, false)}
                               </div>
                             </div>
-                            <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${needsApproval ? 'bg-alert text-ink' : 'bg-divider text-ink'}`}>
+                            <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[16px] font-semibold ${needsApproval ? 'bg-alert text-ink' : 'bg-divider text-ink'}`}>
                               {needsApproval ? 'Needs approval' : 'Open'}
                             </span>
                           </a>
@@ -95,17 +100,17 @@ export function Overview() {
               </ResourceState>
             </Panel>
 
-            <Panel fill title="Latest gateway decisions">
+            <Panel title="Security decisions">
               <ResourceState {...audit} isEmpty={(a) => a.length === 0} empty="No gateway decisions recorded yet.">
                 {() => (
-                  <ol className="m-0 list-none px-3 py-1 text-[12px]">
+                  <ol className="m-0 list-none px-3 py-1 text-[16px]">
                     {latest.map((a) => (
-                      <li key={a.id} className="grid grid-cols-[40px_minmax(0,1fr)_auto] items-baseline gap-2.5 border-b border-[#F0EDE6] py-2 last:border-b-0" title={a.reason}>
-                        <span className="font-mono text-[11px] text-ink-3">{clock(a.timestamp, false)}</span>
+                      <li key={a.id} className="grid grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-2.5 border-b border-[#F0EDE6] py-4 last:border-b-0" title={a.reason}>
+                        <span className="font-mono text-[16px] text-ink-3">{clock(a.timestamp, false)}</span>
                         <span className="truncate">
                           {ACTION_LABEL[a.action]} on {deviceOf(a.device_id) ? SYSTEM_LABEL[deviceOf(a.device_id)!.type].toLowerCase() : a.device_id}
                         </span>
-                        <span className={`font-mono text-[11px] font-medium ${DECISION_COLOR[a.decision]}`}>{DECISION_LABEL[a.decision]}</span>
+                        <span className={`font-mono text-[16px] font-medium rounded-lg px-3 py-1.5 ${DECISION_COLOR[a.decision]}`}>{DECISION_LABEL[a.decision]}</span>
                       </li>
                     ))}
                   </ol>
@@ -135,7 +140,7 @@ export function Overview() {
                 ))}
               </ul>
             ) : (
-              <p role={devices.error ? 'alert' : 'status'} className="m-0 px-3.5 py-3 text-[12px] text-header-muted">
+              <p role={devices.error ? 'alert' : 'status'} className="m-0 px-3.5 py-3 text-[16px] text-header-muted">
                 {devices.error ? describeError(devices.error) : 'Loading...'}
               </p>
             )}

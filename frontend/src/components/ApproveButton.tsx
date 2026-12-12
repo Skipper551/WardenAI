@@ -14,7 +14,7 @@ export function ApproveButton({ onApprove, onReject, busy, disabled }: {
         data-testid="approve-button"
         onClick={onApprove}
         disabled={disabled || busy}
-        className="flex items-center justify-center gap-2 rounded-control bg-ink p-[13px] text-[14px] font-semibold text-white hover:bg-[#33332f] disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex items-center justify-center gap-2 rounded-control bg-ink p-[13px] text-[16px] font-semibold text-white hover:bg-[#33332f] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {busy && <Loader2 aria-hidden className="size-4 animate-spin" />}
         Approve this action
@@ -24,7 +24,7 @@ export function ApproveButton({ onApprove, onReject, busy, disabled }: {
         data-testid="reject-button"
         onClick={onReject}
         disabled={disabled || busy}
-        className="rounded-control border border-hairline bg-panel p-[13px] text-[14px] font-semibold text-ink hover:bg-ground disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-control border border-hairline bg-panel p-[13px] text-[16px] font-semibold text-ink hover:bg-ground disabled:cursor-not-allowed disabled:opacity-50"
       >
         Reject
       </button>
