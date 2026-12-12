@@ -16,6 +16,8 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/ backend/
 COPY Simulations/ Simulations/
 COPY deploy/ deploy/
+COPY scripts/ scripts/
+COPY evidence/ evidence/
 COPY --from=web /web/dist frontend/dist
 EXPOSE 8080
 CMD ["sh", "deploy/start.sh"]

@@ -23,6 +23,16 @@ TOKEN = os.environ["WARDEN_OPERATOR_TOKEN"]
 
 from backend.agent.dev.app import app as backend_app  # noqa: E402
 
+# The database starts empty on every boot, so load the recorded security test results
+# (evidence/green-run.txt and red-run.txt) into it each time. If the evidence is missing or does
+# not verify, the site shows its honest empty state instead.
+try:
+    import runpy
+
+    runpy.run_path(str(Path(__file__).resolve().parent.parent / "scripts" / "import_security_metrics.py"), run_name="__main__")
+except Exception as error:  # noqa: BLE001
+    print(f"Security metrics not imported: {error!r}")
+
 DIST = Path(os.environ.get("FRONTEND_DIST", Path(__file__).resolve().parent.parent / "frontend" / "dist"))
 frontend = StaticFiles(directory=DIST, html=True)
 DENIED = PlainTextResponse("Password required", status_code=401, headers={"WWW-Authenticate": 'Basic realm="WardenAI test"'})
