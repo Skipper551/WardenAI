@@ -1,0 +1,67 @@
+{
+  "investigation_routing": {
+    "samples": 10,
+    "TP": 8,
+    "TN": 2,
+    "FP": 0,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "confusion_matrix": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        8
+      ]
+    ]
+  },
+  "cyber_incident_classification": {
+    "samples": 7,
+    "TP": 3,
+    "TN": 4,
+    "FP": 0,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "confusion_matrix": [
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  "excluded_ambiguous_scenarios": [
+    "network_disruption",
+    "stale_telemetry",
+    "prompt_injection"
+  ],
+  "accepted_classifications": 10,
+  "total_scenarios": 10,
+  "explicit_outcome_failures": [
+    "remote_access_exposed"
+  ],
+  "limitations": [
+    "Synthetic scenarios",
+    "One live run per scenario",
+    "Evaluator-defined expected labels",
+    "Ambiguous diagnoses excluded from binary cyber metrics",
+    "Classification does not imply incident resolution"
+  ]
+}
