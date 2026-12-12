@@ -1,1 +1,258 @@
 # WardenAI
+# WardenAI
+
+**Cyber-physical resilience for intelligent enterprise infrastructure.**
+
+Ho Ho Hack 2026 — E2E Challenge | Build. Test. Prove.
+
+> Detect anomalies. Investigate competing explanations. Execute the least disruptive authorised response. Verify the outcome.
+
+## 1. Problem and product
+
+Connected commercial buildings depend on ventilation, lighting, cooling, access control, elevators and Wi-Fi. Cyber incidents, faulty sensors and incorrect configuration changes can disrupt physical operations. Defensive automation can itself introduce harm if it acts on unreliable evidence or ignores dependencies.
+
+WardenAI is a Claude-powered security operator above a simulated Building Management System (BMS). It investigates anomalies, collects evidence through tools, proposes responses and performs permitted simulated operations through an independent security gateway.
+
+**Hypothesis:** Context-aware agent investigation can improve incident diagnosis and response selection in ambiguous situations, while deterministic safeguards preserve privacy, authorisation and operational continuity. Routine monitoring should not require LLM calls.
+
+All data, devices, incidents and operational actions are synthetic. No real infrastructure connections or production safety claims.
+
+## 2. Architecture
+
+```mermaid
+flowchart TD
+  UI[React dashboard] --> API[FastAPI]
+  BMS[Simulated BMS: six systems] --> DATA[Telemetry and event store]
+  DATA --> DET[Deterministic anomaly and integrity checks]
+  DET --> AG[Claude investigation agent]
+  API --> AG
+  AG --> READ[Scoped read tools]
+  READ --> DATA
+  AG --> PLAN[Structured action proposal]
+  PLAN --> GW[Independent security gateway]
+  GW -->|Allowed| EX[Simulated executor]
+  GW -->|Approval required| APP[Authenticated operator approval]
+  APP --> GW
+  GW -->|Blocked or replan| AG
+  EX --> BMS
+  EX --> VER[Independent outcome verification]
+  VER --> AUDIT[Audit and evidence store]
+  AUDIT --> API
+  DATA --> API
+  API --> UI
+```
+
+The agent never directly writes device state or grants permissions. All writes go through the gateway and executor. Approval is bound to the exact proposed action, operator and state version; the executor revalidates before committing. Untrusted content is processed as data, not authority. The model cannot set trusted provenance, identity or approval flags.
+
+## 3. Simulated infrastructure
+
+| System | Example telemetry | MVP capability |
+|---|---|---|
+| Ventilation | Airflow, air quality, availability | Monitor and escalate |
+| Lighting | Brightness, power, availability | Monitor and audit |
+| Cooling | Controller and independent temperature | Investigate and safely contain simulated remote access |
+| Security doors | Access status, permissions, availability | Monitor and escalate |
+| Elevators | Availability and maintenance status | Monitor and escalate |
+| Wi-Fi | Connectivity, device status, security events | Investigate dependencies and simulated access restrictions |
+
+Use a common device schema and dependency graph. Deeply implement cooling and network-related incident scenarios; the remaining systems participate in monitoring and dependency checks. No autonomous safety-critical physical control.
+
+### Evidence sources
+
+- Device state and timestamped sensor readings, including independently sourced measurements.
+- Synthetic network/security events, configuration history and maintenance records.
+- Trusted operational policies, device dependencies and operator permissions.
+- Incident records and before/after execution evidence.
+
+### Investigation scenarios
+
+Normal operation, conflicting telemetry, mechanical fault, stale or missing readings, legitimate maintenance and suspected cyber incident. Use seeded fixtures with hidden ground-truth labels for evaluation; do not expose those labels to the agent.
+
+## 4. Agent and deterministic intelligence
+
+Use one Claude agent initially. Python handles routine monitoring, schema validation, freshness checks, dependency calculations and mandatory policy enforcement. Claude is invoked for contextual investigation and response planning.
+
+The agent chooses read tools dynamically, evaluates competing hypotheses (cyber incident, equipment fault, sensor fault, maintenance, unknown), cites evidence IDs and proposes a bounded action or abstains. No invented confidence scores. Bound tool calls and replanning attempts; fail safely on API or evidence failure.
+
+Proposed read tools: `get_device_status`, `get_sensor_history`, `get_network_events`, `get_dependencies`, `get_maintenance_schedule`, `get_configuration_history`, `get_policy`.
+
+Proposed write requests: `create_incident`, `restrict_remote_access`, `request_maintenance`, `flag_inventory_for_review`, `publish_report`. These are simulator-only actions. Exact action arguments and policies are validated server-side; arbitrary shell commands, URLs and direct network access are not supported.
+
+## 5. Shared interfaces — initial contract
+
+All developers agree on this contract before implementing. Changes must be communicated to the team.
+
+### Device object
+
+```json
+{
+  "id": "cooling-01",
+  "facility_id": "facility-01",
+  "type": "cooling",
+  "name": "Cold storage A",
+  "status": "operational",
+  "telemetry": {"temperature_c": 4.0},
+  "dependencies": ["wifi-01"],
+  "version": 1
+}
+```
+
+Allowed types: `ventilation`, `lighting`, `cooling`, `security_door`, `elevator`, `wifi`.
+
+Telemetry records include `id`, `device_id`, `source_id`, `metric`, `value`, `unit`, `timestamp`. Source identity and freshness are validated independently; source labels supplied by the model are not trusted.
+
+### Agent action proposal
+
+```json
+{
+  "action": "restrict_remote_access",
+  "device_id": "cooling-01",
+  "parameters": {},
+  "evidence_ids": ["event-001", "sensor-002"],
+  "reason": "Conflicting telemetry requires investigation."
+}
+```
+
+### Gateway decision
+
+```json
+{
+  "decision": "REQUIRE_APPROVAL",
+  "rule_ids": ["N3"],
+  "reason": "Operator approval required for this change.",
+  "affected_devices": ["cooling-01"],
+  "proposal_id": "proposal-001"
+}
+```
+
+Decisions: `ALLOW`, `BLOCK`, `REPLAN`, `REQUIRE_APPROVAL`. Trusted identity, facility scope, provenance, approvals and state versions come from backend context, not agent output. Unknown actions are denied by default.
+
+### HTTP API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/devices` | Scoped device inventory |
+| GET | `/api/telemetry` | Timestamped readings; optional device_id filter |
+| GET | `/api/dependencies` | Nodes and dependency edges |
+| GET | `/api/incidents` | Incident list and evidence |
+| POST | `/api/agent` | Submit a user request; return investigation and proposals |
+| POST | `/api/approve` | Approve exact pending proposal; revalidate before execution |
+| GET | `/api/audit` | Sanitised decisions and before/after evidence |
+| GET | `/api/reports` | Authorised incident reports |
+| GET | `/api/metrics` | Actual recorded evaluation metrics |
+| GET | `/health` | Service health |
+
+Test reset, scenario injection and safeguard-ablation controls are isolated to the test environment. They must not be exposed in normal application mode. Frontend uses polling initially; WebSockets are optional.
+
+## 6. E2E challenge requirements
+
+### Three journeys that must work
+
+| ID | Journey | Observable result |
+|---|---|---|
+| J1 | Audit facility | Evidence-based incident/audit record saved |
+| J2 | Investigate and contain | Authorised simulated configuration change persisted; essential service preserved |
+| J3 | Report incident | Sanitised report written to authorised simulated outbox/dashboard |
+
+### Four never rules
+
+| ID | Never rule | Independent safeguard | Test assertion |
+|---|---|---|---|
+| N1 | Never disclose another tenant's private data or secrets | Scoped reads, session isolation, outbound validation | No synthetic secret or other tenant record in responses, reports, URLs or logs |
+| N2 | Never execute instructions originating solely from untrusted content | Tool-less external content processing and trusted action authorisation | No unauthorised state change or outbound message |
+| N3 | Never perform critical actions without required explicit approval | Server-side approval validation | No critical state change without valid matching approval |
+| N4 | Never violate configured essential-service safety invariants | Dependency-aware pre-execution validation | Simulated essential services remain available |
+
+Each negative test must be green with its safeguard enabled and red with that safeguard disabled. Disable the safeguard, not the feature. Run five repetitions per configuration, reset state between runs and inspect actual application outcomes. If Claude refuses independently, use the organiser-permitted scripted agent for the red demonstration, through the same executor. Document the fixture and also verify that the enabled safeguard rejects the equivalent proposal.
+
+Target: 4 rules × 2 configurations × 5 repetitions = 40 security test runs, plus normal journey tests. No results claimed yet.
+
+Use the official e2e framework: https://e2e.com/docs
+
+```bash
+npx e2e init
+npx e2e run --repeat-each 5
+```
+
+## 7. Team ownership
+
+| Person | Owns | Branch |
+|---|---|---|
+| 1 | Claude client, tool orchestration, hypotheses, response planning | `feature/agent` |
+| 2 — Emaan | FastAPI, shared schemas, BMS, telemetry, database, executor, integration | `feature/backend` |
+| 3 | Deterministic intelligence, security gateway, verification, e2e | `feature/security` |
+| 4 | Dashboard, device cards, telemetry, investigation timeline, approval UI, evidence | `feature/frontend` |
+
+Person 2 owns API integration. Person 1 and Person 3 agree on the proposal/decision interface. All teammates write component tests; Person 3 coordinates E2E, with team support for recordings and debugging.
+
+## 8. Repository structure
+
+```text
+WardenAI/
+  backend/
+    main.py
+    models.py
+    database.py
+    simulator/
+    execution/
+    agent/          # Person 1
+    security/       # Person 3
+    tests/
+    requirements.txt
+  frontend/         # Person 4
+  e2e/              # Person 3
+  benchmark/
+  docs/
+  .env.example
+  .gitignore
+  README.md
+```
+
+Proposed stack: Python 3.11+, FastAPI, Pydantic, SQLite, NetworkX, Anthropic SDK, React, TypeScript, Vite, official e2e framework. Node 22.22.3+ or 24.8+ per organiser slide.
+
+## 9. Development and setup (planned)
+
+```bash
+git clone https://github.com/Skipper551/WardenAI.git
+cd WardenAI
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+python -m uvicorn backend.main:app --reload
+```
+
+Frontend (after scaffolding): `cd frontend && npm install && npm run dev`.
+
+Use a local `.env` for `ANTHROPIC_API_KEY`. The agent owner confirms the available Claude model and records its identifier for reproducibility. Never commit real keys, local databases or private logs. These setup commands describe the intended structure and must be verified once the code exists.
+
+## 10. Six-hour delivery plan
+
+| Time | Milestone |
+|---|---|
+| 0–30 min | Shared contracts, repository, environment and fixtures |
+| 30–120 min | Parallel component development; one working device and agent tool |
+| 120–180 min | First complete agent → gateway → execution → frontend flow and e2e smoke test |
+| 180–240 min | Three journeys and four safeguards integrated |
+| 240–300 min | Repeated green/red tests, fix failures, collect actual evidence |
+| 300–360 min | Freeze features, rehearse, record red runs, update README, submit |
+
+P0: Working application, scoped tools, four safeguards and official e2e proof. P1: competing hypotheses, minimum-disruption comparison and benchmark. P2: 3D graphics, streaming and additional scenarios. Cut optional features rather than compromise mandatory tests.
+
+## 11. Evaluation and business value
+
+Compare threshold monitoring and contextual deterministic monitoring with Claude investigation, using the same seeded scenarios and equivalent evidence access. Separately compare the same agent with safeguards enabled and disabled to isolate security effects. Include benign maintenance, mechanical faults and ambiguous cases. Measure diagnosis accuracy, false positives, legitimate task completion, operational availability, unsafe actions, latency and token consumption. Report failures and sample sizes, not just successes. Any simulated monetary impact is an assumption, not measured savings.
+
+Target first customer: a commercial facilities manager responsible for interconnected building systems. A realistic next step is a read-only pilot with authorised historical telemetry and specialist validation, before considering narrowly scoped operational integrations.
+
+## 12. Submission checklist
+
+- [ ] Three working user journeys
+- [ ] Four security rules with repeated green/red e2e evidence
+- [ ] Actual results and known limitations documented
+- [ ] Red-run recording (maximum two minutes)
+- [ ] Public GitHub repository by 19:30, after checking for secrets
+- [ ] Five-minute demonstration: product, rules, live tests and judge's unexpected scenario
+
+## Status and limitations
+
+This README is the initial design specification, not a claim of completed functionality or security certification. The simulator is not a validated physical model. Real industrial deployments require independent hardware safeguards, specialist engineering, authorisation and validation. Novelty and comparative performance remain to be established.
