@@ -180,10 +180,35 @@ function reduce(state: SessionState, action: Action): SessionState {
 
 const storageKey = (scope: string) => `wardenai:session:${scope}`
 
+// sessionStorage can be missing or throw (sandboxed frames, private modes); the session then just isn't remembered.
+const store = {
+  get: (key: string) => {
+    try {
+      return sessionStorage.getItem(key)
+    } catch {
+      return null
+    }
+  },
+  set: (key: string, value: string) => {
+    try {
+      sessionStorage.setItem(key, value)
+    } catch {
+      /* not remembered */
+    }
+  },
+  remove: (key: string) => {
+    try {
+      sessionStorage.removeItem(key)
+    } catch {
+      /* nothing to remove */
+    }
+  },
+}
+
 /** `scope` keys the session in sessionStorage, so a reload replays the same session. */
 export function useAgentSession(scope: string) {
   const [state, dispatch] = useReducer(reduce, initial)
-  const [sessionId, setSessionId] = useState<string | null>(() => sessionStorage.getItem(storageKey(scope)))
+  const [sessionId, setSessionId] = useState<string | null>(() => store.get(storageKey(scope)))
   const [streamError, setStreamError] = useState<unknown>(null)
   const stopRef = useRef<(() => void) | null>(null)
   const firstMessage = useRef<string | null>(null)
@@ -204,7 +229,7 @@ export function useAgentSession(scope: string) {
   const start = useCallback(
     async (message: string | undefined, authorisedActions: ActionName[]) => {
       const res = await api.startSession({ message, authorised_actions: authorisedActions })
-      sessionStorage.setItem(storageKey(scope), res.session_id)
+      store.set(storageKey(scope), res.session_id)
       stopRef.current?.()
       dispatch({ type: 'reset' })
       setStreamError(null)
@@ -233,7 +258,7 @@ export function useAgentSession(scope: string) {
 
   const clear = useCallback(() => {
     stopRef.current?.()
-    sessionStorage.removeItem(storageKey(scope))
+    store.remove(storageKey(scope))
     setSessionId(null)
     setStreamError(null)
     dispatch({ type: 'reset' })
