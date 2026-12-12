@@ -91,3 +91,7 @@ def maintenance(device_id: str | None=None): return evidence('maintenance',devic
 def configuration_history(device_id: str | None=None): return evidence('configuration_history',device_id)
 @app.get('/api/policies')
 def policies(device_id: str | None=None): return evidence('policies',device_id)
+
+# Read-only FakeIoT bridge; no raw simulator control is exposed.
+from backend.fakeiot_adapter import router as fakeiot_router
+app.include_router(fakeiot_router)
