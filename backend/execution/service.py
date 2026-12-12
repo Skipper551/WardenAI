@@ -49,7 +49,7 @@ class ExecutionService:
         # Never pass free-form agent content to persistent reports or audit records.
         if d and d['version']==r['device_version'] and policy and p.action in policy['allowed_actions'] and p.action in r['authorised_actions'] and not p.parameters:
             try:
-                decision=GatewayDecision.model_validate(self.gateway(p,{'actor':r['actor'],'facility_id':FACILITY,'proposal_id':r['id'],'approved':approved,'authorised_actions':tuple(r['authorised_actions']),'device':d,'devices':rows(db,'devices'),'policy':policy}))
+                decision=GatewayDecision.model_validate(self.gateway(p,{'actor':r['actor'],'facility_id':FACILITY,'proposal_id':r['id'],'approved':approved,'authorised_actions':tuple(r['authorised_actions']),'device':d,'devices':rows(db,'devices'),'policy':policy,'evidence_records':{k:rows(db,k) for k in ('devices','telemetry','configuration_history','network_events','maintenance','policies')}}))
                 if decision.proposal_id!=r['id']: raise ValueError('Mismatched gateway decision')
                 verdict=decision.decision; reason='Independent gateway decision'; rules=[x for x in decision.rule_ids if x in ('N1','N2','N3','N4','N5')]
             except Exception:
@@ -63,7 +63,7 @@ class ExecutionService:
             outcome=self._execute(db,p,d)
         r['status']={'ALLOW':'executed','REQUIRE_APPROVAL':'pending','BLOCK':'blocked','REPLAN':'replan'}[verdict]
         # Internal proposal storage contains only the validated action and target, not raw model text.
-        r['proposal']={'action':p.action,'device_id':p.device_id,'parameters':{},'evidence_ids':[],'reason':'Synthetic action proposal'}
+        r['proposal']={'action':p.action,'device_id':p.device_id,'parameters':{},'evidence_ids':[i for i in p.evidence_ids if i in {x['id'] for k in ('devices','telemetry','configuration_history','network_events','maintenance','policies') for x in rows(db,k)}] if verdict=='REQUIRE_APPROVAL' else [],'reason':'Synthetic action proposal'}
         put(db,'proposals',r)
         audit=dict(id=uid(),proposal_id=r['id'],action=p.action,device_id=p.device_id,decision=verdict,rule_ids=rules,reason=reason,timestamp=now(),before=before,after=find(db,'devices',p.device_id),outcome=outcome)
         put(db,'audit',audit)

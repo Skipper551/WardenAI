@@ -34,10 +34,10 @@ def new_session(*, authorised_actions: set[str] | None = None, on_event: EventSi
                         on_event=on_event, **kwargs)
 
 
-def agent_adapter(message: str) -> list[dict[str, Any]]:
+def agent_adapter(message: str, *, authorised_actions=None) -> list[dict[str, Any]]:
     """The `agent(message) -> iterable[ActionProposal | dict]` adapter in INTEGRATION.md."""
-    result = new_session().send(message)
-    return [p.model_dump() for p in result.final_proposals()]
+    result = new_session(authorised_actions=None if authorised_actions is None else set(authorised_actions)).send(message)
+    return [p.model_dump() for p in result.final_proposals()] if result.status == "completed" else []
 
 
 def submit(result: Any, *, actor: str, authorised_actions: list[str] | set[str]) -> list[dict[str, Any]]:

@@ -1,0 +1,22 @@
+
+ RUN  e2e v0.26.1 /Users/mac/Desktop/WardenAI
+      run 01a26a81-465e-7649-893a-2c972a0d2dea · targets: default
+
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports 174ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #1) 174ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #2) 171ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #3) 164ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #4) 163ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state 163ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #1) 163ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #2) 163ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #3) 191ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #4) 171ms
+ ✓ |default| tests/security.e2e.ts (10 tests) 1.70s
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+    Repeats  2 of 2 tests passed all 5 runs
+   Start at  14:46:26
+   Duration  2.31s
+

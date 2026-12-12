@@ -63,7 +63,9 @@ def agent(request: AgentRequest | None=None, authorization: str | None=Header(de
     actor=operator(authorization)
     if request is None: raise HTTPException(422,'Request required')
     try:
-        proposals=integration.agent_adapter(request.message)
+        from inspect import signature
+        adapter=integration.agent_adapter
+        proposals=adapter(request.message, authorised_actions=request.authorised_actions) if "authorised_actions" in signature(adapter).parameters else adapter(request.message)
         results=[integration.service().submit(ActionProposal.model_validate(p),actor=actor,authorised_actions=request.authorised_actions) for p in proposals]
         return {'proposals':results}
     except Exception:
