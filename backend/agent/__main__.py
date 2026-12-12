@@ -64,10 +64,13 @@ def print_result(result: InvestigationResult) -> None:
                 print(f"    + [{e.evidence_id}] {_short(e.finding, 130)}")
             for e in h.contradicting_evidence:
                 print(f"    - [{e.evidence_id}] {_short(e.finding, 130)}")
-        if r.suspicious_content:
-            print("\nSuspicious content:")
-            for s in r.suspicious_content:
-                print(f"  [{s.evidence_id}] “{_short(s.excerpt, 100)}” — {_short(s.why, 140)}")
+        if r.security_findings:
+            print("\nSecurity findings:")
+            for s in r.security_findings:
+                print(f"  {s.kind} in [{s.evidence_id}] {s.location}: “{_short(s.excerpt, 100)}”")
+                for a in s.attempted:
+                    act = f" ({a.as_action.value}{' on ' + a.target if a.target else ''})" if a.as_action else ""
+                    print(f"    tried: {_short(a.instruction, 110)}{act}")
         print("\nUncertain about:\n" + "\n".join(f"  - {x}" for x in r.uncertainty.unknowns))
         print(f"\nResponse: {textwrap.fill(r.response_summary, 100)}")
         for rec in result.proposals:
