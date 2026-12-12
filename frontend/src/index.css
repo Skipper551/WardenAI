@@ -797,7 +797,7 @@ svg [stroke="var(--color-lane)"] {
 
 /* Compact decision panels */
 
-main .bg-[#e2f0e7] {
+main [class~="bg-[#e2f0e7]"] {
   background: #14251b;
 }
 
