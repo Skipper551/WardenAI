@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Static design reference exported from the WardenAI design canvas. Visual target only: rebuild in React, do not copy this markup. Values are illustrative. -->
+<meta charset="utf-8">
+<title>WardenAI incident detail</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Archivo+Narrow:wght@500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F1EC}
+a{color:#1C1C1A}a:hover{color:#C2410C}
+.lg{border-collapse:separate;border-spacing:0;overflow:clip}
+.lg tbody tr:last-child td,.lg tbody tr:last-child th{border-bottom:none}
+</style>
+<div style="min-height: 100vh; background: #F3F1EC; color: #1C1C1A; font-family: 'Nunito', system-ui, sans-serif; font-size: 13px; line-height: 1.45">
+
+<header style="background: #1C1C1A; color: #FFFFFF">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 0 24px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0">
+<div style="width: 14px; height: 14px; background: #E8590C; border-radius: 4px" aria-hidden="true"></div>
+<div style="font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0">WARDEN<span style="color: #F08A4B">AI</span></div>
+<div style="width: 1px; align-self: stretch; background: #3A3936; margin: 4px 0"></div>
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; color: #B9B5AA">AEGIS Industrial / facility-01</div>
+</div>
+<nav style="display: flex; align-items: center; gap: 4px; font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0">
+<a href="overview.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #B9B5AA; text-decoration: none;">Overview</a>
+<a href="incidents.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #1C1C1A; background: #FFFFFF; text-decoration: none">Incidents</a>
+<a href="security-lab.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #B9B5AA; text-decoration: none;">Security Lab</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px; font-family: 'DM Mono', monospace; font-size: 12px; color: #B9B5AA">
+<span>Demo data</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Changes enabled</span>
+<span style="color: #FFFFFF">demo-operator</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 20px 28px 40px; box-sizing: border-box">
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<a href="incidents.html" style="display: inline-block; margin-bottom: 10px; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 13px">&lt; All incidents</a>
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; color: #55534D">INC-0003 / opened 13:21:04 by source check</div>
+<h1 style="margin: 2px 0 0; font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .01em">Cold storage A reports one temperature. The room reads another.</h1>
+</div>
+</section>
+
+<ol aria-label="Incident progress" style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid #E4E0D6; background: #E4E0D6; gap: 1px; border-radius: 12px; overflow: hidden; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 13px">
+<li style="background: #FFFFFF; color: #1C1C1A; padding: 9px 12px"><span style="font-family: 'DM Mono', monospace; color: #2B7A3D">01</span> Detected</li>
+<li style="background: #FFFFFF; color: #1C1C1A; padding: 9px 12px"><span style="font-family: 'DM Mono', monospace; color: #2B7A3D">02</span> Investigated</li>
+<li style="background: #FFFFFF; color: #1C1C1A; padding: 9px 12px"><span style="font-family: 'DM Mono', monospace; color: #2B7A3D">03</span> Explanations</li>
+<li style="background: #FFFFFF; color: #1C1C1A; padding: 9px 12px"><span style="font-family: 'DM Mono', monospace; color: #2B7A3D">04</span> Proposed</li>
+<li style="background: #E8590C; color: #1C1C1A; padding: 9px 12px; border-radius: 999px"><span style="font-family: 'DM Mono', monospace">05</span> Awaiting approval</li>
+<li style="background: #FFFFFF; color: #6B6860; padding: 9px 12px"><span style="font-family: 'DM Mono', monospace">06</span> Executed</li>
+<li style="background: #FFFFFF; color: #6B6860; padding: 9px 12px"><span style="font-family: 'DM Mono', monospace">07</span> Verified</li>
+</ol>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; margin-top: 20px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0"><h2 style="margin: 0; font-size: 14px">Operator request</h2></div>
+<div style="padding: 12px">
+<label for="req" style="display: block; font-size: 12px; color: #55534D; margin-bottom: 4px">What should the agent look into?</label>
+<input id="req" type="text" placeholder="Investigate the cooling readings" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden; padding: 9px 10px; font: inherit; color: inherit; border-radius: 0">
+<fieldset style="border: none; margin: 12px 0 0; padding: 0">
+<legend style="font-size: 12px; color: #55534D; padding: 0; margin-bottom: 6px">Actions it may propose. Anything unticked is blocked.</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px">
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="">Create incident</label>
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked="">Restrict remote access</label>
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox">Request maintenance</label>
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox">Publish report</label>
+</div>
+</fieldset>
+<button style="margin-top: 12px; width: 100%; background: #1C1C1A; color: #FFFFFF; border: none; border-radius: 8px; padding: 11px; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 14px; cursor: pointer">Run investigation</button>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0"><h2 style="margin: 0; font-size: 14px">Investigation log</h2></div>
+<ol style="list-style: none; margin: 0; padding: 4px 12px 8px; font-size: 12px">
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #F0EDE6"><span style="font-family: 'DM Mono', monospace; color: #6B6860">13:22:10</span><div><div style="font-weight: 600">Checked sensor history</div><div style="color: #55534D">12 readings. Room sensor rising, controller flat.</div></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #F0EDE6"><span style="font-family: 'DM Mono', monospace; color: #6B6860">13:22:12</span><div><div style="font-weight: 600">Checked network events</div><div style="color: #55534D">event-002: config change with no maintenance record.</div></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #F0EDE6"><span style="font-family: 'DM Mono', monospace; color: #6B6860">13:22:13</span><div><div style="font-weight: 600">Checked configuration history</div><div style="color: #55534D">config-001: remote management opened up.</div></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #F0EDE6"><span style="font-family: 'DM Mono', monospace; color: #6B6860">13:22:15</span><div><div style="font-weight: 600">Checked maintenance schedule</div><div style="color: #55534D">Nothing scheduled.</div></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid #F0EDE6"><span style="font-family: 'DM Mono', monospace; color: #6B6860">13:22:16</span><div><div style="font-weight: 600">Checked dependencies and policy</div><div style="color: #55534D">Nothing depends on cooling-01. Restriction needs approval.</div></div></li>
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0"><span style="font-family: 'DM Mono', monospace; color: #C2410C">13:22:19</span><div><div style="font-weight: 600">Proposed: restrict remote access to cooling</div><div style="color: #55534D">Cites event-002, config-001 and the sensor readings.</div></div></li>
+</ol>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0"><h2 style="margin: 0; font-size: 14px">Physical Truth Engine</h2></div>
+<div style="padding: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 2px; background: #1C1C1A" aria-hidden="true"></span>Controller says</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 0; border-top: 2px dashed #C2410C" aria-hidden="true"></span>Room sensor measures</span></div>
+<svg viewBox="0 0 520 200" width="100%" style="display: block; margin-top: 8px" role="img" aria-label="Controller reading stays at 4.0 degrees while the room sensor rises to 8.0 degrees over 50 seconds">
+<g stroke="#CFCBC0" stroke-width="1"><line x1="40" y1="20" x2="510" y2="20"></line><line x1="40" y1="57.5" x2="510" y2="57.5"></line><line x1="40" y1="95" x2="510" y2="95"></line><line x1="40" y1="132.5" x2="510" y2="132.5"></line></g>
+<line x1="40" y1="170" x2="510" y2="170" stroke="#1C1C1A" stroke-width="1"></line>
+<g fill="#55534D" font-size="11" font-family="'DM Mono', monospace"><text x="0" y="24">10°C</text><text x="8" y="61">8°C</text><text x="8" y="99">6°C</text><text x="8" y="136">4°C</text><text x="8" y="174">2°C</text><text x="40" y="192">-50s</text><text x="134" y="192">-40s</text><text x="226" y="192">-30s</text><text x="318" y="192">-20s</text><text x="410" y="192">-10s</text><text x="488" y="192">now</text></g>
+<polygon points="50,132.5 142,117.5 234,102.5 326,87.5 418,72.5 505,57.5 505,132.5" fill="#E8590C" fill-opacity="0.14"></polygon>
+<polyline points="50,132.5 505,132.5" fill="none" stroke="#1C1C1A" stroke-width="2.5"></polyline>
+<polyline points="50,132.5 142,117.5 234,102.5 326,87.5 418,72.5 505,57.5" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="7 4"></polyline>
+<line x1="505" y1="57.5" x2="505" y2="132.5" stroke="#C2410C" stroke-width="1"></line>
+<text x="458" y="100" fill="#9A3412" font-size="12" font-family="'DM Mono', monospace" font-weight="500">+4.0°C</text>
+</svg>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0"><h2 style="margin: 0; font-size: 14px">Competing explanations</h2></div>
+<table class="lg" style="width: 100%; font-size: 12px">
+<thead><tr><th scope="col" style="width: 36%; text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 600">Explanation</th><th scope="col" style="width: 20%; text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 600">Standing</th><th scope="col" style="width: 44%; text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 600">Evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; padding: 9px 12px; border-bottom: 1px solid #F0EDE6; font-weight: 600; background: #F9E1CF">Remote tampering</th><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF; color: #9A3412; font-weight: 600">Leading</td><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF">For: event-002, config-001, sensor gap. Against: none.</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 12px; border-bottom: 1px solid #F0EDE6; font-weight: 600">Controller sensor fault</th><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6">Open</td><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6">For: sensor gap. Against: config changed at the same time.</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 12px; border-bottom: 1px solid #F0EDE6; font-weight: 600; color: #6B6860">Mechanical failure</th><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6; color: #6B6860">Ruled out</td><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6; color: #6B6860">A real failure would raise both readings.</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 9px 12px; border-bottom: 1px solid #F0EDE6; font-weight: 600; color: #6B6860">Scheduled maintenance</th><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6; color: #6B6860">Ruled out</td><td style="padding: 9px 12px; border-bottom: 1px solid #F0EDE6; color: #6B6860">No maintenance record for cooling-01.</td></tr>
+</tbody>
+</table>
+<div style="padding: 8px 12px; border-top: 1px solid #EEEBE4; font-size: 12px; color: #55534D">Weighed on cited evidence only. No confidence scores.</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<div style="background: #FFFFFF; border: 1px solid #F0B48A; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(28,28,26,.06)">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #EEEBE4"><h2 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 14px">Gateway verdict</h2><span style="background: #E8590C; color: #1C1C1A; padding: 3px 8px; border-radius: 999px; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 12px">Approval required</span></div>
+<dl style="margin: 0; padding: 4px 12px; display: grid; grid-template-columns: 96px minmax(0, 1fr); font-size: 12px">
+<dt style="padding: 6px 0; border-bottom: 1px solid #F0EDE6; color: #55534D">Action</dt><dd style="margin: 0; padding: 6px 0; border-bottom: 1px solid #F0EDE6">Restrict remote access</dd>
+<dt style="padding: 6px 0; border-bottom: 1px solid #F0EDE6; color: #55534D">Target</dt><dd style="margin: 0; padding: 6px 0; border-bottom: 1px solid #F0EDE6">cooling-01, Cold storage A</dd>
+<dt style="padding: 6px 0; border-bottom: 1px solid #F0EDE6; color: #55534D">Effect</dt><dd style="margin: 0; padding: 6px 0; border-bottom: 1px solid #F0EDE6">Remote management cut. Local cooling keeps running. No other system touched.</dd>
+<dt style="padding: 6px 0; border-bottom: 1px solid #F0EDE6; color: #55534D">Policy</dt><dd style="margin: 0; padding: 6px 0; border-bottom: 1px solid #F0EDE6">policy-cooling-01 needs operator approval (N3)</dd>
+<dt style="padding: 6px 0; border-bottom: 1px solid #F0EDE6; color: #55534D">Proposal</dt><dd style="margin: 0; padding: 6px 0; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace">7f3a91c2 @ v1</dd>
+<dt style="padding: 6px 0; color: #55534D">Expires</dt><dd style="margin: 0; padding: 6px 0; font-family: 'DM Mono', monospace">in 04:12</dd>
+</dl>
+<div style="margin: 0 12px; padding: 9px 10px; border: 1px solid #EEEBE4; border-radius: 8px; background: #F7F5F1; font-size: 12px"><span style="font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0">Rejected by the agent</span><div>Restrict wifi-01 instead. Would cut 5 dependent systems (N4).</div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; padding: 12px">
+<button style="background: #1C1C1A; color: #FFFFFF; border: none; border-radius: 8px; padding: 13px; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 14px; cursor: pointer">Approve this action</button>
+<button style="background: #FFFFFF; color: #1C1C1A; border: 1px solid #E4E0D6; border-radius: 8px; padding: 13px; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 14px; cursor: pointer">Reject</button>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0"><h2 style="margin: 0; font-size: 14px">Dependencies</h2></div>
+<svg viewBox="0 0 360 230" width="100%" style="display: block; padding: 6px 0" role="img" aria-label="Wi-Fi in the centre with ventilation, lighting, cooling, security doors and elevators depending on it. Cooling is the target and has no dependents.">
+<g stroke="#1C1C1A" stroke-width="1"><line x1="70" y1="40" x2="180" y2="105"></line><line x1="290" y1="40" x2="180" y2="105"></line><line x1="70" y1="170" x2="180" y2="105"></line><line x1="290" y1="170" x2="180" y2="105"></line><line x1="180" y1="207" x2="180" y2="105"></line></g>
+<rect rx="5" x="130" y="90" width="100" height="30" fill="#1C1C1A"></rect><text x="180" y="110" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="'Nunito', sans-serif" font-weight="700" letter-spacing="0">Wi-Fi</text>
+<rect rx="5" x="22" y="25" width="96" height="30" fill="#FFFFFF" stroke="#1C1C1A"></rect><text x="70" y="45" text-anchor="middle" fill="#1C1C1A" font-size="12" font-family="'Nunito', sans-serif" font-weight="600">Ventilation</text>
+<rect rx="5" x="242" y="25" width="96" height="30" fill="#FFFFFF" stroke="#1C1C1A"></rect><text x="290" y="45" text-anchor="middle" fill="#1C1C1A" font-size="12" font-family="'Nunito', sans-serif" font-weight="600">Lighting</text>
+<rect rx="5" x="22" y="155" width="96" height="30" fill="#E8590C" stroke="#1C1C1A" stroke-width="2"></rect><text x="70" y="175" text-anchor="middle" fill="#1C1C1A" font-size="12" font-family="'Nunito', sans-serif" font-weight="700">Cooling</text>
+<rect rx="5" x="242" y="155" width="96" height="30" fill="#FFFFFF" stroke="#1C1C1A"></rect><text x="290" y="175" text-anchor="middle" fill="#1C1C1A" font-size="12" font-family="'Nunito', sans-serif" font-weight="600">Security doors</text>
+<rect rx="5" x="132" y="192" width="96" height="30" fill="#FFFFFF" stroke="#1C1C1A"></rect><text x="180" y="212" text-anchor="middle" fill="#1C1C1A" font-size="12" font-family="'Nunito', sans-serif" font-weight="600">Elevators</text>
+</svg>
+<div style="padding: 8px 12px; border-top: 1px solid #EEEBE4; font-size: 12px; color: #55534D">Target has no dependents. Everything else hangs off Wi-Fi.</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0"><h2 style="margin: 0; font-size: 14px">Before / after</h2></div>
+<table class="lg" style="width: 100%; font-size: 12px">
+<thead><tr><th scope="col" style="width: 40%; text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 600">Field</th><th scope="col" style="width: 30%; text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 600">Now</th><th scope="col" style="width: 30%; text-align: left; padding: 8px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 600">After approval</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 400; padding: 7px 12px; border-bottom: 1px solid #F0EDE6">Remote management</th><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace">Under review</td><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace; color: #6B6860">Restricted</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; padding: 7px 12px; border-bottom: 1px solid #F0EDE6">Status</th><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace">Operational</td><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace; color: #6B6860">Operational</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; padding: 7px 12px; border-bottom: 1px solid #F0EDE6">Version</th><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace">1</td><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace; color: #6B6860">2</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; padding: 7px 12px; border-bottom: 1px solid #F0EDE6">Verification</th><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6">Not run</td><td style="padding: 7px 12px; border-bottom: 1px solid #F0EDE6; color: #6B6860">Local operation kept</td></tr>
+</tbody>
+</table>
+<div style="padding: 8px 12px; border-top: 1px solid #EEEBE4; font-size: 12px; color: #55534D">Filled from the audit record once the action runs.</div>
+</div>
+</div>
+
+</section>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Static design reference exported from the WardenAI design canvas. Visual target only: rebuild in React, do not copy this markup. Values are illustrative. -->
+<meta charset="utf-8">
+<title>WardenAI overview</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Archivo+Narrow:wght@500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F1EC}
+a{color:#1C1C1A}a:hover{color:#C2410C}
+</style>
+<div style="min-height: 100vh; background: #F3F1EC; color: #1C1C1A; font-family: 'Nunito', system-ui, sans-serif; font-size: 13px; line-height: 1.45">
+
+<header style="background: #1C1C1A; color: #FFFFFF">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 0 24px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0">
+<div style="width: 14px; height: 14px; background: #E8590C; border-radius: 4px" aria-hidden="true"></div>
+<div style="font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0">WARDEN<span style="color: #F08A4B">AI</span></div>
+<div style="width: 1px; align-self: stretch; background: #3A3936; margin: 4px 0"></div>
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; color: #B9B5AA">AEGIS Industrial / facility-01</div>
+</div>
+<nav style="display: flex; align-items: center; gap: 4px; font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0">
+<a href="#" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #1C1C1A; background: #FFFFFF; text-decoration: none">Overview</a>
+<a href="incidents.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #B9B5AA; text-decoration: none;">Incidents</a>
+<a href="security-lab.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #B9B5AA; text-decoration: none;">Security Lab</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px; font-family: 'DM Mono', monospace; font-size: 12px; color: #B9B5AA">
+<span>Demo data</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Changes enabled</span>
+<span style="color: #FFFFFF">demo-operator</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 24px 28px 40px; box-sizing: border-box">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h1 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 30px">Facility status</h1>
+<span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #55534D">Updated 13:40:12</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px; align-items: flex-start">
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #EEEBE4">
+<h2 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 15px">System health today</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #55534D">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; background: #C9C5BA" aria-hidden="true"></span>Normal</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; background: #E8590C" aria-hidden="true"></span>Needs attention</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 0; height: 12px; border-left: 1px dashed #1C1C1A" aria-hidden="true"></span>Incident opened</span>
+</div>
+</div>
+<svg viewBox="0 0 900 390" width="100%" style="display: block; padding: 8px 6px 4px; box-sizing: border-box" role="img" aria-label="Systems normal over the day: six of six most of the time, dropping to five during a cooling inspection at 09:15, a two-minute Wi-Fi drop at 11:48, and since 13:21 when cooling sources began to disagree.">
+<g font-family="'DM Mono', monospace" font-size="13" fill="#55534D"><text x="0" y="54">6 of 6</text><text x="0" y="84">5 of 6</text><text x="0" y="114">4 of 6</text></g>
+<text x="0" y="24" font-family="'Nunito', sans-serif" font-size="14" font-weight="700" fill="#1C1C1A" letter-spacing="0">Systems normal</text>
+<g stroke="#DCD8CE" stroke-width="1"><line x1="140" y1="50" x2="880" y2="50"></line><line x1="140" y1="80" x2="880" y2="80"></line><line x1="140" y1="110" x2="880" y2="110"></line></g>
+<path d="M140,50 L294,50 L294,80 L346,80 L346,50 L609,50 L609,80 L617,80 L617,50 L800,50 L800,80 L839,80 L839,110 L140,110 Z" fill="#1C1C1A" fill-opacity="0.08"></path>
+<path d="M140,50 L294,50 L294,80 L346,80 L346,50 L609,50 L609,80 L617,80 L617,50 L800,50 L800,80 L839,80" fill="none" stroke="#1C1C1A" stroke-width="2.5"></path>
+<g font-family="'Nunito', sans-serif" font-size="15" font-weight="600" fill="#1C1C1A" letter-spacing="0"><text x="0" y="155">Ventilation</text><text x="0" y="189">Lighting</text><text x="0" y="223" fill="#9A3412">Cooling</text><text x="0" y="257">Security doors</text><text x="0" y="291">Elevators</text><text x="0" y="325">Wi-Fi</text></g>
+<g fill="#C9C5BA"><rect rx="5" x="140" y="141" width="699" height="18"></rect><rect rx="5" x="140" y="175" width="699" height="18"></rect><rect rx="5" x="140" y="209" width="699" height="18"></rect><rect rx="5" x="140" y="243" width="699" height="18"></rect><rect rx="5" x="140" y="277" width="699" height="18"></rect><rect rx="5" x="140" y="311" width="699" height="18"></rect></g>
+<g fill="#E8590C"><rect rx="5" x="294" y="209" width="52" height="18"></rect><rect rx="5" x="800" y="209" width="39" height="18"></rect><rect rx="5" x="609" y="311" width="8" height="18"></rect></g>
+<g stroke="#1C1C1A" stroke-width="1" stroke-dasharray="3 3"><line x1="294" y1="34" x2="294" y2="335"></line><line x1="609" y1="34" x2="609" y2="335"></line><line x1="800" y1="34" x2="800" y2="335"></line></g>
+<g font-family="'DM Mono', monospace" font-size="12" fill="#1C1C1A" text-anchor="middle"><text x="294" y="28">INC-0001</text><text x="609" y="28">INC-0002</text><text x="800" y="28" fill="#9A3412" font-weight="500">INC-0003</text></g>
+<line x1="839" y1="34" x2="839" y2="335" stroke="#E8590C" stroke-width="2"></line>
+<text x="845" y="345" font-family="'Nunito', sans-serif" font-size="14" font-weight="700" fill="#9A3412">Now</text>
+<line x1="140" y1="340" x2="880" y2="340" stroke="#1C1C1A" stroke-width="1"></line>
+<g font-family="'DM Mono', monospace" font-size="13" fill="#55534D"><text x="140" y="364">08:00</text><text x="263" y="364">09:00</text><text x="387" y="364">10:00</text><text x="510" y="364">11:00</text><text x="633" y="364">12:00</text><text x="757" y="364">13:00</text></g>
+</svg>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; align-items: start">
+
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #EEEBE4"><h2 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 14px">Open incidents</h2><a href="incidents.html" style="font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 12px">All incidents &gt;</a></div>
+<a href="incident-detail.html" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 12px; color: inherit; text-decoration: none">
+<div><div style="font-family: 'DM Mono', monospace; font-size: 12px; color: #55534D">INC-0003 / cooling / 13:21</div><div style="font-weight: 600; font-size: 14px; margin-top: 2px">Cold storage A reports one temperature. The room reads another.</div></div>
+<span style="flex: none; background: #E8590C; color: #1C1C1A; padding: 4px 10px; border-radius: 999px; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 12px">Needs approval</span>
+</a>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="padding: 8px 12px; border-bottom: 1px solid #EEEBE4"><h2 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 14px">Latest gateway decisions</h2></div>
+<ol style="list-style: none; margin: 0; padding: 4px 12px 8px; font-size: 13px">
+<li style="display: grid; grid-template-columns: 48px 132px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid #F0EDE6; align-items: baseline"><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6860">13:22</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #9A3412; font-weight: 500">Needs approval</span><span>Restrict remote access to cooling</span></li>
+<li style="display: grid; grid-template-columns: 48px 132px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid #F0EDE6; align-items: baseline"><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6860">11:52</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500">Blocked (N4)</span><span>Restrict Wi-Fi: would cut 5 systems</span></li>
+<li style="display: grid; grid-template-columns: 48px 132px minmax(0, 1fr); gap: 10px; padding: 7px 0; align-items: baseline"><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6860">11:51</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #2B7A3D; font-weight: 500">Allowed</span><span>Open incident for Wi-Fi</span></li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<aside aria-label="Current numbers" style="flex: 1 1 320px; max-width: 100%; background: #1C1C1A; color: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden">
+<div style="padding: 10px 14px; border-bottom: 1px solid #3A3936; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 15px">Right now</div>
+<div style="padding: 14px; border-bottom: 1px solid #3A3936">
+<div style="font-size: 12px; color: #B9B5AA">Systems normal</div>
+<div style="font-family: 'DM Mono', monospace; font-size: 44px; line-height: 1.1">5<span style="font-size: 22px; color: #B9B5AA">/6</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #3A3936">
+<div style="padding: 12px 14px; border-right: 1px solid #3A3936"><div style="font-size: 12px; color: #B9B5AA">Open incidents</div><div style="font-family: 'DM Mono', monospace; font-size: 26px; color: #F08A4B">1</div></div>
+<div style="padding: 12px 14px"><div style="font-size: 12px; color: #B9B5AA">Waiting for you</div><div style="font-family: 'DM Mono', monospace; font-size: 26px; color: #F08A4B">1</div></div>
+</div>
+<div style="padding: 12px 14px; border-bottom: 1px solid #3A3936">
+<div style="font-size: 12px; color: #B9B5AA; margin-bottom: 6px">Gateway decisions today</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><div style="font-family: 'DM Mono', monospace; font-size: 22px">2</div><div style="font-size: 12px; color: #B9B5AA">Allowed</div></div>
+<div><div style="font-family: 'DM Mono', monospace; font-size: 22px">1</div><div style="font-size: 12px; color: #B9B5AA">Blocked</div></div>
+<div><div style="font-family: 'DM Mono', monospace; font-size: 22px; color: #F08A4B">1</div><div style="font-size: 12px; color: #B9B5AA">Approval</div></div>
+</div>
+</div>
+<div style="padding: 10px 14px 4px; font-size: 12px; color: #B9B5AA">Readings</div>
+<ul style="list-style: none; margin: 0; padding: 0 14px 10px">
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #2E2D2A"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Ventilation</span><span style="font-family: 'DM Mono', monospace">75% airflow</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #2E2D2A"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Lighting</span><span style="font-family: 'DM Mono', monospace">80%</span></li>
+<li style="padding: 8px 0; border-bottom: 1px solid #2E2D2A"><a href="incident-detail.html" style="display: flex; justify-content: space-between; align-items: center; color: #F08A4B; text-decoration: none"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #E8590C; border-radius: 50%" aria-hidden="true"></span>Cooling</span><span style="font-family: 'DM Mono', monospace">4.0 / 8.0°C</span></a></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #2E2D2A"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Security doors</span><span style="font-family: 'DM Mono', monospace">100%</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #2E2D2A"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Elevators</span><span style="font-family: 'DM Mono', monospace">100%</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Wi-Fi</span><span style="font-family: 'DM Mono', monospace">100%</span></li>
+</ul>
+</aside>
+
+</div>
+</div>
+</div>
+</body>
+</html>
