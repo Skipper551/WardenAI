@@ -22,5 +22,6 @@
   "config": {
     "color": false,
     "jobs_per_hour": 12
-  }
+  },
+  "criticality": "normal"
 }

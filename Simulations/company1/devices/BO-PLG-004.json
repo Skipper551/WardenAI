@@ -24,5 +24,6 @@
     "load_w": 90,
     "duty": 0.4,
     "schedule": "office"
-  }
+  },
+  "criticality": "normal"
 }

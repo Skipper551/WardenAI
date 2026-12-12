@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "kf-core01"
-  }
+    "hostname": "kf-core01",
+    "ups": "KF-UPS-001"
+  },
+  "criticality": "high"
 }

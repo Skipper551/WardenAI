@@ -1,7 +1,6 @@
 """Engineering / manufacturing devices: CNC, 3D printers, PLCs, robots, compressors, lasers, chargers."""
 from __future__ import annotations
 
-import time
 
 from .base import Device, CommandError, LINK_DOWN, approach, clamp, onoff
 
@@ -275,7 +274,7 @@ class RobotArm(Device):
     def init_state(self):
         self.state.update(mode="auto", task=self.cfg.get("task", self.rng.choice(self.TASKS)), cycles_today=0,
                           cycle_time_s=self.cfg.get("cycle_s", 22), speed_pct=100, payload_kg=self.cfg.get("payload_kg", 8),
-                          joint_temps_c=[35.0] * 6, power_w=300.0)
+                          joint_temps_c=[35.0] * 6, power_w=300.0, status="running")
         self._acc = 0.0
         self._stopped = False
 
@@ -288,6 +287,7 @@ class RobotArm(Device):
         else:
             s["mode"] = "auto"
         moving = s["mode"] == "auto"
+        s["status"] = "running" if moving else s["mode"]
         s["speed_pct"] = (25 if "safety_zone" in self.faults else 100) if moving else 0
         if moving:
             self._acc += dt * s["speed_pct"] / 100

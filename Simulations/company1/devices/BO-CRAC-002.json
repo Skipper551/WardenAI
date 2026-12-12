@@ -1,0 +1,27 @@
+{
+  "id": "BO-CRAC-002",
+  "name": "Server room air conditioner 2",
+  "type": "crac_unit",
+  "category": "Climate",
+  "manufacturer": "Airvana",
+  "model": "PrecisionCool PC-60",
+  "serial": "AI133-406408",
+  "firmware": "1.5.27",
+  "mac": "02:0a:ae:84:8c:fe",
+  "ip": "10.10.50.85",
+  "vlan": 50,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2021-09-27",
+  "simulated": true,
+  "config": {
+    "setpoint_c": 21,
+    "capacity_kw": 8
+  },
+  "criticality": "high"
+}

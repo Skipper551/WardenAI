@@ -20,6 +20,13 @@
   "installed": "2024-12-06",
   "simulated": true,
   "config": {
-    "capacity_tb": 200
-  }
+    "capacity_tb": 200,
+    "rack": "R2",
+    "pdu": "SA-PDU-003",
+    "outlet": 6,
+    "ups": "SA-UPS-002",
+    "admin_user": "nasadmin",
+    "admin_password": "Synth-58d8e7a67f"
+  },
+  "criticality": "high"
 }

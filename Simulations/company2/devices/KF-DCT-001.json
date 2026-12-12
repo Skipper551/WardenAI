@@ -1,0 +1,29 @@
+{
+  "id": "KF-DCT-001",
+  "name": "Server room door - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE517-112169",
+  "firmware": "5.5.23",
+  "mac": "02:14:1b:0a:2a:7c",
+  "ip": "10.20.60.22",
+  "vlan": 60,
+  "uplink": "KF-GW-001",
+  "location": {
+    "building": "Office block",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Server room"
+  },
+  "installed": "2025-04-30",
+  "simulated": true,
+  "config": {
+    "observes": "KF-DOOR-001",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Server room"
+  },
+  "criticality": "normal"
+}

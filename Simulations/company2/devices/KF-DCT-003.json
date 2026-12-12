@@ -1,0 +1,29 @@
+{
+  "id": "KF-DCT-003",
+  "name": "Hall loading gate - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE524-604542",
+  "firmware": "3.5.31",
+  "mac": "02:14:17:0b:79:3f",
+  "ip": "10.20.60.24",
+  "vlan": 60,
+  "uplink": "KF-GW-003",
+  "location": {
+    "building": "Production hall",
+    "floor": 0,
+    "zone": "Production hall",
+    "room": "Loading bay"
+  },
+  "installed": "2022-05-09",
+  "simulated": true,
+  "config": {
+    "observes": "KF-DOOR-003",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Loading gate"
+  },
+  "criticality": "normal"
+}

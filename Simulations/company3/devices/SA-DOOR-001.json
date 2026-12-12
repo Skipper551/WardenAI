@@ -22,5 +22,6 @@
   "config": {
     "door": "Data centre",
     "swipes_per_hour": 1
-  }
+  },
+  "criticality": "high"
 }

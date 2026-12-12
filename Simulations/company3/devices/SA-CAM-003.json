@@ -19,5 +19,8 @@
   },
   "installed": "2024-02-12",
   "simulated": true,
-  "config": {}
+  "config": {
+    "covers": "SA-DOOR-003"
+  },
+  "criticality": "normal"
 }

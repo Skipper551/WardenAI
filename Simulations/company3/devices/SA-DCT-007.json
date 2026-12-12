@@ -1,0 +1,29 @@
+{
+  "id": "SA-DCT-007",
+  "name": "MRI zone IV door - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE922-255275",
+  "firmware": "3.1.3",
+  "mac": "02:1e:50:6a:c0:7a",
+  "ip": "10.30.60.33",
+  "vlan": 60,
+  "uplink": "SA-GW-006",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Radiology",
+    "room": "MRI suite"
+  },
+  "installed": "2020-05-16",
+  "simulated": true,
+  "config": {
+    "observes": "SA-DOOR-007",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "MRI controlled zone"
+  },
+  "criticality": "normal"
+}

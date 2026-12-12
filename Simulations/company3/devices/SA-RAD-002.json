@@ -22,5 +22,6 @@
   "config": {
     "always_occupied": true,
     "comfort_c": 22.5
-  }
+  },
+  "criticality": "normal"
 }

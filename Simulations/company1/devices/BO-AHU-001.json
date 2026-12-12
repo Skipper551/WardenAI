@@ -22,5 +22,6 @@
   "config": {
     "fan_kw": 11,
     "air_changes_h": 4
-  }
+  },
+  "criticality": "normal"
 }

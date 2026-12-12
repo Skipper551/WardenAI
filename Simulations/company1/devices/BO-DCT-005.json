@@ -1,0 +1,29 @@
+{
+  "id": "BO-DCT-005",
+  "name": "Main entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE839-830079",
+  "firmware": "3.1.14",
+  "mac": "02:0a:1b:28:09:75",
+  "ip": "10.10.60.26",
+  "vlan": 60,
+  "uplink": "BO-GW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Reception"
+  },
+  "installed": "2024-09-21",
+  "simulated": true,
+  "config": {
+    "observes": "BO-DOOR-005",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Main entrance"
+  },
+  "criticality": "normal"
+}

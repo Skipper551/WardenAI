@@ -1,0 +1,29 @@
+{
+  "id": "SA-DCT-003",
+  "name": "Ambulance bay doors - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE414-590618",
+  "firmware": "5.6.10",
+  "mac": "02:1e:48:76:3e:1d",
+  "ip": "10.30.60.29",
+  "vlan": 60,
+  "uplink": "SA-GW-002",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Ambulance bay"
+  },
+  "installed": "2020-01-28",
+  "simulated": true,
+  "config": {
+    "observes": "SA-DOOR-003",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Ambulance bay"
+  },
+  "criticality": "normal"
+}

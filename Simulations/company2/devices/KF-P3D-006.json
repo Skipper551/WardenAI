@@ -22,5 +22,6 @@
   "config": {
     "material": "PETG",
     "job_s": 2700
-  }
+  },
+  "criticality": "normal"
 }

@@ -26,5 +26,6 @@
     "arrive": 7.89,
     "leave": 18.33,
     "gpu": "Fictional RTX-class 24 GB"
-  }
+  },
+  "criticality": "normal"
 }

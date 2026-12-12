@@ -22,5 +22,6 @@
   "config": {
     "night_light": true,
     "always_on": true
-  }
+  },
+  "criticality": "normal"
 }

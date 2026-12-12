@@ -1,0 +1,29 @@
+{
+  "id": "KF-DCT-002",
+  "name": "Office entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE503-388947",
+  "firmware": "2.2.30",
+  "mac": "02:14:18:dd:e2:d1",
+  "ip": "10.20.60.23",
+  "vlan": 60,
+  "uplink": "KF-GW-002",
+  "location": {
+    "building": "Office block",
+    "floor": 1,
+    "zone": "Engineering office",
+    "room": "Reception"
+  },
+  "installed": "2025-06-01",
+  "simulated": true,
+  "config": {
+    "observes": "KF-DOOR-002",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Office entrance"
+  },
+  "criticality": "normal"
+}

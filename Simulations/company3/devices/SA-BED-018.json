@@ -20,6 +20,10 @@
   "installed": "2020-09-07",
   "simulated": true,
   "config": {
-    "bed": "WA-02"
-  }
+    "bed": "WA-02",
+    "observes": "SA-MON-018",
+    "observes_metric": "patient_id",
+    "measures": "occupied"
+  },
+  "criticality": "normal"
 }

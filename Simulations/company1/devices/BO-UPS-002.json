@@ -1,0 +1,26 @@
+{
+  "id": "BO-UPS-002",
+  "name": "Server room UPS 2",
+  "type": "ups",
+  "category": "Power",
+  "manufacturer": "Voltreon",
+  "model": "VX-10K Online UPS",
+  "serial": "VO347-557162",
+  "firmware": "1.0.8",
+  "mac": "02:0a:7f:a2:ac:65",
+  "ip": "10.10.20.25",
+  "vlan": 20,
+  "uplink": "BO-SW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 0,
+    "zone": "Server room",
+    "room": "Rack A1"
+  },
+  "installed": "2026-05-14",
+  "simulated": true,
+  "config": {
+    "capacity_va": 6000
+  },
+  "criticality": "high"
+}

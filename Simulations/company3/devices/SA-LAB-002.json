@@ -22,5 +22,6 @@
   "config": {
     "analyzer": "Hematology",
     "tph": 600
-  }
+  },
+  "criticality": "high"
 }

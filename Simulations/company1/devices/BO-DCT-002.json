@@ -1,0 +1,29 @@
+{
+  "id": "BO-DCT-002",
+  "name": "Floor 1 entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE987-607248",
+  "firmware": "4.3.23",
+  "mac": "02:0a:e6:d1:e6:1c",
+  "ip": "10.10.60.23",
+  "vlan": 60,
+  "uplink": "BO-GW-002",
+  "location": {
+    "building": "HQ",
+    "floor": 1,
+    "zone": "Floor 1",
+    "room": "Lift lobby"
+  },
+  "installed": "2019-11-17",
+  "simulated": true,
+  "config": {
+    "observes": "BO-DOOR-002",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Floor 1 entrance"
+  },
+  "criticality": "normal"
+}

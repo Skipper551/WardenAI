@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "vpn_tunnels": 3,
-    "hostname": "kf-fw01"
-  }
+    "hostname": "kf-fw01",
+    "ups": "KF-UPS-001"
+  },
+  "criticality": "high"
 }

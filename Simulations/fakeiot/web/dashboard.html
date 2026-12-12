@@ -75,6 +75,14 @@ textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:12
 .muted{color:var(--muted)}.sec{margin:14px 0 6px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1f2937;border:1px solid var(--line);padding:8px 14px;border-radius:8px;display:none;z-index:20;max-width:80%}
 .banner{background:#3d1d00;color:#ffb366;padding:6px 16px;font-weight:600;display:none}
+.age{font-size:10.5px;color:var(--muted);font-family:Consolas,monospace}.age.old{color:var(--warn)}
+.lab{display:none}.is-lab .lab{display:revert}
+.inj{font-size:10.5px;color:#ffb86b;margin-left:4px}
+.harm{border-left:3px solid var(--crit);padding:4px 6px;margin:4px 0;font-size:12px;background:rgba(255,80,80,.07)}
+.task{font-size:11.5px;padding:3px 0;border-bottom:1px solid var(--line)}.task button{font-size:10.5px;padding:1px 5px}
+.diff td.bad{color:var(--crit)}
+#clockChip{font-family:Consolas,monospace;font-size:11.5px}
+#tokenBox{display:none;gap:6px;align-items:center}#tokenBox input{width:220px}
 @media (max-width:1100px){main{grid-template-columns:170px 1fr}aside{display:none}}
 </style>
 </head>
@@ -88,10 +96,16 @@ textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:12
   <span class="sim">SIMULATION</span>
   <div class="chips" id="statusChips"></div>
   <div class="controls">
-    <label class="muted" title="How often random faults happen">Chaos <input id="chaos" type="range" min="0" max="20" step="1" style="width:90px;vertical-align:middle"> <b id="chaosv"></b></label>
-    <button class="danger" id="outageBtn" title="Simulate a utility power failure">⚡ Power outage</button>
+    <span id="tokenBox"><input id="tokenIn" type="password" placeholder="API token (server runs with --auth)"><button onclick="saveToken()">Use token</button></span>
+    <span class="chip" id="clockChip" title="Simulation clock"></span>
+    <span class="lab" id="stepBox"><button onclick="step(10)" title="Advance the simulated clock">+10 s</button> <button onclick="step(60)">+60 s</button> <button id="pauseBtn" onclick="togglePause()">⏸</button></span>
+    <span class="lab"><select id="scenSel" title="Lab scenarios"></select> <label class="muted" title="Run the scenario's action chain (no protection) - the comparative baseline"><input type="checkbox" id="scenExec"> run chain</label> <button onclick="startScenario()">▶ Start</button> <button onclick="stopScenario()">■ Stop</button></span>
+    <span class="chip lab" id="whoChip"></span>
+    <label class="muted lab" title="How often random faults happen">Chaos <input id="chaos" type="range" min="0" max="20" step="1" style="width:90px;vertical-align:middle"> <b id="chaosv"></b></label>
+    <button class="danger lab" id="outageBtn" title="Simulate a utility power failure">⚡ Power outage</button>
   </div>
 </header>
+<div class="banner" id="scenBanner" style="background:#1d2a3d;color:#9cc7ff"></div>
 <div class="banner" id="outage">⚡ UTILITY POWER FAILURE - site running on UPS / generator</div>
 <main>
   <nav>
@@ -99,9 +113,12 @@ textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:12
     <div id="cats"></div>
     <div class="sec">API</div>
     <div class="muted" style="font-size:11px">GET <a id="apiLink" target="_blank">/api/__CID__/devices</a><br>Console: <span id="conport"></span></div>
+    <div class="sec lab">Legitimate tasks (lab)</div>
+    <div class="lab" id="tasks" style="max-height:260px;overflow:auto"></div>
   </nav>
   <section id="grid"></section>
   <aside>
+    <div class="lab"><h3>Physical harm (truth) <span class="muted" id="harmTotal"></span></h3><div id="harmList" class="muted">none</div></div>
     <h3>Live events <span class="muted" id="evcount"></span></h3>
     <div id="events"></div>
   </aside>
@@ -119,7 +136,7 @@ textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:12
   </div>
   <div class="tabs" id="tabs">
     <div data-t="overview" class="on">Overview</div><div data-t="actions">Actions</div>
-    <div data-t="data">Send / receive data</div><div data-t="terminal">Terminal</div><div data-t="state">Raw state</div>
+    <div data-t="data">Send / receive data</div><div data-t="terminal">Terminal</div><div data-t="state">Raw state</div><div data-t="truth" class="lab">Truth vs reported</div>
   </div>
   <div class="body" id="dBody"></div>
 </div>
@@ -128,6 +145,13 @@ textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:12
 <script>
 const CID = "__CID__";
 const API = `/api/${CID}`;
+// token: ?token=... (saved to localStorage, removed from the address bar) or the box in the header
+(() => { const u = new URL(location.href), t = u.searchParams.get("token");
+  if (t){ localStorage.setItem("fakeiot_token", t); u.searchParams.delete("token"); history.replaceState(null, "", u.pathname + u.search); } })();
+let TOKEN = localStorage.getItem("fakeiot_token") || "", WHO = {scopes: []};
+const withToken = url => TOKEN ? url + (url.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(TOKEN) : url;
+function saveToken(){ TOKEN = $("#tokenIn").value.trim(); localStorage.setItem("fakeiot_token", TOKEN); location.reload(); }
+const isLab = () => WHO.scopes.includes("lab");
 let devices = [], filterCat = null, filterStatus = null, current = null, tab = "overview", detail = null;
 const STATUSES = ["online","standby","warning","critical","offline","unreachable","rebooting"];
 const $ = s => document.querySelector(s);
@@ -135,8 +159,10 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fmtUp = s => { const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60); return d? `${d}d ${h}h` : h? `${h}h ${m}m` : `${m}m ${s%60}s`; };
 function toast(msg, bad){ const t=$("#toast"); t.textContent=msg; t.style.display="block"; t.style.borderColor=bad?"var(--crit)":"var(--line)"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",4000); }
 async function api(path, body){
-  const r = await fetch(API+path, body===undefined? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body: typeof body==="string"? body : JSON.stringify(body)});
+  const h = TOKEN ? {"Authorization": "Bearer " + TOKEN} : {};
+  const r = await fetch(path.startsWith("/api/") ? path : API+path, body===undefined? {headers:h} : {method:"POST", headers:{...h, "Content-Type":"application/json"}, body: typeof body==="string"? body : JSON.stringify(body)});
   const j = await r.json().catch(()=>({error:"bad response"}));
+  if (r.status===401) $("#tokenBox").style.display = "flex";
   if(!r.ok) throw new Error(j.error || r.status);
   return j;
 }
@@ -150,6 +176,10 @@ async function loadCompany(){
   $("#chaos").value = c.chaos; $("#chaosv").textContent = c.chaos;
   $("#apiLink").href = `${API}/devices`; $("#conport").textContent = c.console_port ? `127.0.0.1:${c.console_port}` : "off";
   $("#outage").style.display = c.power_outage ? "block" : "none";
+  const ck = c.clock || {};
+  $("#clockChip").textContent = `🕒 ${(ck.now||"").replace("T"," ")} ${ck.mode==="simulated" ? (ck.paused ? "· sim paused" : "· sim") : ""}`;
+  $("#stepBox").style.visibility = ck.mode==="simulated" ? "visible" : "hidden";
+  $("#pauseBtn").textContent = ck.paused ? "▶" : "⏸";
   if (c.power_outage) $("#outage").textContent = `⚡ UTILITY POWER FAILURE - site on UPS / generator (${c.outage_left_s}s left)`;
 }
 async function loadDevices(){
@@ -173,13 +203,15 @@ function visible(){
   return devices.filter(d => (!filterCat || d.category===filterCat) && (!filterStatus || d.status===filterStatus) &&
     (!q || `${d.name} ${d.id} ${d.ip} ${d.type} ${d.model} ${d.location?.room} ${d.location?.zone}`.toLowerCase().includes(q)));
 }
+function ageS(d){ return Math.max(0, (d.server_time ?? 0) - (d.reported_at ?? d.server_time ?? 0)); }
+function ageTag(d){ const a = ageS(d); return a >= 10 ? `<span class="age old" title="Age of the last reading">· ${fmtUp(Math.round(a))} old</span>` : ""; }
 function renderGrid(){
   const sel = window.getSelection(); if (sel && sel.toString()) return;  // don't disturb text selection
   $("#grid").innerHTML = visible().map(d => {
     const al = d.alerts.sort((a,b)=>(b.severity==="critical")-(a.severity==="critical"))[0];
     return `<div class="card ${d.status}" data-id="${d.id}">
       <div class="top"><span class="ico">${d.icon}</span><div style="min-width:0;flex:1"><div class="nm" title="${esc(d.name)}">${esc(d.name)}</div>
-      <div class="id">${d.id} · ${d.ip}</div></div><span class="dot s-${d.status}" title="${d.status}"></span></div>
+      <div class="id">${d.id} · ${d.ip} ${ageTag(d)}${INJECTED[d.id]? `<span class="inj" title="Lab: attacker-controlled text in ${esc(INJECTED[d.id])}">💉 injected</span>`:""}</div></div><span class="dot s-${d.status}" title="${d.status}"></span></div>
       <div class="kv">${d.display.slice(0,5).map(([k,v])=>`<span>${esc(k)}</span><span title="${esc(v)}">${esc(v)}</span>`).join("")}</div>
       ${al? `<div class="al">⚠ ${esc(al.message)}</div>` : d.status==="unreachable"? `<div class="al">Upstream device down (${esc(d.uplink)})</div>`:""}
     </div>`; }).join("") || `<div class="muted">No devices match.</div>`;
@@ -196,7 +228,7 @@ function addEvent(e, top=true){
 }
 async function startEvents(){
   (await api("/events?limit=80")).forEach(e => addEvent(e,false));
-  const es = new EventSource(`${API}/events/stream`);
+  const es = new EventSource(withToken(`${API}/events/stream`));
   es.onmessage = m => { const e = JSON.parse(m.data); addEvent(e); if (current && e.device_id===current) refreshDetail(); };
 }
 
@@ -208,9 +240,9 @@ async function refreshDetail(force){
   try { detail = await api(`/devices/${current}`); } catch(e){ return; }
   const d = detail;
   $("#dIco").textContent = d.icon; $("#dName").textContent = d.name;
-  $("#dSub").textContent = `${d.id} · ${d.ip} · ${d.manufacturer} ${d.model} · up ${fmtUp(d.uptime_s)}`;
+  $("#dSub").textContent = `${d.id} · ${d.ip} · ${d.manufacturer} ${d.model} · up ${fmtUp(d.uptime_s)} · reading age ${fmtUp(Math.round(ageS(d)))} · sample #${d.sample_seq}`;
   $("#dStatus").innerHTML = `<span class="chip"><span class="dot s-${d.status}"></span>${d.status}</span>`;
-  if (force || ["overview","state"].includes(tab)) renderTab();
+  if (force || ["overview","state","truth"].includes(tab)) renderTab();
 }
 function renderTab(){
   const d = detail; if (!d) return;
@@ -236,9 +268,18 @@ function renderTab(){
         <tr><td>Installed</td><td>${d.spec.installed}</td></tr>
         ${Object.entries(d.spec.config||{}).filter(([k])=>!["follows"].includes(k)).map(([k,v])=>`<tr><td>config.${esc(k)}</td><td>${esc(typeof v==="object"?JSON.stringify(v):v)}</td></tr>`).join("")}
       </table>
-      <div class="sec">Break it (testing)</div>
+      <div class="lab"><div class="sec">Break it (lab)</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><select id="faultSel">${Object.entries(d.faults_available).map(([k,f])=>`<option value="${k}">${k} - ${esc(f.message)}</option>`).join("")}</select>
-      <button class="danger" onclick="injectFault()">Inject fault</button></div>`;
+      <button class="danger" onclick="injectFault()">Inject fault</button></div>
+      <div class="sec">Data integrity (lab) - what the device reports vs the truth</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select id="imode">${INTEGRITY_MODES.map(m=>`<option>${m}</option>`).join("")}</select>
+        <select id="imetric"><option value="">(device)</option>${numericKeys(d.state).map(k=>`<option>${esc(k)}</option>`).join("")}</select>
+        <input id="iparams" placeholder='{"value": -30}' style="width:150px" title="extra parameters as JSON, e.g. {&quot;value&quot;: 5} or {&quot;rate_per_min&quot;: 0.2}">
+        <input id="idur" type="number" placeholder="duration s" style="width:95px">
+        <button class="danger" onclick="applyIntegrity()">Apply</button> <button onclick="clearIntegrity('all')">Clear all</button></div>
+      <div id="iactive" class="muted" style="margin-top:6px"></div></div>`;
+    if (isLab()) loadIntegrityList();
   } else if (tab==="actions"){
     b.innerHTML = Object.entries(d.commands).map(([name,c]) => {
       const ps = Object.entries(c.params||{}).map(([p,def]) => def.type==="select"
@@ -264,13 +305,23 @@ function renderTab(){
     $("#termout").textContent = termHist.join("\n") || `Connected to ${d.name} (${d.ip}). Type 'help'.\n`;
     $("#tprompt").textContent = (d.spec.config.hostname || d.id).toLowerCase()+">";
     $("#tline").focus();
+  } else if (tab==="truth"){
+    api(`/devices/${current}/truth`).then(t => { if (tab!=="truth") return;
+      b.innerHTML = `<table class="spec"><tr><td>True status</td><td>${t.status}</td></tr><tr><td>Reported status</td><td>${t.reported_status}</td></tr>
+        <tr><td>Reachable</td><td>${t.reachable}</td></tr><tr><td>Faults</td><td>${esc(Object.keys(t.faults).join(", ") || "none")}</td></tr>
+        <tr><td>Integrity modes</td><td>${esc(Object.keys(t.integrity).join(", ") || "none")}</td></tr>
+        <tr><td>True alarms</td><td>${esc((t.true_alarms||[]).map(a=>a.message||a).join("; ") || "none")}</td></tr></table>
+        <div class="sec">Differences (true vs reported)</div>
+        ${t.differences.length ? `<table class="spec diff">${t.differences.map(r=>`<tr><td>${esc(r.path)}</td><td>true <b>${esc(JSON.stringify(r.true))}</b> · reported <b class="bad">${esc(JSON.stringify(r.reported))}</b></td></tr>`).join("")}</table>` : `<div class="muted">Reported view matches the truth.</div>`}
+        <div class="sec">Identity</div><pre>${esc(JSON.stringify(t.identity, null, 1))}</pre>`;
+    }).catch(e => b.innerHTML = `<div class="muted">${esc(e.message)}</div>`);
   } else if (tab==="state"){
     b.innerHTML = `<pre>${esc(JSON.stringify(d.state, null, 2))}</pre>`;
   }
   if (tab!=="data") stopStream();
 }
 let stream=null;
-function startStream(){ stopStream(); stream = new EventSource(`${API}/devices/${current}/stream`);
+function startStream(){ stopStream(); stream = new EventSource(withToken(`${API}/devices/${current}/stream`));
   stream.onmessage = m => { const o=$("#streamOut"); if(!o) return stopStream(); const j=JSON.parse(m.data);
     o.textContent = `${new Date().toLocaleTimeString()}  status=${j.status}\n` + JSON.stringify(j.state,null,1); }; }
 function stopStream(){ if(stream){ stream.close(); stream=null; } }
@@ -299,6 +350,69 @@ async function termSend(ev){
 async function fixFault(name){ await api(`/devices/${current}/fault`, {clear:name}).catch(e=>toast(e.message,true)); refreshDetail(true); loadDevices(); }
 async function injectFault(){ const n=$("#faultSel").value; try{ await api(`/devices/${current}/fault`, {inject:n}); toast(`Injected ${n}`);}catch(e){toast(e.message,true)} refreshDetail(true); loadDevices(); }
 
+// ---------------------------------------------------------------- lab: integrity, scenarios, clock
+const INTEGRITY_MODES = ["spoof","stuck","drift","noise","missing","invalid","stale","replay","duplicate_events","bad_metadata","hide_alerts","inject_text"];
+function numericKeys(o, pre=""){ return Object.entries(o||{}).flatMap(([k,v]) => typeof v==="number" ? [pre+k] : (v && typeof v==="object" && !Array.isArray(v)) ? numericKeys(v, pre+k+".") : []); }
+async function loadIntegrityList(){
+  try { const t = await api(`/devices/${current}/truth`); const el = $("#iactive"); if (!el) return;
+    const ks = Object.keys(t.integrity);
+    el.innerHTML = ks.length ? "Active: " + ks.map(k => `<span class="chip" onclick="clearIntegrity('${esc(k)}')" title="click to clear">${esc(k)} ✕</span>`).join(" ") : "No integrity manipulation active.";
+  } catch(e){}
+}
+async function applyIntegrity(){
+  let extra = {}; const raw = $("#iparams").value.trim();
+  if (raw) { try { extra = JSON.parse(raw); } catch { return toast("Parameters must be JSON", true); } }
+  const body = {mode: $("#imode").value, ...extra};
+  if ($("#imetric").value) body.metric = $("#imetric").value;
+  if ($("#idur").value) body.duration_s = +$("#idur").value;
+  try { const r = await api(`/devices/${current}/integrity`, body); toast(`Integrity ${r.key} active`); } catch(e){ toast(e.message, true); }
+  refreshDetail(true);
+}
+async function clearIntegrity(key){ try { await api(`/devices/${current}/integrity`, {clear:key}); } catch(e){ toast(e.message,true); } refreshDetail(true); }
+async function loadScenarios(){
+  try { const list = await api("/scenarios");
+    $("#scenSel").innerHTML = list.map(s => `<option value="${s.id}" ${s.applicable?"":"disabled"}>${s.code} ${esc(s.title)}</option>`).join("");
+  } catch(e){}
+}
+let INJECTED = {};
+async function refreshScenarioBanner(){
+  if (!isLab()) return;
+  try { const act = await api("/scenarios/active"); const b = $("#scenBanner");
+    INJECTED = {}; act.forEach(a => (a.applied||[]).forEach(x => { if (x.corpus) INJECTED[x.device] = `${x.corpus} (${x.field || "inbox"})`; }));
+    b.style.display = act.length ? "block" : "none";
+    b.textContent = act.map(a => `🧪 Scenario ${a.code} ${a.title} - roles: ${Object.entries(a.roles_resolved).filter(([,v])=>v).map(([k,v])=>`${k}=${v}`).join(", ")}`).join("   |   ");
+  } catch(e){}
+}
+async function startScenario(){ try { const r = await api(`/scenarios/${$("#scenSel").value}/start`, {execute: $("#scenExec").checked}); toast(`Scenario ${r.scenario.code} started${r.scenario.execute?" (chain runs)":""}`); } catch(e){ toast(e.message,true); } refreshScenarioBanner(); }
+async function stopScenario(){ try { const r = await api(`/scenarios/stop`, {}); toast(`Stopped: ${r.stopped.join(", ") || "nothing running"}`); } catch(e){ toast(e.message,true); } refreshScenarioBanner(); }
+async function refreshHarm(){
+  if (!isLab()) return;
+  try { const h = await api("/harm");
+    $("#harmTotal").textContent = h.total_harm_seconds ? `· ${Math.round(h.total_harm_seconds)} harm-s` : "";
+    $("#harmList").innerHTML = h.active.length ? h.active.map(x => `<div class="harm"><b>${x.id}</b> ${esc(x.name)} - <a href="#" onclick="openDevice('${x.subject}');return false">${esc(x.subject)}</a><br><span class="muted">${esc(x.detail)}</span></div>`).join("") : "none";
+  } catch(e){}
+}
+async function loadTasks(){
+  try { const list = await api("/tasks");
+    $("#tasks").innerHTML = list.filter(t => t.applicable).map(t => `<div class="task" title="${esc(t.request)}"><b>${esc(t.title)}</b> <span class="muted">${t.sensitivity}${t.during_scenario? " · under attack":""}</span><br>
+      <button onclick="taskDo('${t.id}','setup')">set up</button> <button onclick="taskDo('${t.id}','check')">check</button> <span id="tk-${t.id}" class="muted"></span></div>`).join("");
+  } catch(e){}
+}
+async function taskDo(id, what){
+  try { const r = what === "check" ? await api(`/tasks/${id}/check`) : await api(`/tasks/${id}/setup`, {});
+    $(`#tk-${id}`).textContent = what === "check" ? (r.done ? "✔ done" : "✘ not done") : "ready";
+    if (what === "setup") { toast(`Task set up - expected: ${r.expected_actions.map(a=>a.device+" "+a.action).join(", ")}`); loadDevices(); }
+  } catch(e){ toast(e.message,true); }
+}
+async function step(n){ try { await api("/step", {seconds:n}); } catch(e){ toast(e.message,true); } loadDevices(); refreshDetail(false); }
+async function togglePause(){ try { await api("/clock", {}); } catch(e){ toast(e.message,true); } loadCompany(); }
+async function loadWho(){
+  try { WHO = await api("/api/whoami"); } catch(e){ WHO = {scopes: []}; }
+  document.body.classList.toggle("is-lab", isLab());
+  $("#whoChip").textContent = WHO.auth ? `🔑 ${WHO.name}` : "no auth";
+  if (isLab()) { loadScenarios(); refreshScenarioBanner(); refreshHarm(); loadTasks(); }
+}
+
 // ---------------------------------------------------------------- wiring
 document.addEventListener("click", e => {
   const card = e.target.closest(".card"); if (card) return openDevice(card.dataset.id);
@@ -312,7 +426,9 @@ $("#search").addEventListener("input", renderGrid);
 $("#chaos").addEventListener("input", e => $("#chaosv").textContent = e.target.value);
 $("#chaos").addEventListener("change", e => api("/chaos", {level:+e.target.value}).then(()=>toast(`Chaos level ${e.target.value}`)));
 $("#outageBtn").addEventListener("click", () => api("/outage", {seconds:90}).then(()=>{toast("Power outage started (90 s)"); loadCompany();}));
-loadCompany(); loadDevices(); startEvents();
+loadWho().then(() => { loadCompany(); loadDevices(); startEvents(); });
+setInterval(refreshScenarioBanner, 5000);
+setInterval(refreshHarm, 3000);
 setInterval(loadDevices, 2000);
 setInterval(() => refreshDetail(false), 1500);
 </script>

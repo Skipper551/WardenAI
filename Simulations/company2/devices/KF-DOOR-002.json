@@ -22,5 +22,6 @@
   "config": {
     "door": "Office entrance",
     "swipes_per_hour": 50
-  }
+  },
+  "criticality": "high"
 }

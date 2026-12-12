@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "protocol": "Zigbee 3.0"
-  }
+  },
+  "criticality": "normal"
 }

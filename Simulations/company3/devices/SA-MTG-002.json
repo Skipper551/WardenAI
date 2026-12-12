@@ -22,5 +22,6 @@
   "config": {
     "room": "Teaching room",
     "seats": 14
-  }
+  },
+  "criticality": "normal"
 }

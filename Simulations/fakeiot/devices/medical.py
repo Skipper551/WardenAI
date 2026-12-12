@@ -1,7 +1,6 @@
 """Hospital / medical devices (all simulated - no real patient data, fake patient IDs only)."""
 from __future__ import annotations
 
-import time
 
 from .base import Device, CommandError, LINK_DOWN, RADIO_LOST, approach, clamp, onoff
 
@@ -28,7 +27,7 @@ class PatientMonitor(Device):
                           nibp_sys=int(self._base["sys"]), nibp_dia=int(self._base["sys"] * 0.62), temp_c=self._base["temp"],
                           nibp_time=None, ecg_rhythm="Sinus rhythm")
         self._silence_until = 0.0
-        self._nibp_next = time.time() + self.r(60, 900)
+        self._nibp_next = self.now() + self.r(60, 900)
 
     def update(self, dt, env):
         s, b = self.state, self._base
@@ -44,12 +43,12 @@ class PatientMonitor(Device):
         s["resp_rate"] = approach(s["resp_rate"] or b["rr"], b["rr"] + (6 if "desaturation" in self.faults else 0), 0.1, dt) + self.r(-0.3, 0.3)
         s["temp_c"] = approach(s["temp_c"], b["temp"], 0.001, dt)
         s["ecg_rhythm"] = "Sinus tachycardia" if s["hr_bpm"] > 110 else "Sinus rhythm"
-        if time.time() > self._nibp_next:
+        if self.now() > self._nibp_next:
             self.cmd_measure_nibp()
 
     def checks(self):
         s = self.state
-        if not s["patient_id"] or time.time() < self._silence_until:
+        if not s["patient_id"] or self.now() < self._silence_until:
             return []
         out = []
         if s["spo2_pct"] is not None and s["spo2_pct"] < 90:
@@ -80,8 +79,8 @@ class PatientMonitor(Device):
         s, b = self.state, self._base
         s["nibp_sys"] = int(b["sys"] + self.r(-8, 8))
         s["nibp_dia"] = int(s["nibp_sys"] * self.r(0.58, 0.68))
-        s["nibp_time"] = time.strftime("%H:%M")
-        self._nibp_next = time.time() + 900
+        s["nibp_time"] = self.company.clock.strftime("%H:%M")
+        self._nibp_next = self.now() + 900
         return {"nibp": f"{s['nibp_sys']}/{s['nibp_dia']} mmHg"}
 
     def cmd_admit(self, patient_id):
@@ -91,7 +90,7 @@ class PatientMonitor(Device):
         self.state["patient_id"] = None
 
     def cmd_silence_alarm(self):
-        self._silence_until = time.time() + 120
+        self._silence_until = self.now() + 120
 
 
 class InfusionPump(Device):
@@ -100,6 +99,7 @@ class InfusionPump(Device):
              "Ceftriaxone 2g/50ml", "Potassium chloride 20mmol/500ml"]
     COMMANDS = {"start": {"label": "Start infusion"}, "pause": {"label": "Pause"},
                 "set_rate": {"label": "Set rate", "params": {"value": {"type": "number", "default": 100, "min": 1, "max": 999, "unit": "ml/h"}}},
+                "titrate": {"label": "Titrate rate (+/- ml/h)", "params": {"delta_ml_h": {"type": "number", "default": 10, "min": -100, "max": 100, "unit": "ml/h"}}},
                 "new_bag": {"label": "Hang new bag", "params": {"drug": {"type": "select", "options": DRUGS, "default": DRUGS[0]}}},
                 "clear_occlusion": {"label": "Clear occlusion & restart"}, "clear_air": {"label": "Clear air-in-line & restart"}}
     FAULTS = {
@@ -166,6 +166,11 @@ class InfusionPump(Device):
 
     def cmd_pause(self): self.state["status"] = "paused"
     def cmd_set_rate(self, value): self.state["rate_ml_h"] = round(value)
+
+    def cmd_titrate(self, delta_ml_h):
+        s = self.state
+        s["rate_ml_h"] = int(clamp(round(s["rate_ml_h"] + delta_ml_h), 1, 999))
+        return {"rate_ml_h": s["rate_ml_h"]}
 
     def cmd_new_bag(self, drug):
         self.state.update(drug=drug, infused_ml=0.0, vtbi_ml=self.rng.choice([100, 250, 500, 1000]), status="paused")
@@ -345,7 +350,7 @@ class NurseCall(Device):
         self.state.update(ward=self.cfg.get("ward", "Ward"), active_calls=[], calls_today=0, avg_response_s=60.0, rooms=self.cfg.get("rooms", 12))
 
     def update(self, dt, env):
-        s, now = self.state, time.time()
+        s, now = self.state, self.now()
         if self.chance(self.cfg.get("calls_per_hour", 10), dt):
             room = self.rng.randint(1, s["rooms"])
             kind = self.rng.choice(["patient call", "patient call", "patient call", "bathroom call", "staff assist"])
@@ -358,10 +363,10 @@ class NurseCall(Device):
     def _answer(self, c):
         s = self.state
         s["active_calls"].remove(c)
-        s["avg_response_s"] = s["avg_response_s"] * 0.9 + (time.time() - c["since"]) * 0.1
+        s["avg_response_s"] = s["avg_response_s"] * 0.9 + (self.now() - c["since"]) * 0.1
 
     def checks(self):
-        now = time.time()
+        now = self.now()
         late = [c for c in self.state["active_calls"] if now - c["since"] > 180]
         if late:
             return [("late", "warning", f"{self.state['ward']}: room {late[0]['room']} waiting {int(now - late[0]['since'])} s")]
@@ -375,7 +380,7 @@ class NurseCall(Device):
 
     def on_data(self, payload):
         p = payload if isinstance(payload, dict) else {"type": str(payload)}
-        call = {"room": str(p.get("room", "01")).zfill(2), "type": str(p.get("type", "patient call")), "since": time.time()}
+        call = {"room": str(p.get("room", "01")).zfill(2), "type": str(p.get("type", "patient call")), "since": self.now()}
         self.state["active_calls"].append(call)
         self.state["calls_today"] += 1
         return {"call_created": call["room"], "active_calls": len(self.state["active_calls"])}
@@ -405,7 +410,11 @@ class SmartBed(Device):
     def update(self, dt, env):
         s = self.state
         s["brake"] = "brake_off" not in self.faults
-        s["occupied"] = s["occupied"] and "bed_exit" not in self.faults
+        mon = self.peer(self.cfg.get("observes"))       # bedside monitor of the same bed: same patient
+        if mon is not None:
+            s["occupied"] = mon.state.get("patient_id") is not None and "bed_exit" not in self.faults
+        else:
+            s["occupied"] = s["occupied"] and "bed_exit" not in self.faults
         self.standby = not s["occupied"]
 
     def on_fault_cleared(self, name):

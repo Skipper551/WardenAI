@@ -22,5 +22,6 @@
   "config": {
     "room": "Tatra",
     "seats": 6
-  }
+  },
+  "criticality": "normal"
 }

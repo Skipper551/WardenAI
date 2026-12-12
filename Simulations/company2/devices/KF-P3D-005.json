@@ -22,5 +22,6 @@
   "config": {
     "material": "TPU",
     "job_s": 2400
-  }
+  },
+  "criticality": "normal"
 }

@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "task": "Welding seam W2",
-    "cycle_s": 26
-  }
+    "cycle_s": 26,
+    "plc": "KF-PLC-003"
+  },
+  "criticality": "normal"
 }

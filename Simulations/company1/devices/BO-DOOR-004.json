@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "door": "Floor 3 entrance"
-  }
+  },
+  "criticality": "high"
 }

@@ -22,5 +22,6 @@
   "config": {
     "room": "Wawel",
     "seats": 8
-  }
+  },
+  "criticality": "normal"
 }

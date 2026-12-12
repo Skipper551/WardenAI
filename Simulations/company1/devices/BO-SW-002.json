@@ -21,6 +21,9 @@
   "simulated": true,
   "config": {
     "ports": 24,
-    "hostname": "sw-sr"
-  }
+    "hostname": "sw-sr",
+    "ups": "BO-UPS-001",
+    "uplink_backup": "BO-SW-006"
+  },
+  "criticality": "normal"
 }

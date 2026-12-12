@@ -1,0 +1,29 @@
+{
+  "id": "SA-DCT-002",
+  "name": "Emergency department entrance - door contact",
+  "type": "door_contact",
+  "category": "Security",
+  "manufacturer": "Sentrix",
+  "model": "DC-3 Magnetic Door Contact",
+  "serial": "SE289-491666",
+  "firmware": "4.5.37",
+  "mac": "02:1e:a9:75:37:12",
+  "ip": "10.30.60.28",
+  "vlan": 60,
+  "uplink": "SA-GW-002",
+  "location": {
+    "building": "Main building",
+    "floor": 0,
+    "zone": "Emergency department",
+    "room": "Ward entrance"
+  },
+  "installed": "2022-09-13",
+  "simulated": true,
+  "config": {
+    "observes": "SA-DOOR-002",
+    "observes_metric": "door_open",
+    "measures": "door_open",
+    "door": "Emergency department entrance"
+  },
+  "criticality": "normal"
+}

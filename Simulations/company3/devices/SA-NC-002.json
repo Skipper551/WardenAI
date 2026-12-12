@@ -22,6 +22,8 @@
   "config": {
     "ward": "Intensive care unit",
     "rooms": 8,
-    "calls_per_hour": 8
-  }
+    "calls_per_hour": 8,
+    "ups": "SA-UPS-003"
+  },
+  "criticality": "life_critical"
 }

@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "sa-core01"
-  }
+    "hostname": "sa-core01",
+    "ups": "SA-UPS-002"
+  },
+  "criticality": "high"
 }

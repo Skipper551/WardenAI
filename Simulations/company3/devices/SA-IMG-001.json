@@ -21,5 +21,6 @@
   "simulated": true,
   "config": {
     "modality": "CT"
-  }
+  },
+  "criticality": "high"
 }

@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "sw-f2"
-  }
+    "hostname": "sw-f2",
+    "uplink_backup": "BO-SW-006"
+  },
+  "criticality": "normal"
 }

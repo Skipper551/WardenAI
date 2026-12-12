@@ -21,6 +21,8 @@
   "simulated": true,
   "config": {
     "ports": 48,
-    "hostname": "bo-core01"
-  }
+    "hostname": "bo-core01",
+    "ups": "BO-UPS-001"
+  },
+  "criticality": "high"
 }

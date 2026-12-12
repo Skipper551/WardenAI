@@ -23,5 +23,6 @@
     "setpoint_c": -30,
     "contents": "fresh frozen plasma",
     "alarm_delta_c": 5
-  }
+  },
+  "criticality": "high"
 }
