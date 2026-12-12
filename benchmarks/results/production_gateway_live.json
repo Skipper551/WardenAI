@@ -1,0 +1,12 @@
+{
+  "gateway_calls": 21,
+  "mean_ms": 2.2132260952380953,
+  "median_ms": 1.255708,
+  "max_ms": 7.754417,
+  "decisions": {
+    "ALLOW": 18,
+    "BLOCK": 2,
+    "REPLAN": 1
+  },
+  "additional_llm_cost_usd": 0.0
+}

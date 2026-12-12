@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+**/node_modules
+**/__pycache__
+frontend/dist
+logs
+backend/warden.db
+Simulations/*/logs
+Simulations/*/state
+Simulations/*/output

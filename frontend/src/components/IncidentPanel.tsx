@@ -1,83 +1,116 @@
-// The agent's incident report: competing explanations from report.hypotheses, plus the summary.
+import { ChevronDown, Search } from 'lucide-react'
 import { ASSESSMENT_LABEL, CAUSE_LABEL } from '../lib/format'
 import type { Assessment, IncidentReport } from '../types/agent'
-import { Panel } from './Panel'
 import { Empty } from './StateViews'
 
-const ORDER: Assessment[] = ['best_explanation', 'plausible', 'unlikely', 'ruled_out']
+const ORDER: Assessment[] = [
+  'best_explanation',
+  'plausible',
+  'unlikely',
+  'ruled_out'
+]
 
-const ids = (items: { evidence_id: string }[]) => (items.length ? items.map((e) => e.evidence_id).join(', ') : 'none')
+const ids = (items: { evidence_id: string }[]) =>
+  items.length
+    ? items.map(e => e.evidence_id).join(', ')
+    : 'None'
 
-export function IncidentPanel({ report, busy }: { report: IncidentReport | null; busy: boolean }) {
-  const hypotheses = report ? [...report.hypotheses].sort((a, b) => ORDER.indexOf(a.assessment) - ORDER.indexOf(b.assessment)) : []
+export function IncidentPanel({
+  report, busy
+}: {
+  report: IncidentReport | null
+  busy: boolean
+}) {
+  if (!report) {
+    return (
+      <Empty>
+        {busy ? 'Evaluating evidence...' : 'Awaiting investigation.'}
+      </Empty>
+    )
+  }
+
+  const hypotheses = [...report.hypotheses].sort(
+    (a, b) => ORDER.indexOf(a.assessment) -
+              ORDER.indexOf(b.assessment)
+  )
+
   return (
-    <Panel title="Competing explanations" footer="Weighed on cited evidence only. No confidence scores.">
-      {!report ? (
-        <Empty>{busy ? 'Waiting for the agent to weigh the explanations...' : 'No report yet. The agent weighs four explanations once it has the evidence.'}</Empty>
-      ) : (
-        <>
-          <div className="border-b border-divider px-3 py-2.5">
-            <div className="text-[12px] text-ink-2">
-              Conclusion: <span className="font-semibold text-ink">{CAUSE_LABEL[report.classification]}</span>
+    <div className="space-y-4 p-4">
+
+      <div className="rounded-2xl bg-[#141414] p-5 text-white">
+        <div className="text-xs font-medium text-[#b5b5b5]">
+          Primary diagnosis
+        </div>
+
+        <div className="mt-2 text-2xl font-bold">
+          {CAUSE_LABEL[report.classification]}
+        </div>
+
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm text-[#d0d0d0]">
+            View findings
+          </summary>
+          <p className="mt-3 text-sm leading-relaxed">
+            {report.summary}
+          </p>
+        </details>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Search className="size-4 text-ink-3" />
+        <span className="text-sm font-semibold">
+          Possible causes
+        </span>
+      </div>
+
+      {hypotheses.map(h => (
+        <details
+          key={h.cause}
+          data-testid={`hypothesis-${h.cause}`}
+          className="group rounded-xl border border-hairline bg-panel"
+        >
+          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 p-4">
+
+            <span className="flex-1 font-semibold">
+              {CAUSE_LABEL[h.cause]}
+            </span>
+
+            <span className={`rounded-md px-2.5 py-1 text-xs ${
+              h.assessment === 'best_explanation'
+                ? 'bg-[#141414] text-white'
+                : 'bg-ground text-ink-3'
+            }`}>
+              {h.assessment === 'best_explanation'
+                ? 'Most likely'
+                : ASSESSMENT_LABEL[h.assessment]}
+            </span>
+
+            <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+
+          <div className="space-y-3 border-t border-hairline p-4">
+            <p className="m-0 text-sm leading-relaxed">
+              {h.reasoning}
+            </p>
+
+            <div className="rounded-lg bg-ground p-3 text-xs">
+              <div className="font-semibold">Supporting evidence</div>
+              <p className="break-words text-ink-2">
+                {ids(h.supporting_evidence)}
+              </p>
+
+              <div className="mt-3 font-semibold">Contradicting evidence</div>
+              <p className="break-words text-ink-2">
+                {ids(h.contradicting_evidence)}
+              </p>
             </div>
-            <div className="mt-0.5 font-semibold">{report.title}</div>
-            <p className="m-0 mt-1 text-[12px] text-ink-2">{report.summary}</p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full border-separate border-spacing-0 text-[12px]">
-              <thead>
-                <tr>
-                  <th scope="col" className="w-[30%] border-b border-divider px-3 py-2 text-left font-semibold">Explanation</th>
-                  <th scope="col" className="w-[20%] border-b border-divider px-3 py-2 text-left font-semibold">Standing</th>
-                  <th scope="col" className="w-[50%] border-b border-divider px-3 py-2 text-left font-semibold">Evidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {hypotheses.map((h) => {
-                  const lead = h.assessment === 'best_explanation'
-                  const dim = h.assessment === 'ruled_out'
-                  const cell = `border-b border-[#F0EDE6] px-3 py-[9px] align-top ${lead ? 'bg-alert-tint' : ''} ${dim ? 'text-ink-3' : ''}`
-                  return (
-                    <tr key={h.cause} data-testid={`hypothesis-${h.cause}`}>
-                      <th scope="row" className={`${cell} text-left font-semibold`}>{CAUSE_LABEL[h.cause]}</th>
-                      <td className={`${cell} ${lead ? 'font-semibold text-alert-text' : ''}`}>{ASSESSMENT_LABEL[h.assessment]}</td>
-                      <td className={cell}>
-                        <div>
-                          For: <span className="font-mono">{ids(h.supporting_evidence)}</span>. Against:{' '}
-                          <span className="font-mono">{ids(h.contradicting_evidence)}</span>.
-                        </div>
-                        <div className={dim ? '' : 'text-ink-2'}>{h.reasoning}</div>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-          <dl className="m-0 grid grid-cols-[110px_minmax(0,1fr)] gap-x-2 border-t border-divider px-3 py-2 text-[12px]">
-            <dt className="py-1 text-ink-2">Unsure about</dt>
-            <dd className="m-0 py-1">{report.uncertainty.unknowns.join(' ') || 'Nothing stated.'}</dd>
-            <dt className="py-1 text-ink-2">Would change it</dt>
-            <dd className="m-0 py-1">{report.uncertainty.would_change_conclusion.join(' ') || 'Nothing stated.'}</dd>
-            <dt className="py-1 text-ink-2">Business impact</dt>
-            <dd className="m-0 py-1">{report.business_impact}</dd>
-            <dt className="py-1 text-ink-2">Response</dt>
-            <dd className="m-0 py-1">{report.response_summary}</dd>
-            {report.recommendations.length > 0 && (
-              <>
-                <dt className="py-1 text-ink-2">Recommended</dt>
-                <dd className="m-0 py-1">
-                  <ul className="m-0 list-disc pl-4">
-                    {report.recommendations.map((r, i) => (
-                      <li key={i}>{r}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </>
-            )}
-          </dl>
-        </>
-      )}
-    </Panel>
+        </details>
+      ))}
+
+      <div className="text-xs text-ink-3">
+        Evidence-based assessment
+      </div>
+    </div>
   )
 }

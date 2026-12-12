@@ -29,6 +29,7 @@ export type LogEntry =
   | { kind: 'follow_up'; seq: number; time: number; executed: number }
   | { kind: 'error'; seq: number; time: number; message: string }
   | { kind: 'operator'; seq: number; time: number; message: string }
+  | { kind: 'agent'; seq: number; time: number; message: string }
 
 export interface ReasoningTurn {
   thinking: string
@@ -128,7 +129,8 @@ function reduce(state: SessionState, action: Action): SessionState {
     case 'text': {
       const last = s.reasoning[s.reasoning.length - 1]
       const reasoning = last && !last.text ? [...s.reasoning.slice(0, -1), { ...last, text: e.text }] : [...s.reasoning, { thinking: '', text: e.text }]
-      return { ...s, reasoning, liveText: '' }
+      const log: LogEntry[] = e.text.trim() ? [...s.log, { kind: 'agent', seq: e.seq, time: e.time, message: e.text.trim() }] : s.log
+      return { ...s, reasoning, log, liveText: '' }
     }
     case 'tool_call': {
       const tool: ToolEntry = { id: e.id, name: e.name, input: e.input, startedAt: e.time }
@@ -180,11 +182,44 @@ function reduce(state: SessionState, action: Action): SessionState {
 
 const storageKey = (scope: string) => `wardenai:session:${scope}`
 
+// sessionStorage can be missing or throw (sandboxed frames, private modes); the session then just isn't remembered.
+const store = {
+  get: (key: string) => {
+    try {
+      return sessionStorage.getItem(key)
+    } catch {
+      return null
+    }
+  },
+  set: (key: string, value: string) => {
+    try {
+      sessionStorage.setItem(key, value)
+    } catch {
+      /* not remembered */
+    }
+  },
+  remove: (key: string) => {
+    try {
+      sessionStorage.removeItem(key)
+    } catch {
+      /* nothing to remove */
+    }
+  },
+}
+
 /** `scope` keys the session in sessionStorage, so a reload replays the same session. */
 export function useAgentSession(scope: string) {
   const [state, dispatch] = useReducer(reduce, initial)
-  const [sessionId, setSessionId] = useState<string | null>(() => sessionStorage.getItem(storageKey(scope)))
+  const [sessionId, setSessionId] = useState<string | null>(() => store.get(storageKey(scope)))
   const [streamError, setStreamError] = useState<unknown>(null)
+  // What the operator ticked when this session started, kept so the form still shows it after a reload.
+  const [authorised, setAuthorised] = useState<ActionName[]>(() => {
+    try {
+      return JSON.parse(store.get(`${storageKey(scope)}:actions`) ?? '[]') as ActionName[]
+    } catch {
+      return []
+    }
+  })
   const stopRef = useRef<(() => void) | null>(null)
   const firstMessage = useRef<string | null>(null)
 
@@ -204,7 +239,9 @@ export function useAgentSession(scope: string) {
   const start = useCallback(
     async (message: string | undefined, authorisedActions: ActionName[]) => {
       const res = await api.startSession({ message, authorised_actions: authorisedActions })
-      sessionStorage.setItem(storageKey(scope), res.session_id)
+      store.set(storageKey(scope), res.session_id)
+      store.set(`${storageKey(scope)}:actions`, JSON.stringify(authorisedActions))
+      setAuthorised(authorisedActions)
       stopRef.current?.()
       dispatch({ type: 'reset' })
       setStreamError(null)
@@ -233,11 +270,13 @@ export function useAgentSession(scope: string) {
 
   const clear = useCallback(() => {
     stopRef.current?.()
-    sessionStorage.removeItem(storageKey(scope))
+    store.remove(storageKey(scope))
+    store.remove(`${storageKey(scope)}:actions`)
+    setAuthorised([])
     setSessionId(null)
     setStreamError(null)
     dispatch({ type: 'reset' })
   }, [scope])
 
-  return { state, sessionId, streamError, start, send, approve, clear }
+  return { state, sessionId, streamError, authorised, start, send, approve, clear }
 }

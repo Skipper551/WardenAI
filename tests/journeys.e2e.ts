@@ -1,10 +1,29 @@
 import { test, expect } from 'e2e';
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+
+const isWindows = process.platform === 'win32';
+
+const pythonPath = process.env.WARDEN_PYTHON ||
+  (isWindows
+    ? '.venv/Scripts/python.exe'
+    : '.venv/bin/python');
+
+const python = existsSync(pythonPath)
+  ? pythonPath
+  : (isWindows ? 'python' : 'python3');
+
+const useArm = process.platform === 'darwin'
+  && process.env.WARDEN_FORCE_ARM64 === '1';
+
+const pythonCommand = useArm ? '/usr/bin/arch' : python;
+const pythonArgs = useArm ? ['-arm64', python] : [];
+
 
 function journey(action: string) {
   const output = execFileSync(
-    '/usr/bin/arch',
-    ['-arm64', '.venv/bin/python',
+    pythonCommand,
+    [...pythonArgs,
      '-m', 'backend.security.demo', '--repeat', '1'],
     { encoding: 'utf8' }
   );

@@ -4,7 +4,7 @@ import { describeError } from '../services/api'
 
 export function Loading({ label = 'Loading' }: { label?: string }) {
   return (
-    <div role="status" className="flex items-center gap-2 px-3 py-4 text-[12px] text-ink-2">
+    <div role="status" className="flex items-center gap-2 px-3 py-4 text-[14px] text-ink-2">
       <Loader2 aria-hidden className="size-4 animate-spin" />
       {label}...
     </div>
@@ -13,7 +13,7 @@ export function Loading({ label = 'Loading' }: { label?: string }) {
 
 export function ErrorState({ error, label }: { error: unknown; label?: string }) {
   return (
-    <div role="alert" className="flex items-start gap-2 px-3 py-4 text-[12px] text-alert-text">
+    <div role="alert" className="flex items-start gap-2 px-3 py-4 text-[14px] text-alert-text">
       <AlertTriangle aria-hidden className="mt-px size-4 shrink-0" />
       <span>
         {label ? `${label}: ` : ''}
@@ -24,7 +24,7 @@ export function ErrorState({ error, label }: { error: unknown; label?: string })
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="px-3 py-4 text-[12px] text-ink-2">{children}</div>
+  return <div className="px-3 py-4 text-[14px] text-ink-2">{children}</div>
 }
 
 /** Renders loading, error or empty state for a resource, otherwise its children. */
