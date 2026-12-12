@@ -2,7 +2,12 @@ import { useResource } from '../hooks/useResource'
 import { USE_MOCKS, api } from '../services/api'
 import { StatusLamp } from './StatusLamp'
 
-export function AppHeader() {
+const NAV = [
+  { href: '#/', label: 'Overview', match: (p: string) => !p.startsWith('/operations') },
+  { href: '#/operations', label: 'Operations', match: (p: string) => p.startsWith('/operations') },
+]
+
+export function AppHeader({ path }: { path: string }) {
   const health = useResource(api.health, [], 10000)
   let state: { lamp: 'ok' | 'attention' | 'off'; text: string }
   if (health.data) {
@@ -24,6 +29,23 @@ export function AppHeader() {
           <div aria-hidden className="my-1 w-px self-stretch bg-header-divider" />
           <div className="font-mono text-[12px] text-header-muted">facility-01</div>
         </div>
+        <nav aria-label="Main" className="flex items-center gap-1 text-[13px] font-semibold">
+          {NAV.map((n) => {
+            const active = n.match(path)
+            return (
+              <a
+                key={n.href}
+                href={n.href}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center rounded-control px-3.5 py-[7px] no-underline ${
+                  active ? 'bg-panel text-ink hover:text-ink' : 'text-header-muted hover:text-white'
+                }`}
+              >
+                {n.label}
+              </a>
+            )
+          })}
+        </nav>
         <div className="flex items-center gap-4 font-mono text-[12px] text-header-muted">
           <span>{USE_MOCKS ? 'Mock data' : health.data ? `${health.data.environment === 'synthetic' ? 'Synthetic' : health.data.environment} data` : ''}</span>
           <span className="flex items-center gap-1.5" data-testid="backend-status">
