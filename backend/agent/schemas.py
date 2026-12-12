@@ -199,6 +199,36 @@ class IncidentReport(_CheckedText):
 
 # --- Gateway checks during the investigation -------------------------------------------
 
+# --- Feedback loop: did the executed actions resolve the problem? ---------------------
+
+class OutcomeReport(_CheckedText):
+    """Submitted after approved actions were executed, from re-read device state and telemetry."""
+
+    verdict: Literal["resolved", "not_resolved", "cannot_tell"] = Field(
+        description="Whether the original problem is resolved now, judged from current evidence, not from the fact "
+                    "that the actions ran."
+    )
+    actions_checked: list[str] = Field(description="Backend proposal ids of the executed actions you checked.")
+    evidence: list[EvidenceItem] = Field(description="Current records you re-read, with what each shows now.")
+    explanation: str = Field(description="What each action changed and what it did not, in two to four sentences.")
+    still_wrong: list[str] = Field(description="Symptoms that persist. Empty if resolved.")
+    next_step: Literal["none", "investigate_further", "escalate_to_operator"] = Field(
+        description="none only if resolved. investigate_further if more evidence could explain or fix what persists. "
+                    "escalate_to_operator if it needs a human: physical inspection, a decision outside your actions, "
+                    "or further investigation already failed."
+    )
+    operator_message: str = Field(description="One or two sentences for the operator: the status and what you need "
+                                              "from them, if anything.")
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "OutcomeReport":
+        if self.verdict == "resolved" and (self.next_step != "none" or self.still_wrong):
+            raise ValueError("A resolved verdict has next_step none and nothing in still_wrong.")
+        if self.verdict != "resolved" and self.next_step == "none":
+            raise ValueError("If the problem is not shown to be resolved, investigate further or escalate.")
+        return self
+
+
 ProposalStatus = Literal["accepted", "needs_approval", "rejected", "blocked_by_planner", "invalid"]
 
 
@@ -306,6 +336,8 @@ class InvestigationResult(BaseModel):
     triage: TriageDecision | None = None
     report: IncidentReport | None = None
     proposals: list[ProposalRecord] = Field(default_factory=list)
+    outcome: OutcomeReport | None = None  # follow-up runs only
+    escalated: bool = False  # follow-up ended with the problem handed to the operator
     final_text: str = ""
     error: str | None = None
     metrics: dict[str, Any] = Field(default_factory=dict)

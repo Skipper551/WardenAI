@@ -66,7 +66,7 @@ class ScriptedClaude:
         self.responses = list(responses)
         self.requests: list[list[dict[str, Any]]] = []
 
-    def create(self, *, system: str, tools: list, messages: list, metrics: RunMetrics) -> SimpleNamespace:
+    def create(self, *, system: str, tools: list, messages: list, metrics: RunMetrics, **_: Any) -> SimpleNamespace:
         self.requests.append(list(messages))
         resp = self.responses.pop(0)
         metrics.record_api_call(resp.usage, 5.0)

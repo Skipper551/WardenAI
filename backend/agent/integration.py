@@ -38,3 +38,25 @@ def agent_adapter(message: str) -> list[dict[str, Any]]:
     """The `agent(message) -> iterable[ActionProposal | dict]` adapter in INTEGRATION.md."""
     result = new_session().send(message)
     return [p.model_dump() for p in result.final_proposals()]
+
+
+def submit(result: Any, *, actor: str, authorised_actions: list[str] | set[str]) -> list[dict[str, Any]]:
+    """Submit a result's accepted proposals through the team executor, as POST /api/agent does.
+
+    Each entry is the executor's answer plus the agent's local id, action and device, which the
+    executor's answer leaves out and AgentSession.follow_up needs.
+    """
+    service = team_integration.service()
+    out = []
+    for rec in result.proposals:
+        if rec.final:
+            proposal = rec.proposal.to_team_proposal()
+            answer = service.submit(proposal, actor=actor, authorised_actions=list(authorised_actions))
+            out.append({"agent_proposal_id": rec.proposal_id, "action": proposal.action,
+                        "device_id": proposal.device_id, **answer})
+    return out
+
+
+def approve(submission: dict[str, Any], *, actor: str) -> dict[str, Any]:
+    """An operator approves a pending submission (POST /api/approve); returns the updated entry."""
+    return {**submission, **team_integration.service().approve(submission["proposal_id"], actor=actor)}

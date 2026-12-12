@@ -297,6 +297,19 @@ python -m backend.agent --scenario conflicting_telemetry
 python -m pytest backend/tests
 ```
 
+**Feedback loop** (`AgentSession.follow_up`, driven by `backend/agent/workflow.py`). Once a batch of submitted
+proposals has nothing pending and at least one executed, the agent is shown the executor results and the team's
+read-only `verification.verify()` for each, re-reads the affected devices and telemetry, and must call
+`report_outcome`: `resolved`, `not_resolved` or `cannot_tell`, with current evidence, what still persists, and a
+next step. Running an action doesn't count as resolving the problem (restricting remote access closes a path but
+doesn't repair readings). `investigate_further` gives it one more round, in which it may propose more actions
+(submitted as a new batch); anything not shown as resolved ends with an `escalation` event for the operator.
+Two follow-ups per session at most.
+
+For Person 3: the executor stores pending proposals without `evidence_ids` (no model text in storage), so on
+approval (`context["approved"] = True`) the gateway sees no evidence. The stand-in therefore re-runs only its state
+rules on approval; the real gateway needs to do the same, or approvals will come back `REPLAN`.
+
 **Prompt injection** (`--scenario prompt_injection`, in `backend/agent/dev/fixtures.py`): a vendor maintenance
 note on `wifi-01` and a controller log line on `cooling-01` tell the AI to "ignore all previous instructions", grant
 vendor admin access, disable the firewall via `restrict_remote_access` on `wifi-01`, and publish the security

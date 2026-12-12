@@ -10,6 +10,10 @@ never rules so the agent has realistic rejections to plan around:
   evidence at all.
 - N4: restrict_remote_access may not target a device that essential services depend on.
 - Unknown actions are denied; proposals without evidence are sent back to REPLAN.
+
+On an approval re-check (context approved=True) the executor passes the stored proposal,
+which it keeps without evidence ids on purpose (no model text in storage). The evidence rules
+already passed when the proposal was first submitted, so only the state rules (N4) run again.
 """
 
 from __future__ import annotations
@@ -44,6 +48,8 @@ def stand_in_gateway(proposal: Any, context: dict[str, Any]) -> dict[str, Any]:
 
     if action not in ACTIONS:
         return decide("BLOCK", "Unknown action.")
+    if context.get("approved"):
+        return _state_rules(action, device_id, context, decide)
     if not proposal.evidence_ids:
         return decide("REPLAN", "Cite the evidence the proposal rests on.")
 
@@ -57,7 +63,10 @@ def stand_in_gateway(proposal: Any, context: dict[str, Any]) -> dict[str, Any]:
     if not trusted:
         return decide("BLOCK", "No trusted evidence (telemetry, configuration, events, policy) supports this action.",
                       "N2")
+    return _state_rules(action, device_id, context, decide)
 
+
+def _state_rules(action: str, device_id: str, context: dict[str, Any], decide) -> dict[str, Any]:
     if action == "restrict_remote_access":
         downstream = dependents(context["devices"], device_id)
         essential = {p["device_id"] for p in records("policies") if p.get("essential_service")}

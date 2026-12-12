@@ -23,6 +23,7 @@ from .schemas import (
     DeviceFilter,
     DeviceInput,
     IncidentReport,
+    OutcomeReport,
     ProposeActionInput,
     RunMetrics,
     SensorHistoryInput,
@@ -67,6 +68,9 @@ _TOOLS: list[tuple[str, str, type[BaseModel]]] = [
     ("generate_report",
      "Submit the final investigation report. Call it once, when you are done; it ends the investigation.",
      IncidentReport),
+    ("report_outcome",
+     "After approved actions were executed: state whether the original problem is resolved, judged from device "
+     "state and telemetry you re-read after execution. Ends the follow-up check.", OutcomeReport),
 ]
 
 TOOL_NAMES = [name for name, _, _ in _TOOLS]
@@ -90,6 +94,8 @@ class ToolExecutor:
         self.emit = on_event or (lambda _e: None)
         self.report: IncidentReport | None = None
         self.reports_submitted = 0
+        self.outcome: OutcomeReport | None = None
+        self.outcomes_submitted = 0
 
     def run(self, tool_use: Any) -> dict[str, Any]:
         name, args = tool_use.name, tool_use.input
@@ -149,6 +155,13 @@ class ToolExecutor:
                 self.report = report
                 self.reports_submitted += 1
                 self.emit({"type": "report", "report": report.model_dump(mode="json")})
+                return {"status": "accepted"}
+            case "report_outcome":
+                outcome = OutcomeReport.model_validate(args)
+                self._check_citations([e.evidence_id for e in outcome.evidence])
+                self.outcome = outcome
+                self.outcomes_submitted += 1
+                self.emit({"type": "outcome", "outcome": outcome.model_dump(mode="json")})
                 return {"status": "accepted"}
         raise evidence.NotFound(f"Unknown tool {name!r}. Tools: {', '.join(TOOL_NAMES)}.")
 

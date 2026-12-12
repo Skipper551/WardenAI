@@ -145,10 +145,53 @@ class AgentSession:
         return result
 
     def _required_count(self, tool: str) -> int:
-        return self.executor.reports_submitted if tool == "generate_report" else 0
+        return {"generate_report": self.executor.reports_submitted,
+                "report_outcome": self.executor.outcomes_submitted}.get(tool, 0)
 
     def _nudge(self, tool: str) -> str:
-        return prompts.REPORT_NUDGE
+        return prompts.OUTCOME_NUDGE if tool == "report_outcome" else prompts.REPORT_NUDGE
+
+    # --- feedback loop -------------------------------------------------------------------
+
+    def follow_up(self, executions: list[dict[str, Any]], *, max_rounds: int = 2) -> InvestigationResult:
+        """After the backend executed approved proposals: is the problem resolved?
+
+        `executions` are the executor's results for this session's proposals ({proposal_id, status,
+        decision, ...}, from ExecutionService.submit or .approve). The team's read-only verifier
+        confirms what persisted; Claude re-reads the device and telemetry, calls report_outcome,
+        and if the problem persists investigates further (new proposals go back to the backend)
+        or escalates. After max_rounds without resolution it is escalated regardless.
+        """
+        from backend.execution.verification import verify
+
+        executed = [e for e in executions if e.get("status") == "executed"]
+        checks = [{"proposal_id": e["proposal_id"], "action": e.get("action"), "device_id": e.get("device_id"),
+                   "verification": verify(e["proposal_id"])} for e in executed]
+        self.emit({"type": "follow_up", "executions": executions, "verifications": checks})
+        log_invocation(session_id=self.session_id, trigger="follow_up", claude_invoked=True, model=self.claude.model,
+                       reason=f"Re-checking after {len(executed)} executed action(s).")
+        first_new = len(self.planner.records)
+        text = prompts.follow_up_message(executions, checks)
+        result = None
+        for round_no in range(1, max_rounds + 1):
+            self.executor.outcome = None
+            result = self._run(text, require_report=True, required_tool="report_outcome")
+            outcome = self.executor.outcome
+            if result.status != "completed" or outcome is None or outcome.next_step != "investigate_further":
+                break
+            if round_no < max_rounds:
+                text = prompts.FURTHER_INVESTIGATION
+        outcome = self.executor.outcome
+        escalated = outcome is None or outcome.verdict != "resolved"
+        if escalated:
+            reason = (outcome.operator_message if outcome else
+                      f"The follow-up check did not finish ({result.error or result.status}); please verify manually.")
+            if outcome and outcome.next_step == "investigate_further":
+                reason = f"Still unresolved after {max_rounds} rounds of investigation. {reason}"
+            self.emit({"type": "escalation", "reason": reason,
+                       "verdict": outcome.verdict if outcome else None})
+        return result.model_copy(update={"outcome": outcome, "escalated": escalated,
+                                         "proposals": result.proposals[first_new:]})
 
     def _emit_content(self, response: Any) -> None:
         for block in response.content:

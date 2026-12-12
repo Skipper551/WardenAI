@@ -6,7 +6,7 @@ Keep SYSTEM_PROMPT byte-stable between requests: it is part of the cached prefix
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .schemas import TriageDecision
@@ -96,3 +96,27 @@ def operator_message(text: str, *, first: bool = True) -> str:
 
 REPORT_NUDGE = ("The investigation is not finished until you call generate_report. Call it now with your findings, "
                 "including what you could not determine.")
+
+
+def follow_up_message(executions: list[dict[str, Any]], verifications: list[dict[str, Any]]) -> str:
+    return (
+        "The backend has submitted your proposals. Executor results:\n"
+        f"{json.dumps(executions, indent=1, default=str)}\n\n"
+        "Read-only verification of what persisted (the team's verifier, not your own assessment):\n"
+        f"{json.dumps(verifications, indent=1, default=str)}\n\n"
+        "Check whether the original problem is resolved. Re-read the affected devices and their telemetry now, with "
+        "get_device_status and get_sensor_history, and anything else you need. An action having run is not the same "
+        "as the problem being resolved: say what it changed and what it did not (restricting remote access closes a "
+        "path but does not repair readings; a maintenance request is only a request). If something persists and more "
+        "evidence could explain it, investigate and propose further actions if warranted. If it needs a person, "
+        "escalate. Then call report_outcome."
+    )
+
+
+FURTHER_INVESTIGATION = (
+    "You chose to investigate further. Gather what you need, propose actions if the evidence supports them, then "
+    "call report_outcome again with the current verdict. If you still cannot show the problem is resolved, escalate "
+    "to the operator."
+)
+
+OUTCOME_NUDGE = "The follow-up is not finished until you call report_outcome. Call it now."
