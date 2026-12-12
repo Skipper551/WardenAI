@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import anthropic
 from dotenv import load_dotenv
@@ -41,7 +41,9 @@ class ClaudeClient:
         self.effort = effort or os.environ.get("AGENT_EFFORT") or DEFAULT_EFFORT
         self.max_tokens = max_tokens
         self.show_thinking = show_thinking
-        self._client = client or anthropic.Anthropic(max_retries=3)
+        # Streaming, so the read timeout is the longest silence between chunks, not the whole response.
+        self._client = client or anthropic.Anthropic(
+            max_retries=3, timeout=anthropic.Timeout(connect=10.0, read=120.0, write=60.0, pool=60.0))
 
     def create(
         self,
@@ -50,8 +52,13 @@ class ClaudeClient:
         tools: list[dict[str, Any]],
         messages: list[dict[str, Any]],
         metrics: RunMetrics,
+        on_delta: Callable[[str, str], None] | None = None,
     ) -> Any:
-        """One Messages API call. Returns the SDK message; records usage and latency in `metrics`."""
+        """One streamed Messages API call. Returns the final SDK message; records usage and latency.
+
+        `on_delta(kind, text)` receives thinking and text as they are generated (kind is
+        "thinking" or "text"), for live display.
+        """
         kwargs: dict[str, Any] = {
             "model": self.model,
             "max_tokens": self.max_tokens,
@@ -71,6 +78,13 @@ class ClaudeClient:
             kwargs["fallbacks"] = "default"
 
         started = time.perf_counter()
-        response = self._client.beta.messages.create(**kwargs)
+        with self._client.beta.messages.stream(**kwargs) as stream:
+            for event in stream:
+                if on_delta and event.type == "content_block_delta":
+                    if event.delta.type == "thinking_delta":
+                        on_delta("thinking", event.delta.thinking)
+                    elif event.delta.type == "text_delta":
+                        on_delta("text", event.delta.text)
+            response = stream.get_final_message()
         metrics.record_api_call(response.usage, (time.perf_counter() - started) * 1000)
         return response

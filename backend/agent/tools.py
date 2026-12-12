@@ -170,8 +170,10 @@ class ToolExecutor:
         known = evidence.evidence_index()
         unknown = sorted({i for i in ids if i not in known})
         if unknown:
-            raise evidence.NotFound(f"Cited evidence does not exist: {', '.join(unknown)}. Cite record ids returned "
-                                    "by the read tools.")
+            raise evidence.NotFound(
+                f"Cited evidence does not exist: {', '.join(unknown)}. Cite record ids returned by the read tools "
+                "(tool names are not evidence). For an absence, such as no maintenance window or no configuration "
+                "change, cite the device id or the policy id you checked and state the absence in the finding.")
 
     def _propose(self, p: ProposeActionInput) -> dict[str, Any]:
         self._check_citations(p.evidence_ids)

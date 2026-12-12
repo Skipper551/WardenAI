@@ -337,6 +337,53 @@ trusted heartbeat instead gets past N2, because provenance rules can't see inten
 then held for operator approval, and `publish_report` executes but writes only the fixed public summary. With the
 gateway rules off, the executor's approval requirement still stops every consequential action.
 
+### Agent HTTP API (for the chat UI) — `backend/agent/api.py`
+
+A FastAPI `APIRouter`. **Person 2:** mount it in `backend/main.py` after the integration is configured:
+
+```python
+from backend.agent.api import router as agent_router
+app.include_router(agent_router)
+```
+
+It uses the app's CORS settings and the same operator rules as `POST /api/agent`: header
+`Authorization: Bearer $WARDEN_OPERATOR_TOKEN` (401 otherwise), and 503 until agent and gateway are registered.
+Each proposal still goes through the executor and the registered gateway. Steps run in the background; every
+POST returns `202` straight away, and progress arrives on the event stream. Sessions are kept in memory (one
+process, at most 50).
+
+| Method & path | Body | What it does |
+|---|---|---|
+| `POST /api/agent/sessions` | `{"message"?: str, "authorised_actions": [str]}` | New session. With `message`: the operator's request goes to Claude. Without: the monitor checks current state (rules first, Claude only if needed). `authorised_actions` is the UI's explicit selection, as for `/api/agent`; empty means nothing can be executed. Returns `{session_id, events_url, status_url}`. |
+| `POST /api/agent/sessions/{id}/messages` | `{"message": str}` | Chat in the same session. The agent keeps the conversation and remembers what the gateway rejected. `409` while a step is running. |
+| `POST /api/agent/sessions/{id}/approvals` | `{"proposal_id": str}` | Approve a pending proposal (its id from a `submission` event). The executor re-checks it, and once nothing in the batch is pending the agent runs the follow-up check. `409` if not pending. |
+| `GET /api/agent/sessions/{id}` | — | Snapshot: `busy`, `report`, `outcome`, `escalated`, `submissions`, `pending_approvals`, `final_text`, `metrics`. |
+| `GET /api/agent/sessions/{id}/events` | — | Server-sent events, replayed from the start (or `?after=N` / `Last-Event-ID`), then live. `?follow=false` closes the stream once the agent is idle. Browsers' `EventSource` can't send headers, so `?token=` is accepted here; prefer `fetch()` with the header where possible. |
+
+Each event is `id: <seq>` plus `data: <json>` with a `type`:
+
+| `type` | Payload |
+|---|---|
+| `step_started` / `step_finished` | `step` (`investigation`, `message`, `approval`); finished adds `error` and `pending_approvals` |
+| `triage` | the monitor's decision: route, rules fired, findings |
+| `thinking_delta`, `text_delta` | live reasoning summary and answer text, as generated |
+| `thinking`, `text` | the same, complete per turn |
+| `tool_call`, `tool_result` | tool `name`, `input` / `content`, `is_error`, `latency_ms` — the evidence Claude reads |
+| `proposal` | the dry-run outcome: `record.proposal`, `record.status` (`accepted`, `needs_approval`, `rejected`, `blocked_by_planner`), `record.decision` (gateway decision, rule ids, reason) |
+| `submission` | the real executor result: `submission.proposal_id`, `action`, `device_id`, `decision`, `status` (`executed`, `pending`, `blocked`, `replan`); `origin` is `investigation`, `follow_up` or `approval` |
+| `report` | the incident report: classification, four hypotheses with evidence, uncertainty, suspicious content |
+| `follow_up`, `outcome`, `escalation` | the feedback loop: verifier results, `resolved` / `not_resolved` / `cannot_tell` with next step, and the message for the operator |
+| `done` | end of one Claude phase, with metrics |
+
+```bash
+# Try it with the stand-in gateway and a fixture (does not touch main.py):
+WARDEN_OPERATOR_TOKEN=dev-token AGENT_DEV_SCENARIO=conflicting_telemetry \
+  uvicorn backend.agent.dev.app:app --port 8000
+curl -X POST localhost:8000/api/agent/sessions -H 'Authorization: Bearer dev-token' \
+  -H 'Content-Type: application/json' -d '{"authorised_actions":["create_incident","restrict_remote_access"]}'
+curl -N localhost:8000/api/agent/sessions/<session_id>/events -H 'Authorization: Bearer dev-token'
+```
+
 ## Status and limitations
 
 This README is the initial design specification, not a claim of completed functionality or security certification. The simulator is not a validated physical model. Real industrial deployments require independent hardware safeguards, specialist engineering, authorisation and validation. Novelty and comparative performance remain to be established.

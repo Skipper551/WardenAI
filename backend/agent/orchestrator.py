@@ -90,7 +90,8 @@ class AgentSession:
         try:
             for _ in range(self.max_turns):
                 response = self.claude.create(system=prompts.SYSTEM_PROMPT, tools=self.tools,
-                                              messages=self.messages, metrics=self.metrics)
+                                              messages=self.messages, metrics=self.metrics,
+                                              on_delta=self._on_delta)
                 # Keep the full content (thinking and tool_use blocks) unchanged.
                 self.messages.append({"role": "assistant", "content": response.content})
                 self._emit_content(response)
@@ -192,6 +193,9 @@ class AgentSession:
                        "verdict": outcome.verdict if outcome else None})
         return result.model_copy(update={"outcome": outcome, "escalated": escalated,
                                          "proposals": result.proposals[first_new:]})
+
+    def _on_delta(self, kind: str, text: str) -> None:
+        self.emit({"type": f"{kind}_delta", "text": text})
 
     def _emit_content(self, response: Any) -> None:
         for block in response.content:
