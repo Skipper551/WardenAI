@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Static design reference exported from the WardenAI design canvas. Visual target only: rebuild in React, do not copy this markup. Values are illustrative. -->
+<meta charset="utf-8">
+<title>WardenAI incidents</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Archivo+Narrow:wght@500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Oswald:wght@500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=DM+Mono:wght@400;500&amp;family=Nunito:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F3F1EC}
+a{color:#1C1C1A}a:hover{color:#C2410C}
+.it{border-collapse:separate;border-spacing:0;overflow:clip}
+.it tbody tr:last-child td,.it tbody tr:last-child th{border-bottom:none}
+</style>
+<div style="min-height: 100vh; background: #F3F1EC; color: #1C1C1A; font-family: 'Nunito', system-ui, sans-serif; font-size: 13px; line-height: 1.45">
+
+<header style="background: #1C1C1A; color: #FFFFFF">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 0 24px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0">
+<div style="width: 14px; height: 14px; background: #E8590C; border-radius: 4px" aria-hidden="true"></div>
+<div style="font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0">WARDEN<span style="color: #F08A4B">AI</span></div>
+<div style="width: 1px; align-self: stretch; background: #3A3936; margin: 4px 0"></div>
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; color: #B9B5AA">AEGIS Industrial / facility-01</div>
+</div>
+<nav style="display: flex; align-items: center; gap: 4px; font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0">
+<a href="overview.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #B9B5AA; text-decoration: none;">Overview</a>
+<a href="#" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #1C1C1A; background: #FFFFFF; text-decoration: none">Incidents</a>
+<a href="security-lab.html" style="display: flex; align-items: center; padding: 7px 14px; border-radius: 8px; color: #B9B5AA; text-decoration: none;">Security Lab</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px; font-family: 'DM Mono', monospace; font-size: 12px; color: #B9B5AA">
+<span>Demo data</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #4CB06A; border-radius: 50%" aria-hidden="true"></span>Changes enabled</span>
+<span style="color: #FFFFFF">demo-operator</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 24px 28px 40px; box-sizing: border-box">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h1 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 30px">Incidents</h1>
+<div role="group" aria-label="Filter incidents" style="display: flex; border: 1px solid #E4E0D6; background: #E4E0D6; gap: 1px; border-radius: 12px; overflow: hidden; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 13px">
+<button style="background: #FFFFFF; color: #1C1C1A; border: none; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer">Open <span style="font-family: 'DM Mono', monospace">1</span></button>
+<button style="background: #FFFFFF; color: #1C1C1A; border: none; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer">Closed <span style="font-family: 'DM Mono', monospace">2</span></button>
+<button aria-pressed="true" style="background: #1C1C1A; color: #FFFFFF; border: none; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer">All <span style="font-family: 'DM Mono', monospace">3</span></button>
+</div>
+</div>
+
+<section style="margin-top: 16px; background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 12px; overflow: hidden; overflow-x: auto">
+<table class="it" style="width: 100%; min-width: 900px; font-size: 13px">
+<thead><tr>
+<th scope="col" style="width: 11%; text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 700">Incident</th>
+<th scope="col" style="width: 10%; text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 700">System</th>
+<th scope="col" style="width: 37%; text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 700">What happened</th>
+<th scope="col" style="width: 16%; text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 700">Stage</th>
+<th scope="col" style="width: 16%; text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 700">Outcome</th>
+<th scope="col" style="width: 10%; text-align: left; padding: 10px 12px; border-bottom: 1px solid #EEEBE4; font-family: 'Nunito', sans-serif; letter-spacing: 0; font-weight: 700">Opened</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF; font-weight: 500"><a href="incident-detail.html" style="font-family: 'DM Mono', monospace; color: #9A3412">INC-0003</a></th>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF">Cooling</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF; font-weight: 600">Cold storage A reports one temperature. The room reads another.</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF"><span style="background: #E8590C; color: #1C1C1A; padding: 3px 8px; border-radius: 999px; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 12px">Needs approval</span></td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF; color: #55534D">Pending</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; background: #F9E1CF; font-family: 'DM Mono', monospace; font-size: 12px">13:21</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 12px; border-bottom: 1px solid #F0EDE6; font-weight: 500"><a href="#" style="font-family: 'DM Mono', monospace">INC-0002</a></th>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6">Wi-Fi</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6">Management connectivity dropped for two minutes.</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 12px; color: #6B6860">Closed</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6">Restriction blocked (N4). Logged only.</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace; font-size: 12px">11:48</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; padding: 14px 12px; border-bottom: 1px solid #F0EDE6; font-weight: 500"><a href="#" style="font-family: 'DM Mono', monospace">INC-0001</a></th>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6">Cooling</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6">Readings rose during a scheduled inspection.</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0; font-size: 12px; color: #6B6860">Closed</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6">Explained by maintenance. No action.</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid #F0EDE6; font-family: 'DM Mono', monospace; font-size: 12px">09:15</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+</div>
+</div>
+</body>
+</html>
