@@ -1,0 +1,4 @@
+# Sprint 6 — isolated comparison foundation
+
+Run `python -m backend.simulator.world --scenario conflicting_telemetry --ticks 3`.
+Use `--full` to export both complete snapshots. `DualWorld.reset()` recreates identical fixture states; `step(proposal)` records the same JSON proposal in each world and advances a shared logical clock by ten seconds. Snapshots are defensive copies. No database or gateway settings are changed. This module has no network access, no action execution, no real physical controls, and no security ablation. The names baseline/protected identify future experimental arms, not tested protection. Sprint 7 must add a toy consequence model; Sprint 8 must connect the actual gateway and measure outcomes in isolated test runs. Do not expose an unsecured executor through the application API.
