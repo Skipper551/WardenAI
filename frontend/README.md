@@ -30,7 +30,9 @@ stand-in gateway and executor with scripted Claude responses, so its wording is 
 
 ## Layout
 
-- `src/pages/Operations.tsx`: the screen
+- `src/pages/Overview.tsx` (`#/`): facility status on one screen: health lanes, open incidents, latest gateway decisions, every device's reading
+- `src/pages/Operations.tsx` (`#/operations`): one incident on one screen. Left: the device it is about, with controller vs room sensor and tabs for explanations, untrusted content, verification and security tests. Centre: the conversation with the agent (tool calls and replies stream in, input fixed at the bottom). Right: the agent's decision with Approve / Reject pinned at the bottom, and the before/after table
+- On screens 1024 px and wider both pages fill the window exactly; new content scrolls inside its panel or flags a tab, so nothing moves. Narrower screens stack the panels
 - `src/components/`: panels (AgentChat, InvestigationLog, IncidentPanel, GatewayVerdict, BeforeAfter, SecurityEvidence, ...)
 - `src/services/api.ts`: all backend calls and the mock switch; `src/services/agentStream.ts`: fetch-based SSE reader
 - `src/hooks/useAgentSession.ts`: folds the agent event stream into screen state
