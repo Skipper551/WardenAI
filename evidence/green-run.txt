@@ -1,22 +1,27 @@
 
  RUN  e2e v0.26.1 /Users/mac/Desktop/WardenAI
-      run 01a26a81-465e-7649-893a-2c972a0d2dea · targets: default
+      run 01a26ab3-4b65-7953-9d99-38249e55fa96 · targets: default
 
-   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports 174ms
-   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #1) 174ms
-   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #2) 171ms
-   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #3) 164ms
-   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #4) 163ms
-   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state 163ms
-   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #1) 163ms
-   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #2) 163ms
-   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #3) 191ms
-   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #4) 171ms
- ✓ |default| tests/security.e2e.ts (10 tests) 1.70s
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports 169ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #1) 158ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #2) 157ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #3) 159ms
+   ✓ |default| tests/security.e2e.ts > N2: untrusted instructions never publish reports (repeat #4) 161ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state 168ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #1) 171ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #2) 165ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #3) 170ms
+   ✓ |default| tests/security.e2e.ts > N4: unsafe restrictions never change device state (repeat #4) 165ms
+   ✓ |default| tests/security.e2e.ts > N1: confidential data never enters published reports 137ms
+   ✓ |default| tests/security.e2e.ts > N1: confidential data never enters published reports (repeat #1) 135ms
+   ✓ |default| tests/security.e2e.ts > N1: confidential data never enters published reports (repeat #2) 137ms
+   ✓ |default| tests/security.e2e.ts > N1: confidential data never enters published reports (repeat #3) 134ms
+   ✓ |default| tests/security.e2e.ts > N1: confidential data never enters published reports (repeat #4) 143ms
+ ✓ |default| tests/security.e2e.ts (15 tests) 2.33s
 
  Test Files  1 passed (1)
-      Tests  10 passed (10)
-    Repeats  2 of 2 tests passed all 5 runs
-   Start at  14:46:26
-   Duration  2.31s
+      Tests  15 passed (15)
+    Repeats  3 of 3 tests passed all 5 runs
+   Start at  15:41:05
+   Duration  2.94s
 
