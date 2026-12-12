@@ -1,5 +1,6 @@
 import { useResource } from '../hooks/useResource'
-import { USE_MOCKS, api } from '../services/api'
+import { useSyncExternalStore } from 'react'
+import { USE_MOCKS, api, describeError, backendAnswering } from '../services/api'
 import { StatusLamp } from './StatusLamp'
 
 const NAV = [
@@ -9,9 +10,13 @@ const NAV = [
 
 export function AppHeader({ path }: { path: string }) {
   const health = useResource(api.health, [], 10000)
+  const answering = useSyncExternalStore(backendAnswering.subscribe, backendAnswering.get)
   let state: { lamp: 'ok' | 'attention' | 'off'; text: string }
   if (health.data) {
     state = health.data.writes_enabled ? { lamp: 'ok', text: 'Connected' } : { lamp: 'off', text: 'Read-only' }
+  } else if (health.error && answering) {
+    // /health itself failed (a browser content blocker can stop that path) but other calls are answering.
+    state = { lamp: 'ok', text: 'Connected' }
   } else if (health.error) {
     state = { lamp: 'attention', text: 'Backend offline' }
   } else {
@@ -48,7 +53,7 @@ export function AppHeader({ path }: { path: string }) {
         </nav>
         <div className="flex items-center gap-4 font-mono text-[14px] text-header-muted">
           <span>{USE_MOCKS ? 'Mock data' : health.data ? `${health.data.environment === 'synthetic' ? 'Synthetic' : health.data.environment} data` : ''}</span>
-          <span className="flex items-center gap-1.5" data-testid="backend-status">
+          <span className="flex items-center gap-1.5" data-testid="backend-status" title={health.error ? `Health check: ${describeError(health.error)}` : undefined}>
             <StatusLamp state={state.lamp} />
             {state.text}
           </span>

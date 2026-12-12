@@ -43,6 +43,23 @@ export function describeError(error: unknown): string {
   return error instanceof Error ? error.message : 'Something went wrong'
 }
 
+/** Whether the latest backend call got an answer, so the header does not hang its status on /health alone. */
+// /health is left out: a browser content blocker can stop that one path while everything else works.
+let answering = false
+const listeners = new Set<() => void>()
+const setAnswering = (path: string, ok: boolean) => {
+  if (path === '/health' || answering === ok) return
+  answering = ok
+  listeners.forEach((cb) => cb())
+}
+export const backendAnswering = {
+  subscribe: (cb: () => void) => {
+    listeners.add(cb)
+    return () => listeners.delete(cb)
+  },
+  get: () => answering,
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
@@ -51,6 +68,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { Accept: 'application/json', ...(init?.body ? { 'Content-Type': 'application/json' } : {}) },
     })
   } catch {
+    setAnswering(path, false)
     throw new ApiError(0, 'Backend not reachable')
   }
   if (!response.ok) {
@@ -63,7 +81,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     throw new ApiError(response.status, detail)
   }
-  return (await response.json()) as T
+  const body = (await response.json()) as T
+  setAnswering(path, true)
+  return body
 }
 
 const query = (deviceId?: string) => (deviceId ? `?device_id=${encodeURIComponent(deviceId)}` : '')
